@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Žurke po celoj Srbiji: datumi, teme i rezervacije.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buumerangs žurke">
+<meta property="og:description" content="Žurke po celoj Srbiji: datumi, teme i rezervacije.">
+<title>Buumerangs žurke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE  žurka: luksuzno i noćno, hrom i crveno svetlo u tami
+   IDEA   VIP ulaznica i klupski plakat: datumi su otcepljive karte, gradovi su stanice turneje
+   PICTURE B znak u hromiranom prstenu, crveni zraci svetla kroz tamu, siluete publike sa podignutim rukama
+   COLOUR crna #050505 vodi, hrom (srebrni prelaz) za naslove, grimiz #e3121f samo za ono što je važno
+   TYPE   Cinzel 700/900 za naslove i datume, Manrope za tekst
+   LAYOUT laptop: znak gore u sredini, ispod naslov levo i karta sledeće žurke desno, publika duž dna; telefon: znak, naslov, dugmad, karta */
+:root{color-scheme:dark;--bg:#050505;--bg2:#0b0b0c;--line:#26262b;--line2:#3a3a40;--ink:#f4f4f5;--mut:#a8a8af;--red:#e3121f;--red-hi:#ff3340;--chrome:linear-gradient(180deg,#fff 0%,#e3e3e7 32%,#8a8a91 50%,#f4f4f6 66%,#a6a6ad 100%);--disp:"Cinzel",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--logo:url("data:image/webp;base64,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")}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+body.editor{padding-bottom:84px}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px;border-radius:8px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#e6e6e8}
+.wrap{max-width:1240px;margin:0 auto}
+.band{--sec:var(--bg);background:var(--sec);padding:clamp(52px,7vw,96px) max(5vw,16px);border-top:1px solid #151517}
+.band.alt{--sec:var(--bg2)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 32px;margin-bottom:28px}
+.sec-head p{max-width:52ch}
+h2{font:700 clamp(32px,4.4vw,48px)/1.08 var(--disp);text-wrap:balance}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s}
+.btn:hover{border-color:#8b8b92;background:#141416}
+.btn.red{border-color:transparent;background:linear-gradient(180deg,#f1202d,#b20c17);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 28px -12px rgba(227,18,31,.9)}
+.btn.red:hover{background:linear-gradient(180deg,#ff3542,#c80f1b)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.danger:hover{border-color:var(--red);color:#ff8a92}
+
+.top{position:sticky;top:0;z-index:40;background:rgba(5,5,5,.96);border-bottom:1px solid #1b1b1e}
+.top-in{position:relative;max-width:1240px;margin:0 auto;height:68px;display:flex;align-items:center;gap:14px;padding:0 max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.mark{width:40px;height:40px;border-radius:50%;flex:none;background:var(--logo) center/120% no-repeat,#000;border:2px solid #b30d18;box-shadow:0 0 14px rgba(227,18,31,.45)}
+.brand-name{font:900 20px/1 var(--disp);letter-spacing:.04em}
+.nav{display:flex;gap:2px}
+.nav a{padding:10px 12px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px}
+.nav a:hover{color:var(--ink);background:#141416}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:none;place-items:center}
+@media (max-width:980px){
+.menu-btn{display:grid}
+.nav{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;padding:4px max(5vw,16px) 14px;background:#070708;border-bottom:1px solid var(--line);display:none}
+.nav.open{display:flex}
+.nav a{padding:14px 4px;border-radius:0;border-bottom:1px solid #18181b;font-size:17px;color:var(--ink)}
+}
+@media (max-width:420px){.brand-name{font-size:16px}.top-in{gap:8px}.top .btn.sm{padding:0 12px}}
+
+.hero{position:relative;overflow:hidden;background:#050505;isolation:isolate}
+.beams{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.crowd{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(120px,15vw,210px);z-index:-1}
+.hero-in{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(5vw,16px) clamp(140px,16vw,210px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"logo logo" "copy ticket";gap:clamp(22px,3vw,36px) clamp(24px,5vw,64px);align-items:end}
+.halo{grid-area:logo;justify-self:center;position:relative;width:clamp(180px,21vw,270px);aspect-ratio:1}
+.halo::before{content:"";position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,rgba(227,18,31,.42),rgba(227,18,31,.12) 55%,transparent);z-index:-1}
+.ring{position:absolute;inset:0;border-radius:50%;border:3px solid #c10f1b;background:radial-gradient(circle at 50% 45%,#1a0406,#000 70%);box-shadow:0 0 0 6px #050505,0 0 0 7px #3a070c,0 0 36px rgba(227,18,31,.65),inset 0 0 40px rgba(227,18,31,.35)}
+.ring::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(255,255,255,.95) 72%,transparent 82%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:spin 10s linear infinite}
+.logo{position:absolute;inset:4%;border-radius:50%;background:var(--logo) center/contain no-repeat}
+@keyframes spin{to{transform:rotate(1turn)}}
+.hero-copy{grid-area:copy;display:grid;gap:18px;align-content:end}
+.hero h1{font:900 clamp(40px,5.2vw,76px)/1 var(--disp);letter-spacing:.02em;width:fit-content;max-width:100%;white-space:nowrap;filter:drop-shadow(0 0 22px rgba(227,18,31,.35))}
+.lead{font-size:clamp(17px,1.5vw,19px);color:#d9d9dd;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 36px;padding-top:4px}
+.stats div{display:flex;flex-direction:column-reverse}
+.stats dd{font:900 clamp(30px,3vw,40px)/1.05 var(--disp)}
+.stats dt{color:var(--mut);font-size:14px}
+.ticket{grid-area:ticket;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 104px;background:linear-gradient(160deg,#18181b,#0b0b0c 62%);border:1px solid #303036;border-radius:18px;box-shadow:0 0 0 1px rgba(227,18,31,.16),0 24px 60px -24px rgba(227,18,31,.55)}
+.tk-main{padding:22px 22px 20px;display:grid;gap:8px}
+.tk-kick{color:#ff5b66;font-weight:700;font-size:14px}
+.tk-title{font:700 clamp(26px,2.6vw,34px)/1.05 var(--disp)}
+.tk-meta{color:#d4d4d8;font-size:15px}
+.tk-count{font-weight:700;font-variant-numeric:tabular-nums}
+.tk-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.tk-stub{position:relative;border-left:2px dashed #38383e;display:grid;align-content:center;justify-items:center;gap:2px;padding:16px 6px;text-align:center}
+.tk-stub::before,.tk-stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:#050505}
+.tk-stub::before{top:-11px}
+.tk-stub::after{bottom:-11px}
+.tk-stub .d{font:900 46px/1 var(--disp)}
+.tk-stub .m{color:#ff4b57;font-weight:800;font-size:15px}
+.tk-stub .s{color:var(--mut);font-size:13px;line-height:1.25;margin-top:6px}
+@media (max-width:1100px){
+.beams{height:min(100%,620px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.hero h1{font-size:clamp(40px,8.4vw,76px)}
+.hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"logo" "copy" "ticket"}
+.hero-copy{text-align:center;justify-items:center}
+.cta,.stats{justify-content:center}
+.stats div{align-items:center}
+.ticket{max-width:560px;width:100%;justify-self:center}
+}
+@media (max-width:600px){.beams{height:430px}}
+@media (max-width:420px){.ticket{grid-template-columns:minmax(0,1fr) 84px}.tk-main{padding:18px 16px}.tk-stub .d{font-size:38px}}
+
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;max-width:100%}
+.chips::-webkit-scrollbar{display:none}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#0e0e10;color:var(--mut);font-weight:700;white-space:nowrap}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:#f2f2f4;color:#09090a;border-color:#f2f2f4}
+.filters select{width:auto;min-width:190px;border-radius:999px}
+.note{font-size:14px;color:var(--mut);margin:-6px 0 18px}
+.events{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ev{position:relative;display:grid;grid-template-columns:96px 136px minmax(0,1fr) auto;background:linear-gradient(180deg,#131315,#0c0c0e);border:1px solid var(--line);border-radius:18px;transition:border-color .15s}
+.ev:hover{border-color:#5a141b}
+.ev-date{position:relative;display:grid;align-content:center;justify-items:center;padding:16px 6px;border-right:2px dashed #2f2f35;text-align:center}
+.ev-date::before,.ev-date::after{content:"";position:absolute;right:-10px;width:18px;height:18px;border-radius:50%;background:var(--sec)}
+.ev-date::before{top:-10px}
+.ev-date::after{bottom:-10px}
+.ev-date .d{font:900 42px/1 var(--disp)}
+.ev-date .m{color:#ff4b57;font-weight:800;font-size:15px}
+.ev-date .w{color:var(--mut);font-size:13px}
+.ev-art{padding:12px 0 12px 14px}
+.poster{display:block;overflow:hidden;background:#000}
+.poster svg,.poster img{width:100%;height:100%;display:block;object-fit:cover}
+.ev-art .poster{width:100%;height:100%;min-height:118px;border-radius:12px;border:1px solid #2a2a2f}
+.ev-main{padding:16px 18px;display:grid;gap:6px;align-content:center}
+.ev-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#e2e2e6;padding:3px 10px;border-radius:999px;background:#1b1b1f;border:1px solid #2c2c31}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--c,#e3121f)}
+.st{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st-prodaja{background:#1b1b1f;color:#d9d9de;border:1px solid #33333a}
+.st-poslednja{background:var(--red);color:#fff}
+.st-rana{color:#ff6872;border:1px solid #7a0f17}
+.st-rasprodato{background:#2a2a2e;color:#a8a8af}
+.st-uskoro{color:var(--mut);border:1px dashed #46464d}
+.ev h3{font:700 clamp(22px,2.2vw,28px)/1.1 var(--disp)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:#cdcdd2;font-size:15px}
+.meta .ic{width:16px;height:16px;color:var(--mut)}
+.nw{white-space:nowrap}
+.ev-act{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 18px 16px 0}
+.ev.out .ev-art{opacity:.45}
+.empty{padding:36px 20px;border:1px dashed var(--line2);border-radius:18px;text-align:center;display:grid;gap:12px;justify-items:center}
+@media (max-width:820px){
+.ev{grid-template-columns:86px minmax(0,1fr)}
+.ev-art{display:none}
+.ev-date{grid-row:span 2}
+.ev-act{flex-direction:row;flex-wrap:wrap;padding:0 18px 16px}
+}
+
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.themes{grid-template-columns:minmax(0,1fr)}}
+.th{display:grid;grid-template-rows:auto 1fr;text-align:left;background:#101012;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;transition:border-color .15s}
+.th:hover{border-color:#5a141b}
+.th-art{display:block;aspect-ratio:16/9;border-bottom:1px solid var(--line)}
+.th-art svg{width:100%;height:100%;display:block}
+.th-body{display:grid;gap:8px;padding:18px 20px 20px;align-content:start}
+.th-name{font:700 26px/1.1 var(--disp)}
+.th-desc{color:#cfcfd4;font-size:15px}
+.th-meta{font-size:14px;color:var(--mut)}
+.th-meta b{color:var(--ink)}
+.th-next{font-size:14px;font-weight:700;color:#ff5b66}
+
+.route-wrap{overflow-x:auto;padding-bottom:6px}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(128px,1fr));position:relative}
+.route::before{content:"";position:absolute;left:calc(50% / var(--n,4));right:calc(50% / var(--n,4));top:33px;height:2px;background:linear-gradient(90deg,var(--red),#d6d6da 50%,var(--red))}
+.stop button{display:grid;justify-items:center;gap:4px;width:100%;padding:12px 6px;border:0;border-radius:14px;background:none;text-align:center}
+.stop button:hover{background:#111113}
+.stop-dot{width:44px;height:44px;border-radius:50%;background:#0b0b0c;border:2px solid var(--red);display:grid;place-items:center;box-shadow:0 0 18px rgba(227,18,31,.45);margin-bottom:6px;font:700 17px/1 var(--disp);color:#fff}
+.stop button[aria-pressed=true] .stop-dot{background:var(--red)}
+.stop-city{font:700 21px/1.15 var(--disp)}
+.stop-date{font-size:15px;font-weight:600}
+.stop-n{font-size:13px;color:var(--mut)}
+@media (max-width:720px){
+.route{grid-template-columns:minmax(0,1fr)}
+.route::before{left:33px;right:auto;top:30px;bottom:30px;width:2px;height:auto;background:linear-gradient(180deg,var(--red),#d6d6da 50%,var(--red))}
+.stop button{grid-template-columns:44px minmax(0,1fr);justify-items:start;text-align:left;column-gap:16px;align-items:center;padding:10px 12px}
+.stop-dot{grid-row:span 3;margin:0}
+}
+
+.res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+.res-info{display:grid;gap:20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px}
+.steps .ci{grid-row:span 2}
+.steps b{font-weight:700}
+.steps span{color:var(--mut);font-size:15px}
+.ci{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#170507;border:1px solid #5a0c13;color:#ff5b66}
+.panel{background:#0f0f11;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.f{display:grid;gap:6px;margin:0 0 16px;border:0;padding:0;min-width:0}
+.f>label,.f legend{font-weight:700;font-size:14px;padding:0}
+.f legend{margin-bottom:8px}
+.opt-l{color:var(--mut);font-weight:500}
+input,select,textarea{width:100%;font-size:16px;background:#070708;border:1px solid var(--line2);border-radius:12px;padding:11px 14px;min-height:48px;color:var(--ink)}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a8a8af' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(227,18,31,.25)}
+.bad{border-color:#ff5b66!important}
+.err{color:#ff7d86;font-size:14px}
+.err:empty{display:none}
+.hint{color:var(--mut);font-size:14px}
+.hint:empty{display:none}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;cursor:pointer;background:#0b0b0d}
+.opt:has(input:checked){border-color:var(--red);background:linear-gradient(90deg,rgba(227,18,31,.15),rgba(227,18,31,.03))}
+.opt input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--red);flex:none}
+.opt .t{display:grid;line-height:1.3}
+.opt small{color:var(--mut);font-size:13px}
+.opt .p{margin-left:auto;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stepper{display:flex;gap:8px;align-items:center}
+.stepper input{width:84px;text-align:center}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line2);background:#141416;font-size:22px;line-height:1}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px}
+.check input{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--red);flex:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+@media (max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;margin:10px 0 14px;border-top:1px solid var(--line)}
+.total b{font:900 30px/1 var(--disp);white-space:nowrap}
+.done{display:grid;gap:14px}
+.done h3{font:700 26px/1.15 var(--disp)}
+.msg{white-space:pre-wrap;background:#070708;border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:260px;overflow:auto;margin:0}
+.done-act{display:grid;gap:10px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+.gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:#0e0e10;display:grid;place-items:center}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.gal::-webkit-scrollbar{display:none}
+.gi{flex:0 0 clamp(220px,28vw,340px);scroll-snap-align:start;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0f0f11}
+.gi img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gi figcaption{padding:10px 14px;font-size:14px;color:var(--mut)}
+
+.faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:24px 64px;align-items:start}
+@media (max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq-l{display:grid;gap:12px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .ic{transition:transform .2s;color:var(--mut)}
+details[open] summary .ic{transform:rotate(180deg)}
+details p{padding:0 0 18px;color:#cfcfd4;max-width:64ch}
+
+.closing{background:radial-gradient(70% 120% at 90% 0%,rgba(227,18,31,.2),transparent 60%),var(--bg2)}
+.close-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+@media (max-width:900px){.close-in{grid-template-columns:minmax(0,1fr)}}
+.close-l{display:grid;gap:16px;justify-items:start}
+.contact{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.contact li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#0e0e10}
+.contact b{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.contact a,.contact .v{font-weight:700;font-size:17px;overflow-wrap:anywhere;text-decoration:none}
+.contact a:hover{color:#ff8a92}
+.foot{border-top:1px solid #151517;padding:28px max(5vw,16px)}
+.foot-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;color:var(--mut);font-size:14px}
+.foot .mark{width:32px;height:32px}
+
+dialog{padding:0;border:0;background:transparent;color:var(--ink);max-width:100vw;max-height:100dvh}
+dialog::backdrop{background:rgba(0,0,0,.84)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:#0b0b0c;display:grid;place-items:center;z-index:3}
+.x:hover{border-color:#8b8b92}
+#partyDlg{width:min(940px,calc(100vw - 32px))}
+.pd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#0e0e10;border:1px solid var(--line2);border-radius:20px;overflow:hidden;max-height:calc(100dvh - 48px)}
+.pd-art{position:relative;min-height:420px;background:#000}
+.pd-art .poster{position:absolute;inset:0}
+.pd-over{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.88));display:grid;gap:2px}
+.pd-over .d{font:900 50px/1 var(--disp)}
+.pd-over .m{color:#ff4b57;font-weight:800}
+.pd-body{padding:28px 26px 24px;overflow-y:auto;display:grid;gap:14px;align-content:start}
+.pd-kick{color:#ff5b66;font-weight:700;font-size:14px;padding-right:52px}
+#pdTitle{font:700 clamp(28px,3vw,38px)/1.08 var(--disp)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--line)}
+.facts dt,.facts dd{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mut);padding-right:18px;display:flex;gap:8px;align-items:center;font-size:15px}
+.facts dd{font-weight:600}
+.pd-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
+@media (max-width:760px){
+#partyDlg{width:100vw;height:100dvh;margin:0}
+.pd{display:block;border-radius:0;max-height:none;height:100%;overflow-y:auto;border:0}
+.pd-art{min-height:0;aspect-ratio:4/3}
+.pd-body{overflow:visible}
+}
+
+#adminDlg{width:min(1060px,calc(100vw - 24px));height:min(880px,calc(100dvh - 24px))}
+.ad{display:flex;flex-direction:column;height:100%;background:#0c0c0d;border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.ad-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px 12px 20px;border-bottom:1px solid var(--line)}
+.ad-head h2{font:700 22px/1.2 var(--disp);margin-right:auto}
+.ad-state{font-size:14px;color:var(--mut)}
+.ad-head .x{position:static}
+.ad-tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.ad-tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid transparent;background:none;color:var(--mut);font-weight:700;white-space:nowrap}
+.ad-tabs button[aria-selected=true]{background:#f2f2f4;color:#09090a}
+.ad-body{flex:1;overflow-y:auto;padding:20px}
+.ad-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ad-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ad-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#111113}
+.ad-row.past{opacity:.6}
+.ad-date{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;color:#d6d6da}
+.ad-t{display:grid}
+.ad-t small{color:var(--mut);font-size:13px}
+.ad-btns,.ad-ask{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.ad-ask{font-weight:600}
+.ad-sep{font-size:14px;color:var(--mut);padding:14px 4px 2px}
+.ad-empty{padding:28px;border:1px dashed var(--line2);border-radius:14px;color:var(--mut);text-align:center}
+.ad-form h3{font:700 22px/1.2 var(--disp);margin-bottom:16px}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 14px}
+.fld{display:grid;gap:6px;margin-bottom:14px;align-content:start}
+.fld>label,.fld .lbl{font-weight:700;font-size:14px}
+.fld small{color:var(--mut);font-size:13px}
+.req{color:#ff5b66}
+.ad-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.img-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.img-row img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line2)}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
+.sw label:has(input:checked){border-color:#f2f2f4}
+.sw i{width:18px;height:18px;border-radius:50%;background:var(--c)}
+.sw input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--red)}
+.motifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.motifs label{position:relative;display:grid;gap:6px;cursor:pointer;border:1px solid var(--line2);border-radius:12px;padding:6px;font-size:14px;font-weight:600}
+.motifs label:has(input:checked){border-color:var(--red);box-shadow:0 0 0 2px rgba(227,18,31,.35)}
+.motifs label:has(input:focus-visible){outline:2px solid var(--red-hi);outline-offset:2px}
+.motifs svg{width:100%;aspect-ratio:16/10;border-radius:8px;display:block}
+.motifs input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.gal-ad{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.gi-a{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#111113;display:grid}
+.gi-a img{aspect-ratio:1;object-fit:cover;width:100%}
+.gi-b{padding:8px;display:grid;gap:8px}
+.gi-row{display:flex;gap:6px;flex-wrap:wrap}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;display:grid;gap:10px;justify-items:start}
+.box h4{margin:0;font-size:16px}
+@media (max-width:700px){
+#adminDlg{width:100vw;height:100dvh;margin:0;max-height:none}
+.ad{border-radius:0;border:0}
+.ad-row{grid-template-columns:minmax(0,1fr)}
+.ad-btns,.ad-ask{justify-content:flex-start}
+.ad-body{padding:16px}
+}
+.adminbar{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;background:#0f0f11;border:1px solid #4a0c13;border-radius:999px;box-shadow:0 12px 40px -12px rgba(227,18,31,.6)}
+.adminbar span{font-size:14px;font-weight:600}
+@media (max-width:600px){.adminbar{left:8px;right:8px;bottom:8px}.adminbar span{flex:1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:100;background:#f4f4f5;color:#09090a;padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+body.editor .toast{bottom:92px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="site">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5M21.5 2.5l-7 19-4-8-8-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#pocetak"><span class="mark" role="img" aria-label="Znak"></span><span class="brand-name" data-s="name">BUUMERANGS</span></a>
+    <nav class="nav" id="nav" aria-label="Glavna navigacija">
+      <a href="#zurke">Žurke</a><a href="#teme">Teme</a><a href="#turneja">Gradovi</a><a href="#rezervacija">Rezervacija</a><a href="#pitanja">Pitanja</a><a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn red sm" href="#rezervacija">Rezerviši</a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Otvori meni"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="pocetak">
+  <svg class="beams" id="beams" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="hero-in">
+    <div class="halo"><div class="ring"></div><div class="logo" role="img" aria-label="Buumerangs znak"></div></div>
+    <div class="hero-copy">
+      <h1 class="chrome" data-s="name">BUUMERANGS</h1>
+      <p class="lead" data-s="tagline">Žurke po celoj Srbiji. Svaka noć ima svoju temu, a ekipa se uvek vraća.</p>
+      <div class="cta"><a class="btn red" href="#rezervacija">Rezerviši mesto</a><a class="btn" href="#zurke">Sve žurke</a></div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+    <article class="ticket" id="nextTicket" aria-label="Sledeća žurka"></article>
+  </div>
+  <svg class="crowd" id="crowd" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</section>
+
+<section class="band" id="zurke">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="chrome">Žurke u najavi</h2>
+      <p class="mut">Izaberi grad ili temu. Na svaku žurku možeš da rezervišeš ulaz, sto ili VIP separe.</p>
+    </div>
+    <div class="filters">
+      <div class="chips" id="cityChips" role="group" aria-label="Grad"></div>
+      <label><span class="sr">Tema</span><select id="themeFilter"></select></label>
+    </div>
+    <p class="note" id="sampleNote" hidden>Primer sadržaja: ove žurke su ogledne dok organizator ne unese prave datume.</p>
+    <ol class="events" id="events"></ol>
+  </div>
+</section>
+
+<section class="band alt" id="teme">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="chrome">Teme žurki</h2>
+      <p class="mut">Svaka noć ima svoj kod oblačenja i svoju muziku. Dodirni temu da vidiš njene datume.</p>
+    </div>
+    <div class="themes" id="themes"></div>
+  </div>
+</section>
+
+<section class="band" id="turneja">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="chrome">Turneja po Srbiji</h2>
+      <p class="mut">Gradovi u koje dolazimo, redom kojim stižemo. Dodirni grad da vidiš njegove žurke.</p>
+    </div>
+    <div class="route-wrap"><ol class="route" id="route"></ol></div>
+  </div>
+</section>
+
+<section class="band alt" id="rezervacija">
+  <div class="wrap res">
+    <div class="res-info">
+      <h2 class="chrome">Rezervacija</h2>
+      <p class="mut">Popuni formular i sajt sam napiše poruku. Ti je pošalješ, a mi potvrđujemo mesto i šaljemo lokaciju.</p>
+      <ol class="steps">
+        <li><span class="ci"><svg class="ic"><use href="#i-ticket"/></svg></span><b>Izaberi žurku i mesto</b><span>Ulaz, sto ili VIP separe, za koliko god vas ima.</span></li>
+        <li><span class="ci"><svg class="ic"><use href="#i-send"/></svg></span><b>Pošalji poruku</b><span>Na WhatsApp ili Instagram, jednim dodirom.</span></li>
+        <li><span class="ci"><svg class="ic"><use href="#i-check"/></svg></span><b>Sačekaj potvrdu</b><span>Rezervacija važi kad je potvrdimo porukom.</span></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <p class="mut" id="resEmpty" hidden>Trenutno nema žurki sa slobodnim mestima. Piši nam za listu čekanja.</p>
+      <form id="resForm" novalidate>
+        <div class="f"><label for="rParty">Žurka</label><select id="rParty"></select></div>
+        <fieldset class="f"><legend>Šta rezervišeš</legend><div class="opts" id="rTypes"></div></fieldset>
+        <div class="f"><label for="rPeople">Broj osoba</label>
+          <div class="stepper"><button type="button" id="rMinus" aria-label="Manje osoba">−</button><input id="rPeople" type="number" inputmode="numeric" min="1" max="40" value="4"><button type="button" id="rPlus" aria-label="Više osoba">+</button></div>
+          <p class="hint" id="rHint"></p>
+        </div>
+        <div class="two">
+          <div class="f"><label for="rName">Ime i prezime</label><input id="rName" autocomplete="name" aria-describedby="eName"><p class="err" id="eName"></p></div>
+          <div class="f"><label for="rPhone">Telefon</label><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06x xxx xxxx" aria-describedby="ePhone"><p class="err" id="ePhone"></p></div>
+        </div>
+        <div class="f"><label for="rIg">Instagram <span class="opt-l">(opciono)</span></label><input id="rIg" autocomplete="off" autocapitalize="off" placeholder="@korisnicko.ime"></div>
+        <div class="f"><label for="rNote">Napomena <span class="opt-l">(opciono)</span></label><textarea id="rNote" rows="2" placeholder="Rođendan, kasniji dolazak, poseban sto"></textarea></div>
+        <label class="check"><input type="checkbox" id="rAge" aria-describedby="eAge"><span id="rAgeL">Svi u rezervaciji imaju 18+ godina</span></label>
+        <p class="err" id="eAge"></p>
+        <div class="total"><span><b class="sr">Okvirno</b><span class="mut">Okvirno</span><br><small class="mut" data-s="payNote">Plaćanje na ulazu</small></span><b class="chrome" id="rTotal">0 din</b></div>
+        <button class="btn red" type="submit" style="width:100%">Napravi poruku za rezervaciju</button>
+      </form>
+      <div class="done" id="resDone" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="galerija" hidden>
+  <div class="wrap">
+    <div class="gal-head">
+      <h2 class="chrome">Galerija</h2>
+      <div class="arrows"><button type="button" id="galPrev" aria-label="Prethodne fotografije"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" id="galNext" aria-label="Sledeće fotografije"><svg class="ic"><use href="#i-right"/></svg></button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Fotografije sa žurki"></div>
+  </div>
+</section>
+
+<section class="band" id="pitanja">
+  <div class="wrap faq">
+    <div class="faq-l"><h2 class="chrome">Česta pitanja</h2><p class="mut">Ako ne nađeš odgovor, piši nam. Odgovaramo u porukama.</p></div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band closing" id="kontakt">
+  <div class="wrap close-in">
+    <div class="close-l">
+      <h2 class="chrome">Kontakt</h2>
+      <p class="mut">Za stolove, rođendane i saradnju sa klubovima piši nam direktno. Za brze odgovore najbolje su poruke.</p>
+      <a class="btn red" href="#rezervacija">Rezerviši mesto</a>
+    </div>
+    <ul class="contact" id="contact"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="foot-in"><span class="mark" role="img" aria-label="Znak"></span><span id="footTxt">BUUMERANGS · 18+</span></div></footer>
+
+<dialog id="partyDlg" aria-labelledby="pdTitle">
+  <div class="pd">
+    <button class="x" type="button" data-close aria-label="Zatvori"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="pd-art" id="pdArt"></div>
+    <div class="pd-body">
+      <p class="pd-kick" id="pdKick"></p>
+      <h2 id="pdTitle" class="chrome"></h2>
+      <p id="pdDesc" class="mut"></p>
+      <dl class="facts" id="pdFacts"></dl>
+      <div class="pd-actions" id="pdActions"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="adminDlg" aria-labelledby="adTitle">
+  <div class="ad">
+    <div class="ad-head">
+      <h2 id="adTitle">Uređivanje sajta</h2>
+      <span class="ad-state" id="adState"></span>
+      <button class="btn sm" type="button" id="adReset">Poništi izmene</button>
+      <button class="btn red sm" type="button" id="adPublish">Objavi izmene</button>
+      <button class="x" type="button" data-close aria-label="Zatvori uređivanje"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="ad-tabs" id="adTabs" role="tablist" aria-label="Delovi sajta"></div>
+    <div class="ad-body" id="adBody"></div>
+  </div>
+</dialog>
+
+<div class="adminbar" id="adminBar" hidden>
+  <span id="abState">Ti uređuješ ovaj sajt</span>
+  <button class="btn sm" type="button" id="abEdit"><svg class="ic"><use href="#i-edit"/></svg>Uredi sajt</button>
+  <button class="btn red sm" type="button" id="abPublish" hidden>Objavi</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script type="application/json" id="data">{"rev":1,"sample":true,"settings":{"name":"BUUMERANGS","tagline":"Žurke po celoj Srbiji: Beograd, Novi Sad, Niš, Kragujevac i Subotica. Svaka noć ima svoju temu, a ekipa se uvek vraća.","instagram":"buumerangs","whatsapp":"","phone":"","email":"","minAge":18,"payNote":"Plaćanje na ulazu"},
+"themes":[
+{"id":"red-room","name":"Red Room","desc":"Crveno svetlo, tamni bas i ekipa obučena u crveno i crno.","dress":"Crveno i crno","color":"#e3121f","motif":"slash"},
+{"id":"chrome-night","name":"Chrome Night","desc":"Srebro, metal i šljokice pod disko kuglom. Najsjajniji outfit dobija flašu za sto.","dress":"Metalik i srebro","color":"#c9ccd1","motif":"disco"},
+{"id":"throwback","name":"Throwback","desc":"Hitovi 2000-ih i 2010-ih koje znaš napamet, od prve do poslednje pesme.","dress":"Y2K","color":"#ff2d6f","motif":"wave"},
+{"id":"balkan","name":"Balkan Boomerang","desc":"Pop-folk, ex-YU i kafanski klasici do jutra. Pevaju svi.","dress":"Slobodno","color":"#ff4d2e","motif":"rings"},
+{"id":"masquerade","name":"Masquerade","desc":"Maske su obavezne do ponoći. Posle toga otkrivamo ko je ko.","dress":"Maska i elegantno","color":"#8b0a1a","motif":"mask"},
+{"id":"docek","name":"Doček","desc":"Najveća noć godine: odbrojavanje, konfete i penušavo u ponoć.","dress":"Svečano","color":"#e3121f","motif":"spark"}],
+"parties":[
+{"id":"red-room-20261127","title":"Red Room","theme":"red-room","city":"Beograd","venue":"","date":"2026-11-27","start":"23:00","end":"05:00","status":"poslednja","entry":1000,"table":8000,"tableSeats":6,"vip":15000,"vipSeats":10,"desc":"Otvaramo sezonu u Beogradu. Crveno svetlo, DJ do jutra i foto zid za najbolje snimke.","img":"","sample":true},
+{"id":"chrome-night-20261128","title":"Chrome Night","theme":"chrome-night","city":"Novi Sad","venue":"","date":"2026-11-28","start":"23:00","end":"05:00","status":"prodaja","entry":900,"table":7000,"tableSeats":6,"vip":12000,"vipSeats":10,"desc":"Disko kugla, srebro i šljokice. Najsjajniji outfit večeri dobija flašu za sto.","img":"","sample":true},
+{"id":"throwback-20261205","title":"Throwback","theme":"throwback","city":"Niš","venue":"","date":"2026-12-05","start":"23:00","end":"05:00","status":"prodaja","entry":800,"table":6000,"tableSeats":6,"vip":12000,"vipSeats":10,"desc":"Hitovi 2000-ih i 2010-ih. Sve pesme koje znaš napamet, jedna za drugom.","img":"","sample":true},
+{"id":"balkan-boomerang-20261212","title":"Balkan Boomerang","theme":"balkan","city":"Kragujevac","venue":"","date":"2026-12-12","start":"22:00","end":"04:00","status":"prodaja","entry":800,"table":6000,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Pop-folk i ex-YU klasici do jutra. Pevamo svi, bez izuzetka.","img":"","sample":true},
+{"id":"masquerade-20261219","title":"Masquerade","theme":"masquerade","city":"Beograd","venue":"","date":"2026-12-19","start":"23:00","end":"05:00","status":"rasprodato","entry":1200,"table":9000,"tableSeats":6,"vip":18000,"vipSeats":10,"desc":"Maske su obavezne do ponoći. Mesta su popunjena, piši nam za listu čekanja.","img":"","sample":true},
+{"id":"docek-2027-20261231","title":"Doček 2027","theme":"docek","city":"Beograd","venue":"","date":"2026-12-31","start":"22:00","end":"06:00","status":"rana","entry":2500,"table":15000,"tableSeats":6,"vip":30000,"vipSeats":10,"desc":"Odbrojavanje, konfete i penušavo u ponoć. Rana prodaja stolova traje do 15. decembra.","img":"","sample":true},
+{"id":"chrome-night-20270109","title":"Chrome Night","theme":"chrome-night","city":"Subotica","venue":"","date":"2027-01-09","start":"23:00","end":"05:00","status":"uskoro","entry":800,"table":6000,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Prva žurka u novoj godini na severu. Prodaja počinje posle praznika.","img":"","sample":true}],
+"faq":[
+{"q":"Kako da rezervišem sto?","a":"U delu Rezervacija izaberi žurku, tip rezervacije i broj osoba. Sajt napiše poruku, ti je pošalješ, a mi potvrđujemo mesto."},
+{"q":"Kada saznajem lokaciju?","a":"Lokaciju šaljemo potvrđenim gostima u poruci, najkasnije dan pre žurke."},
+{"q":"Kako se plaća?","a":"Plaćanje je na ulazu. Cene na sajtu su okvirne, a tačan iznos potvrđujemo u poruci."},
+{"q":"Mogu li da otkažem rezervaciju?","a":"Možeš. Javi nam se najkasnije 24 sata pre žurke da sto oslobodimo za druge."},
+{"q":"Može li ulaz bez rezervacije?","a":"Može, dok ima mesta. Za stolove i separee preporučujemo rezervaciju na vreme."},
+{"q":"Koliko godina moram da imam?","a":"Ulaz je samo za punoletne. Ponesi ličnu kartu, proveravamo na ulazu."}],
+"gallery":[]}</script>
+<script id="app">
+(() => {
+"use strict";
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const SHELL = $("#site").outerHTML;
+const CSS_SRC = $("#css").textContent;
+const APP_SRC = $("#app").textContent;
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const clone = o => JSON.parse(JSON.stringify(o));
+const sleep = ms => new Promise(res => setTimeout(res, ms));
+const ico = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const store = {
+  get(k) { try { const v = localStorage.getItem("bmg:" + k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem("bmg:" + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem("bmg:" + k); } catch (e) {} }
+};
+
+const STATUS = { prodaja: "U prodaji", poslednja: "Poslednja mesta", rana: "Rana prodaja", rasprodato: "Rasprodato", uskoro: "Uskoro u prodaji" };
+const SWATCH = [["#e3121f", "Grimiz"], ["#8b0a1a", "Vino"], ["#ff4d2e", "Žar"], ["#ff2d6f", "Ruž"], ["#c9ccd1", "Srebro"], ["#9fb6c9", "Led"]];
+const MOTIFS = [["slash", "Zraci"], ["rings", "Krugovi"], ["grid", "Mreža"], ["mask", "Maska"], ["spark", "Vatromet"], ["wave", "Ekvilajzer"], ["disco", "Disko kugla"]];
+const DEF_SET = { name: "BUUMERANGS", tagline: "", instagram: "", whatsapp: "", phone: "", email: "", minAge: 18, payNote: "Plaćanje na ulazu" };
+
+/* ---------- datumi (beogradsko vreme) ---------- */
+const WD = ["ned", "pon", "uto", "sre", "čet", "pet", "sub"];
+const WD_L = ["nedelja", "ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota"];
+const MON = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"];
+const MON_L = ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"];
+let FMT = null;
+try { FMT = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Belgrade", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }); } catch (e) {}
+function wall(t) {
+  if (!FMT) { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes()); }
+  const o = {}; FMT.formatToParts(new Date(t)).forEach(p => { o[p.type] = p.value; });
+  return Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute);
+}
+function at(ds, ts) {
+  const [y, m, d] = String(ds || "").split("-").map(Number);
+  const [h, mi] = String(ts || "22:00").split(":").map(Number);
+  if (!y || !m || !d) return new Date(NaN);
+  const target = Date.UTC(y, m - 1, d, h || 0, mi || 0);
+  let t = target - 3600e3;
+  t += target - wall(t);
+  return new Date(t);
+}
+const startOf = p => at(p.date, p.start || "22:00");
+function endOf(p) { const s = startOf(p); let e = at(p.date, p.end || "05:00"); if (e <= s) e = new Date(e.getTime() + 864e5); return e; }
+function dp(p) { const [y, m, d] = String(p.date || "").split("-").map(Number); return { y, m: m - 1, d, wd: new Date(Date.UTC(y, m - 1, d)).getUTCDay() }; }
+const fmtShort = p => { const x = dp(p); return `${WD[x.wd]} ${x.d}. ${MON[x.m]}`; };
+const fmtLong = p => { const x = dp(p); return `${WD_L[x.wd]}, ${x.d}. ${MON_L[x.m]}`; };
+const fmtFull = p => { const x = dp(p); return `${WD_L[x.wd]}, ${x.d}. ${MON_L[x.m]} ${x.y}.`; };
+const fmtNum = p => { const x = dp(p); return x.y ? `${String(x.d).padStart(2, "0")}.${String(x.m + 1).padStart(2, "0")}.${x.y}.` : "bez datuma"; };
+const price = n => (Number(n) > 0 ? String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " din" : "besplatno");
+function plural(n, f) { const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? f[0] : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? f[1] : f[2]; }
+function countdown(p) {
+  const now = Date.now(), ms = startOf(p) - now;
+  if (ms <= 0) return endOf(p) > now ? "Žurka je u toku" : "Završeno";
+  const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
+  if (d > 0) return `Počinje za ${d} ${plural(d, ["dan", "dana", "dana"])} i ${h} h`;
+  if (h > 0) return `Počinje za ${h} h i ${mi} min`;
+  return `Počinje za ${mi} min`;
+}
+
+/* ---------- podaci ---------- */
+function readData() { try { return JSON.parse($("#data").textContent); } catch (e) { return {}; } }
+function normalize(d) {
+  d = (d && typeof d === "object") ? d : {};
+  d.settings = Object.assign({}, DEF_SET, d.settings || {});
+  d.settings.minAge = Number(d.settings.minAge) || 18;
+  d.themes = Array.isArray(d.themes) ? d.themes.filter(t => t && t.id) : [];
+  d.parties = Array.isArray(d.parties) ? d.parties.filter(p => p && p.id) : [];
+  d.parties.forEach(p => {
+    ["entry", "table", "tableSeats", "vip", "vipSeats"].forEach(k => { p[k] = Math.max(0, Math.round(Number(p[k]) || 0)); });
+    if (!p.tableSeats) p.tableSeats = 6; if (!p.vipSeats) p.vipSeats = 10;
+    if (!STATUS[p.status]) p.status = "prodaja";
+  });
+  d.faq = Array.isArray(d.faq) ? d.faq.filter(f => f && f.q) : [];
+  d.gallery = Array.isArray(d.gallery) ? d.gallery.filter(g => g && g.img) : [];
+  d.rev = Number(d.rev) || 1;
+  return d;
+}
+let PUB = normalize(readData());
+let D = clone(PUB);
+let dirty = false, EDITOR = false, ART = null, ASSETS = null, busy = false, LOCAL = false;
+let fCity = "", fTheme = "", resPick = "", curParty = null;
+
+const themeOf = id => D.themes.find(t => t.id === id) || { id: "", name: "", desc: "", dress: "", color: "#e3121f", motif: "slash" };
+const canBook = p => p.status !== "rasprodato" && p.status !== "uskoro";
+function upcoming() { const now = Date.now(); return D.parties.filter(p => p.date && endOf(p) > now).sort((a, b) => startOf(a) - startOf(b)); }
+const safeImg = u => (typeof u === "string" && (u.startsWith("/_blob/") || u.startsWith("https://") || /^data:image\/(jpeg|png|webp|gif);base64,/.test(u))) ? u : "";
+const igUser = () => String(D.settings.instagram || "").replace(/^@/, "");
+const waNum = () => String(D.settings.whatsapp || "").replace(/\D/g, "");
+
+/* ---------- grafika ---------- */
+function rng(seed) { let s = Math.abs(Math.floor(seed)) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; }
+function hash(str) { let h = 7; for (const c of String(str)) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 1; }
+let AN = 0;
+function art(motif, color, seed) {
+  const u = "g" + (++AN) + "_", r = rng(seed || 1);
+  const c = /^#[0-9a-f]{6}$/i.test(color) ? color : "#e3121f";
+  const f = n => n.toFixed(1);
+  let g = "";
+  const dust = n => { let s = ""; for (let i = 0; i < n; i++) s += `<circle cx="${f(r() * 400)}" cy="${f(r() * 300)}" r="${f(.6 + r() * 1.6)}" fill="${r() < .4 ? c : "#fff"}" opacity="${(.2 + r() * .6).toFixed(2)}"/>`; return s; };
+  if (motif === "rings") {
+    for (let i = 0; i < 12; i++) g += `<circle cx="200" cy="165" r="${18 + i * 19}" fill="none" stroke="${i % 4 === 2 ? c : `url(#${u}ch)`}" stroke-width="${i % 4 === 2 ? 2.6 : 1.4}" opacity="${(1 - i / 13).toFixed(2)}"/>`;
+    g += `<circle cx="200" cy="165" r="12" fill="url(#${u}ch)"/>` + dust(18);
+  } else if (motif === "grid") {
+    const hy = 150;
+    g += `<ellipse cx="200" cy="${hy}" rx="240" ry="30" fill="${c}" opacity=".35"/>`;
+    for (let i = -10; i <= 10; i++) g += `<line x1="200" y1="${hy}" x2="${200 + i * 46}" y2="300" stroke="${c}" stroke-width="1.2" opacity=".75"/>`;
+    for (let k = 1; k < 9; k++) g += `<line x1="0" y1="${f(hy + k * k * 2.2)}" x2="400" y2="${f(hy + k * k * 2.2)}" stroke="${c}" opacity="${(.25 + k * .08).toFixed(2)}"/>`;
+    g += `<rect x="0" y="${hy - 1}" width="400" height="2" fill="#fff" opacity=".85"/><path d="M200 62 L232 ${hy} L168 ${hy} Z" fill="url(#${u}ch)"/>` + dust(24);
+  } else if (motif === "mask") {
+    g += `<ellipse cx="200" cy="140" rx="160" ry="74" fill="${c}" opacity=".3"/>`;
+    g += `<path d="M200 116 C170 90 116 88 90 110 C74 124 80 156 106 164 C136 173 172 158 200 138 C228 158 264 173 294 164 C320 156 326 124 310 110 C284 88 230 90 200 116 Z" fill="url(#${u}ch)" stroke="#fff" stroke-opacity=".7"/>`;
+    g += `<path d="M118 130 C130 118 152 118 166 132 C152 144 130 144 118 130 Z" fill="#050505" stroke="${c}" stroke-width="2.4"/><path d="M282 130 C270 118 248 118 234 132 C248 144 270 144 282 130 Z" fill="#050505" stroke="${c}" stroke-width="2.4"/>`;
+    g += `<path d="M90 116 C60 108 38 120 16 142 M310 116 C340 108 362 120 384 142" stroke="${c}" stroke-width="2.4" fill="none"/><path d="M200 164 L200 250" stroke="url(#${u}ch)" stroke-width="3"/>` + dust(30);
+  } else if (motif === "spark") {
+    for (let i = 0; i < 30; i++) { const a = i / 30 * Math.PI * 2, L = 60 + r() * 120; g += `<line x1="200" y1="150" x2="${f(200 + Math.cos(a) * L)}" y2="${f(150 + Math.sin(a) * L)}" stroke="${i % 3 ? "#dcdce0" : c}" stroke-width="${f(1 + r() * 1.6)}" stroke-linecap="round" opacity="${(.35 + r() * .55).toFixed(2)}"/>`; }
+    for (let i = 0; i < 48; i++) { const x = r() * 400, y = r() * 300; g += `<rect x="${f(x)}" y="${f(y)}" width="${f(3 + r() * 6)}" height="${f(2 + r() * 3)}" transform="rotate(${Math.round(r() * 180)} ${f(x)} ${f(y)})" fill="${r() < .5 ? c : "#ececf0"}" opacity="${(.5 + r() * .5).toFixed(2)}"/>`; }
+    g += `<circle cx="200" cy="150" r="36" fill="${c}" opacity=".35"/><circle cx="200" cy="150" r="13" fill="#fff"/>`;
+  } else if (motif === "wave") {
+    const n = 26, bw = 400 / n;
+    for (let i = 0; i < n; i++) { const h = 30 + Math.abs(Math.sin(i * .55 + r())) * 150 * (.5 + r() * .5); g += `<rect x="${f(i * bw + 3)}" y="${f(300 - h)}" width="${f(bw - 6)}" height="${f(h)}" rx="3" fill="url(#${u}ch)" opacity="${(.55 + r() * .45).toFixed(2)}"/>`; }
+    let d = "M0 110"; for (let x = 0; x <= 400; x += 10) d += ` L${x} ${f(110 + Math.sin(x / 28) * 28 * Math.sin(x / 90 + 1))}`;
+    g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="4"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".75"/>` + dust(14);
+  } else if (motif === "disco") {
+    for (let i = 0; i < 14; i++) { const a = -Math.PI / 2 + i / 14 * Math.PI * 2; g += `<path d="M200 145 L${f(200 + Math.cos(a - .05) * 280)} ${f(145 + Math.sin(a - .05) * 280)} L${f(200 + Math.cos(a + .05) * 280)} ${f(145 + Math.sin(a + .05) * 280)} Z" fill="${c}" opacity="${(.08 + r() * .16).toFixed(2)}"/>`; }
+    g += `<line x1="200" y1="0" x2="200" y2="60" stroke="#9a9aa0" stroke-width="2"/><clipPath id="${u}cl"><circle cx="200" cy="145" r="86"/></clipPath><circle cx="200" cy="145" r="86" fill="url(#${u}ch)"/><g clip-path="url(#${u}cl)" stroke="#2a2a2e" stroke-width="1.4" fill="none">`;
+    for (let k = 1; k <= 4; k++) g += `<ellipse cx="200" cy="145" rx="${k * 20}" ry="86"/>`;
+    for (let k = -4; k <= 4; k++) g += `<line x1="100" y1="${145 + k * 19}" x2="300" y2="${145 + k * 19}"/>`;
+    g += `</g>`;
+    for (let i = 0; i < 24; i++) { const a = r() * Math.PI * 2, rr = r() * 78; g += `<rect x="${f(200 + Math.cos(a) * rr - 4)}" y="${f(145 + Math.sin(a) * rr - 4)}" width="8" height="8" fill="${r() < .3 ? c : "#fff"}" opacity="${(.4 + r() * .6).toFixed(2)}"/>`; }
+    g += `<circle cx="172" cy="114" r="15" fill="#fff" opacity=".55"/>`;
+  } else {
+    g += `<g transform="rotate(-24 200 150)"><rect x="-140" y="126" width="680" height="48" fill="url(#${u}bm)" opacity=".2"/>`;
+    [[146, 5, 1], [156, 2, .8], [124, 1.5, .6], [182, 2.5, .7], [100, 1, .45], [206, 1.2, .4]].forEach(([y, h, o]) => { g += `<rect x="-140" y="${y}" width="680" height="${h}" fill="url(#${u}bm)" opacity="${o}"/>`; });
+    g += `</g>` + dust(28);
+  }
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<radialGradient id="${u}bg" cx="50%" cy="56%" r="70%"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset=".55" stop-color="${c}" stop-opacity=".12"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient>
+<linearGradient id="${u}ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#d4d4d8"/><stop offset=".52" stop-color="#6c6c72"/><stop offset=".68" stop-color="#f1f1f3"/><stop offset="1" stop-color="#8f8f95"/></linearGradient>
+<linearGradient id="${u}bm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset=".38" stop-color="${c}" stop-opacity=".75"/><stop offset=".5" stop-color="#fff"/><stop offset=".62" stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>
+</defs><rect width="400" height="300" fill="#060607"/><rect width="400" height="300" fill="url(#${u}bg)"/>${g}</svg>`;
+}
+function poster(p) {
+  const img = safeImg(p.img);
+  if (img) return `<span class="poster"><img src="${esc(img)}" alt="" loading="lazy"></span>`;
+  const t = themeOf(p.theme);
+  return `<span class="poster">${art(t.motif, t.color, hash(p.id))}</span>`;
+}
+function drawBeams() {
+  const r = rng(2026);
+  let s = `<defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3121f" stop-opacity="0"/><stop offset=".3" stop-color="#e3121f" stop-opacity=".55"/><stop offset=".5" stop-color="#ffd9dc"/><stop offset=".7" stop-color="#e3121f" stop-opacity=".55"/><stop offset="1" stop-color="#e3121f" stop-opacity="0"/></linearGradient>
+<radialGradient id="hh" cx="50%" cy="28%" r="55%"><stop offset="0" stop-color="#e3121f" stop-opacity=".36"/><stop offset=".45" stop-color="#7a0710" stop-opacity=".16"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient>
+<linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#e3121f" stop-opacity="0"/><stop offset="1" stop-color="#e3121f" stop-opacity=".22"/></linearGradient>
+<linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2433" stop-opacity=".3"/><stop offset="1" stop-color="#ff2433" stop-opacity="0"/></linearGradient></defs>
+<rect width="1600" height="900" fill="#050505"/><rect width="1600" height="900" fill="url(#hh)"/><rect width="1600" height="900" fill="url(#hf)"/>
+<polygon points="110,0 150,0 660,900 240,900" fill="url(#hc)"/><polygon points="1450,0 1490,0 1360,900 940,900" fill="url(#hc)"/>`;
+  const beam = (ang, list) => `<g transform="rotate(${ang} 800 290)">` + list.map(([y, h, o]) => `<rect x="-500" y="${y}" width="2600" height="${h}" fill="url(#hb)" opacity="${o}"/>`).join("") + `</g>`;
+  s += beam(-21, [[258, 66, .1], [288, 4, .9], [298, 1.6, .7], [316, 2.5, .55], [246, 1.2, .45], [346, 1, .3]]);
+  s += beam(13, [[326, 40, .06], [350, 2, .5], [370, 1, .35]]);
+  for (let i = 0; i < 90; i++) s += `<circle cx="${Math.round(r() * 1600)}" cy="${Math.round(r() * 720)}" r="${(.6 + r() * 1.8).toFixed(1)}" fill="${r() < .35 ? "#ff4b57" : "#fff"}" opacity="${(.15 + r() * .55).toFixed(2)}"/>`;
+  $("#beams").innerHTML = s;
+}
+function drawCrowd() {
+  const r = rng(909), f = n => n.toFixed(1);
+  let back = "", front = "", lights = "";
+  const person = (x, b, s, raise) => {
+    let p = `<circle cx="${f(x)}" cy="${f(b - 66 * s)}" r="${f(15 * s)}"/><rect x="${f(x - 6 * s)}" y="${f(b - 58 * s)}" width="${f(12 * s)}" height="${f(16 * s)}"/>`;
+    p += `<path d="M${f(x - 32 * s)} ${b + 40} L${f(x - 32 * s)} ${f(b - 18 * s)} Q${f(x - 30 * s)} ${f(b - 44 * s)} ${f(x - 12 * s)} ${f(b - 46 * s)} L${f(x + 12 * s)} ${f(b - 46 * s)} Q${f(x + 30 * s)} ${f(b - 44 * s)} ${f(x + 32 * s)} ${f(b - 18 * s)} L${f(x + 32 * s)} ${b + 40} Z"/>`;
+    if (raise) {
+      const arm = sd => {
+        const sx = x + sd * 22 * s, sy = b - 36 * s, ex = sx + sd * (6 + r() * 26) * s, ey = sy - (76 + r() * 34) * s;
+        if (r() < .45) lights += `<circle cx="${f(ex)}" cy="${f(ey - 6 * s)}" r="${f(16 * s)}" fill="url(#ph)"/><rect x="${f(ex - 3.5 * s)}" y="${f(ey - 12 * s)}" width="${f(7 * s)}" height="${f(11 * s)}" rx="1" fill="#fff" opacity=".9"/>`;
+        return `<line x1="${f(sx)}" y1="${f(sy)}" x2="${f(ex)}" y2="${f(ey)}" stroke-width="${f(10 * s)}"/>`;
+      };
+      const sd = r() < .5 ? -1 : 1; p += arm(sd); if (r() < .35) p += arm(-sd);
+    }
+    return p;
+  };
+  for (let x = -20; x < 1640; x += 30 + r() * 22) back += person(x, 196, .78, r() < .3);
+  for (let x = -10; x < 1640; x += 44 + r() * 30) front += person(x, 224, 1.08, r() < .32);
+  $("#crowd").innerHTML = `<defs><radialGradient id="ph"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#ff4b57" stop-opacity="0"/></radialGradient><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3121f" stop-opacity="0"/><stop offset="1" stop-color="#e3121f" stop-opacity=".28"/></linearGradient></defs><rect width="1600" height="220" fill="url(#cg)"/><g fill="#23070a" stroke="#23070a" stroke-linecap="round">${back}</g><g fill="#000" stroke="#000" stroke-linecap="round">${front}</g>${lights}`;
+}
+
+/* ---------- javni deo ---------- */
+function renderPublic() {
+  const S = D.settings;
+  $$("[data-s]").forEach(el => { const v = S[el.dataset.s]; if (v) el.textContent = v; });
+  $("#rAgeL").textContent = `Svi u rezervaciji imaju ${S.minAge}+ godina`;
+  $("#footTxt").textContent = `© ${new Date().getFullYear()} ${S.name} · Žurke po Srbiji · ${S.minAge}+ · Rezervacije se potvrđuju porukom`;
+  const ups = upcoming(), cities = [...new Set(ups.map(p => p.city).filter(Boolean))];
+  const stats = [[ups.length, ["žurka u najavi", "žurke u najavi", "žurki u najavi"]], [cities.length, ["grad", "grada", "gradova"]], [D.themes.length, ["tema", "teme", "tema"]]];
+  $("#stats").innerHTML = stats.map(([n, f]) => `<div><dt>${plural(n, f)}</dt><dd class="chrome">${n}</dd></div>`).join("");
+  $("#sampleNote").hidden = !D.parties.some(p => p.sample);
+  renderTicket(); renderFilters(); renderEvents(); renderThemes(); renderRoute(); renderRes(); renderGallery(); renderFaq(); renderContact();
+}
+function renderTicket() {
+  const n = upcoming()[0], el = $("#nextTicket");
+  if (!n) {
+    el.innerHTML = `<div class="tk-main"><span class="tk-kick">Sledeća žurka</span><h2 class="tk-title chrome">Novi datumi uskoro</h2><p class="tk-meta">Prati nas na Instagramu da prvi saznaš gde se vidimo.</p>${igUser() ? `<div class="tk-act"><a class="btn red sm" href="https://www.instagram.com/${encodeURIComponent(igUser())}/" target="_blank" rel="noopener">Zaprati nas</a></div>` : ""}</div><div class="tk-stub" aria-hidden="true"><span class="d">B</span></div>`;
+    return;
+  }
+  const x = dp(n);
+  el.innerHTML = `<div class="tk-main"><span class="tk-kick">Sledeća žurka</span><h2 class="tk-title chrome">${esc(n.title)}</h2><p class="tk-meta">${esc(n.city)} · ${esc(fmtLong(n))} · <span class="nw">${esc(n.start)}</span></p><p class="tk-count" id="tkCount">${esc(countdown(n))}</p><div class="tk-act">${canBook(n) ? `<button type="button" class="btn red sm" data-book="${esc(n.id)}">Rezerviši</button>` : ""}<button type="button" class="btn sm" data-open="${esc(n.id)}">Detalji</button></div></div><div class="tk-stub" aria-hidden="true"><span class="d chrome">${x.d}</span><span class="m">${MON[x.m]}</span><span class="s">${esc(STATUS[n.status])}</span></div>`;
+}
+function renderFilters() {
+  const ups = upcoming(), cities = [...new Set(ups.map(p => p.city).filter(Boolean))];
+  if (fCity && !cities.includes(fCity)) fCity = "";
+  $("#cityChips").innerHTML = [["", "Svi gradovi"]].concat(cities.map(c => [c, c])).map(([v, l]) => `<button type="button" class="chip" aria-pressed="${v === fCity}" data-city="${esc(v)}">${esc(l)}</button>`).join("");
+  const used = D.themes.filter(t => ups.some(p => p.theme === t.id));
+  if (fTheme && !used.some(t => t.id === fTheme)) fTheme = "";
+  $("#themeFilter").innerHTML = `<option value="">Sve teme</option>` + used.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+  $("#themeFilter").value = fTheme;
+}
+function renderEvents() {
+  const all = upcoming(), list = all.filter(p => (!fCity || p.city === fCity) && (!fTheme || p.theme === fTheme));
+  const el = $("#events");
+  if (!all.length) { el.innerHTML = `<li class="empty"><b>Novi datumi stižu uskoro</b><span class="mut">Prati nas na Instagramu da prvi saznaš.</span></li>`; return; }
+  if (!list.length) { el.innerHTML = `<li class="empty"><b>Za ovaj izbor nema žurki u najavi</b><button type="button" class="btn sm" data-city="">Prikaži sve žurke</button></li>`; return; }
+  el.innerHTML = list.map(p => {
+    const t = themeOf(p.theme), x = dp(p);
+    const from = [p.entry ? `ulaz ${price(p.entry)}` : "ulaz besplatan", p.table ? `sto ${price(p.table)}` : ""].filter(Boolean).join(" · ");
+    return `<li class="ev${p.status === "rasprodato" ? " out" : ""}">
+      <div class="ev-date"><span class="d chrome">${x.d}</span><span class="m">${MON[x.m]}</span><span class="w">${WD_L[x.wd]}</span></div>
+      <div class="ev-art">${poster(p)}</div>
+      <div class="ev-main">
+        <div class="ev-tags">${t.name ? `<span class="tag" style="--c:${esc(t.color)}"><i></i>${esc(t.name)}</span>` : ""}<span class="st st-${esc(p.status)}">${esc(STATUS[p.status])}</span></div>
+        <h3 class="chrome">${esc(p.title)}</h3>
+        <p class="meta">${ico("pin")}<span>${esc(p.city)} · ${esc(p.venue || "lokacija stiže u poruci")}</span></p>
+        <p class="meta">${ico("clock")}<span class="nw">${esc(p.start)}–${esc(p.end)}</span><span>· ${esc(from)}</span></p>
+      </div>
+      <div class="ev-act">${canBook(p) ? `<button type="button" class="btn red sm" data-book="${esc(p.id)}">Rezerviši</button>` : ""}<button type="button" class="btn sm" data-open="${esc(p.id)}">Detalji</button></div>
+    </li>`;
+  }).join("");
+}
+function renderThemes() {
+  const ups = upcoming();
+  $("#themes").innerHTML = D.themes.map(t => {
+    const nx = ups.find(p => p.theme === t.id);
+    return `<button type="button" class="th" data-theme-go="${esc(t.id)}">
+      <span class="th-art">${art(t.motif, t.color, hash(t.id))}</span>
+      <span class="th-body"><span class="th-name chrome">${esc(t.name)}</span>${t.desc ? `<span class="th-desc">${esc(t.desc)}</span>` : ""}${t.dress ? `<span class="th-meta"><b>Dress code:</b> ${esc(t.dress)}</span>` : ""}<span class="th-next">${nx ? `Sledeća: ${esc(fmtShort(nx))} · ${esc(nx.city)}` : "Novi datum uskoro"}</span></span>
+    </button>`;
+  }).join("") || `<p class="mut">Teme će uskoro biti objavljene.</p>`;
+}
+function renderRoute() {
+  const ups = upcoming(), by = new Map();
+  ups.forEach(p => { if (!p.city) return; if (!by.has(p.city)) by.set(p.city, []); by.get(p.city).push(p); });
+  const el = $("#route");
+  el.style.setProperty("--n", Math.max(1, by.size));
+  $("#turneja").hidden = !by.size;
+  el.innerHTML = [...by.entries()].map(([city, ps], i) => `<li class="stop"><button type="button" data-city="${esc(city)}" aria-pressed="${city === fCity}"><span class="stop-dot">${i + 1}</span><span class="stop-city chrome">${esc(city)}</span><span class="stop-date">${esc(fmtShort(ps[0]))}</span><span class="stop-n">${ps.length} ${plural(ps.length, ["žurka", "žurke", "žurki"])} u najavi</span></button></li>`).join("");
+}
+function renderGallery() {
+  const g = D.gallery.filter(x => safeImg(x.img));
+  $("#galerija").hidden = !g.length;
+  $("#gal").innerHTML = g.map(x => `<figure class="gi"><img src="${esc(safeImg(x.img))}" alt="${esc(x.caption || "Fotografija sa žurke")}" loading="lazy">${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ""}</figure>`).join("");
+}
+function renderFaq() {
+  $("#faq").innerHTML = D.faq.map(f => `<details><summary>${esc(f.q)}${ico("chev")}</summary><p>${esc(f.a)}</p></details>`).join("");
+  $("#pitanja").hidden = !D.faq.length;
+}
+function renderContact() {
+  const S = D.settings, ig = igUser(), wa = waNum(), items = [];
+  if (ig) items.push(`<li><span class="ci">${ico("ig")}</span><span><b>Instagram</b><a href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener">@${esc(ig)}</a></span></li>`);
+  if (wa) items.push(`<li><span class="ci">${ico("chat")}</span><span><b>WhatsApp</b><a href="https://wa.me/${wa}" target="_blank" rel="noopener">+${esc(wa)}</a></span></li>`);
+  if (S.phone) items.push(`<li><span class="ci">${ico("phone")}</span><span><b>Telefon</b><span class="v">${esc(S.phone)}</span></span></li>`);
+  if (S.email) items.push(`<li><span class="ci">${ico("mail")}</span><span><b>Email</b><span class="v">${esc(S.email)}</span></span></li>`);
+  $("#contact").innerHTML = items.join("") || `<li><span class="ci">${ico("chat")}</span><span><b>Kontakt</b><span class="v">Uskoro</span></span></li>`;
+}
+
+/* ---------- rezervacija ---------- */
+function resTypes(p) {
+  const t = [{ id: "entry", label: "Ulaz", price: p.entry, unit: "po osobi" }];
+  if (p.table > 0) t.push({ id: "table", label: "Sto", price: p.table, seats: p.tableSeats, unit: `do ${p.tableSeats} osoba` });
+  if (p.vip > 0) t.push({ id: "vip", label: "VIP separe", price: p.vip, seats: p.vipSeats, unit: `do ${p.vipSeats} osoba` });
+  return t;
+}
+function renderRes() {
+  const list = upcoming().filter(canBook), sel = $("#rParty");
+  $("#resEmpty").hidden = !!list.length;
+  $("#resForm").hidden = !list.length || !$("#resDone").hidden;
+  if (!list.length) return;
+  const cur = list.some(p => p.id === resPick) ? resPick : list[0].id;
+  sel.innerHTML = list.map(p => `<option value="${esc(p.id)}">${esc(p.title)} · ${esc(p.city)} · ${esc(fmtShort(p))}</option>`).join("");
+  sel.value = cur; resPick = cur; renderTypes();
+}
+function renderTypes() {
+  const p = D.parties.find(x => x.id === $("#rParty").value); if (!p) return;
+  const prev = ($("#rTypes input:checked") || {}).value;
+  const ts = resTypes(p), pick = ts.some(t => t.id === prev) ? prev : (ts.find(t => t.id === "table") || ts[0]).id;
+  $("#rTypes").innerHTML = ts.map(t => `<label class="opt"><input type="radio" name="rType" value="${t.id}"${t.id === pick ? " checked" : ""}><span class="t"><b>${t.label}</b><small>${esc(t.unit)}</small></span><span class="p">${price(t.price)}</span></label>`).join("");
+  updTotal();
+}
+function calc() {
+  const p = D.parties.find(x => x.id === $("#rParty").value) || upcoming()[0];
+  const ts = resTypes(p), t = ts.find(x => x.id === ($("#rTypes input:checked") || {}).value) || ts[0];
+  const n = Math.min(40, Math.max(1, parseInt($("#rPeople").value, 10) || 1));
+  const units = t.seats ? Math.ceil(n / t.seats) : n;
+  return { p, t, n, units, total: t.price * units };
+}
+function updTotal() {
+  const c = calc();
+  $("#rTotal").textContent = price(c.total);
+  $("#rHint").textContent = c.t.seats ? (c.units > 1 ? `Za ${c.n} osoba potrebno je ${c.units} × ${c.t.label.toLowerCase()} (${c.t.unit}).` : `${c.t.label}: ${c.t.unit}.`) : `${price(c.t.price)} × ${c.n} ${plural(c.n, ["osoba", "osobe", "osoba"])}`;
+}
+$("#rParty").addEventListener("change", e => { resPick = e.target.value; renderTypes(); });
+$("#rTypes").addEventListener("change", updTotal);
+$("#rPeople").addEventListener("input", updTotal);
+$("#rPeople").addEventListener("blur", () => { $("#rPeople").value = calc().n; updTotal(); });
+$("#rMinus").addEventListener("click", () => { $("#rPeople").value = Math.max(1, calc().n - 1); updTotal(); });
+$("#rPlus").addEventListener("click", () => { $("#rPeople").value = Math.min(40, calc().n + 1); updTotal(); });
+const V = {
+  rName: el => el.value.trim().length >= 2 ? "" : "Upiši ime i prezime, po njemu te nalazimo na listi.",
+  rPhone: el => el.value.replace(/\D/g, "").length >= 8 ? "" : "Upiši broj telefona, npr. 064 123 4567. Na njega šaljemo potvrdu.",
+  rAge: el => el.checked ? "" : `Potvrdi da svi imaju ${D.settings.minAge}+ godina, to je uslov za ulaz.`
+};
+const errOf = el => $("#e" + el.id.slice(1));
+function setErr(el, m) { errOf(el).textContent = m; el.classList.toggle("bad", !!m); el.setAttribute("aria-invalid", m ? "true" : "false"); }
+Object.keys(V).forEach(id => {
+  const el = $("#" + id);
+  if (id !== "rAge") el.addEventListener("blur", () => { if (el.value.trim()) { el.dataset.t = "1"; setErr(el, V[id](el)); } });
+  el.addEventListener(id === "rAge" ? "change" : "input", () => { if (el.dataset.t || errOf(el).textContent) setErr(el, V[id](el)); });
+});
+(() => { const d = store.get("guest"); if (d) { $("#rName").value = d.name || ""; $("#rPhone").value = d.phone || ""; $("#rIg").value = d.ig || ""; } })();
+let lastMsg = "";
+$("#resForm").addEventListener("submit", e => {
+  e.preventDefault();
+  let first = null;
+  Object.keys(V).forEach(id => { const el = $("#" + id); el.dataset.t = "1"; const m = V[id](el); setErr(el, m); if (m && !first) first = el; });
+  if (first) { first.focus(); return; }
+  const c = calc(), name = $("#rName").value.trim(), phone = $("#rPhone").value.trim(), ig = $("#rIg").value.trim().replace(/^@+/, ""), note = $("#rNote").value.trim();
+  store.set("guest", { name, phone, ig });
+  lastMsg = [`Zdravo! Želim rezervaciju za ${D.settings.name}.`, "", `Žurka: ${c.p.title}, ${c.p.city} (${fmtShort(c.p)} u ${c.p.start})`, `Rezervacija: ${c.t.label}${c.t.seats && c.units > 1 ? ` × ${c.units}` : ""}`, `Broj osoba: ${c.n}`, `Ime: ${name}`, `Telefon: ${phone}`, ig ? `Instagram: @${ig}` : "", note ? `Napomena: ${note}` : "", `Okvirno: ${price(c.total)}`].filter((l, i) => l || i === 1).join("\n");
+  const wa = waNum(), igu = igUser(), S = D.settings;
+  const btns = [];
+  if (wa) btns.push(`<a class="btn red" href="https://wa.me/${wa}?text=${encodeURIComponent(lastMsg)}" target="_blank" rel="noopener">${ico("chat")} Pošalji na WhatsApp</a>`);
+  if (igu) btns.push(`<a class="btn${wa ? "" : " red"}" id="igGo" href="https://ig.me/m/${encodeURIComponent(igu)}" target="_blank" rel="noopener">${ico("send")} Kopiraj i otvori Instagram poruke</a>`);
+  $("#resDone").innerHTML = `<h3 class="chrome">Još samo jedna poruka</h3><p class="mut">Pošalji ovaj tekst i čekaj potvrdu. Rezervacija važi kad je potvrdimo.</p><pre class="msg" id="msgText"></pre><div class="done-act">${btns.join("")}<div class="row2"><button type="button" class="btn" id="cpMsg">${ico("copy")} Kopiraj tekst</button><button type="button" class="btn" id="edMsg">Izmeni</button></div>${S.phone ? `<p class="mut small">Ili pozovi: <b>${esc(S.phone)}</b></p>` : ""}</div>`;
+  $("#msgText").textContent = lastMsg;
+  const ig2 = $("#igGo"); if (ig2) ig2.addEventListener("click", () => { copy(lastMsg).then(ok => toast(ok ? "Tekst je kopiran, nalepi ga u poruku" : "Kopiraj tekst iznad pa ga nalepi u poruku")); });
+  $("#cpMsg").addEventListener("click", () => copy(lastMsg).then(ok => toast(ok ? "Tekst je kopiran" : "Označi tekst iznad i kopiraj ga")));
+  $("#edMsg").addEventListener("click", () => { $("#resDone").hidden = true; $("#resForm").hidden = false; $("#rName").focus(); });
+  $("#resForm").hidden = true; $("#resDone").hidden = false;
+  $("#resDone").scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" });
+});
+function openBook(id) {
+  closeAll();
+  resPick = id || resPick; $("#resDone").hidden = true; $("#resForm").hidden = false;
+  renderRes();
+  $("#rezervacija").scrollIntoView({ behavior: RM ? "auto" : "smooth" });
+  setTimeout(() => $("#rName").focus({ preventScroll: true }), RM ? 0 : 600);
+}
+
+/* ---------- prozor žurke ---------- */
+function openParty(id) {
+  const p = D.parties.find(x => x.id === id); if (!p) return;
+  curParty = p;
+  const t = themeOf(p.theme), x = dp(p), ig = igUser();
+  $("#pdArt").innerHTML = poster(p) + `<div class="pd-over"><span class="d chrome">${x.d}. ${MON[x.m]}</span><span class="m">${esc(p.city)}</span></div>`;
+  $("#pdKick").textContent = [t.name, STATUS[p.status]].filter(Boolean).join(" · ");
+  $("#pdTitle").textContent = p.title;
+  $("#pdDesc").textContent = p.desc || t.desc || "";
+  const rows = [["cal", "Datum", fmtFull(p)], ["clock", "Vreme", `${p.start}–${p.end}`], ["pin", "Grad", p.city], ["pin", "Lokacija", p.venue || "Stiže u poruci posle potvrde"], ["ticket", "Ulaz", price(p.entry)]];
+  if (p.table) rows.push(["users", "Sto", `${price(p.table)} · do ${p.tableSeats} osoba`]);
+  if (p.vip) rows.push(["users", "VIP separe", `${price(p.vip)} · do ${p.vipSeats} osoba`]);
+  if (t.dress) rows.push(["shirt", "Dress code", t.dress]);
+  if (endOf(p) > Date.now()) rows.push(["clock", "Do početka", countdown(p).replace(/^Počinje /, "")]);
+  $("#pdFacts").innerHTML = rows.map(([i, k, v]) => `<dt>${ico(i)}${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  const igA = ig ? `<a class="btn" href="https://ig.me/m/${encodeURIComponent(ig)}" target="_blank" rel="noopener">${ico("send")} Piši nam</a>` : "";
+  $("#pdActions").innerHTML = canBook(p) && endOf(p) > Date.now() ? `<button type="button" class="btn red" data-book="${esc(p.id)}">${ico("ticket")} Rezerviši mesto</button>${igA}`
+    : p.status === "rasprodato" ? `<p class="mut">Mesta su popunjena. Piši nam za listu čekanja.</p>${igA}` : `<p class="mut">Prodaja još nije počela.</p>${igA}`;
+  openDlg($("#partyDlg"));
+  try { history.replaceState(null, "", "#" + p.id); } catch (e) {}
+}
+
+/* ---------- dijalozi, poruke ---------- */
+const focusStack = [];
+function openDlg(d) { if (d.open) return; focusStack.push(document.activeElement); d.showModal(); }
+function closeAll() { $$("dialog[open]").forEach(d => d.close()); }
+$$("dialog").forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  d.addEventListener("close", () => {
+    const f = focusStack.pop(); if (f && f.focus && document.contains(f)) f.focus({ preventScroll: true });
+    if (d.id === "partyDlg" && curParty && location.hash === "#" + curParty.id) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  });
+});
+const topLayer = () => { const o = $$("dialog[open]"); return o.length ? o[o.length - 1] : document.body; };
+let toastT = 0;
+function toast(m) { const t = $("#toast"); topLayer().appendChild(t); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2800); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  try { const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; topLayer().appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; } catch (e) { return false; }
+}
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  const c = t.closest("[data-close]"); if (c) { c.closest("dialog").close(); return; }
+  const b = t.closest("[data-book]"); if (b) { openBook(b.dataset.book); return; }
+  const o = t.closest("[data-open]"); if (o) { openParty(o.dataset.open); return; }
+  const ct = t.closest("[data-city]"); if (ct) { fCity = ct.dataset.city; if (!fCity) fTheme = ""; renderFilters(); renderEvents(); renderRoute(); if (ct.closest("#route")) $("#zurke").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); return; }
+  const th = t.closest("[data-theme-go]"); if (th) { const id = th.dataset.themeGo; if (!upcoming().some(p => p.theme === id)) { toast("Za ovu temu novi datum stiže uskoro"); return; } fTheme = id; fCity = ""; renderFilters(); renderEvents(); renderRoute(); $("#zurke").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); return; }
+  if (t.closest(".nav a")) { $("#nav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false"); }
+});
+$("#themeFilter").addEventListener("change", e => { fTheme = e.target.value; renderEvents(); });
+$("#menuBtn").addEventListener("click", () => { const o = $("#nav").classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", String(o)); });
+const galBy = dir => { const g = $("#gal"); g.scrollBy({ left: dir * Math.max(240, g.clientWidth * .8), behavior: RM ? "auto" : "smooth" }); };
+$("#galPrev").addEventListener("click", () => galBy(-1));
+$("#galNext").addEventListener("click", () => galBy(1));
+$("#gal").addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); galBy(1); } if (e.key === "ArrowLeft") { e.preventDefault(); galBy(-1); } });
+
+/* ---------- uređivanje (samo vlasnik i urednici) ---------- */
+let adTab = "parties", editing = null, ask = "";
+const TABS = [["parties", "Žurke"], ["themes", "Teme"], ["faq", "Pitanja"], ["gallery", "Galerija"], ["settings", "Podešavanja"]];
+function slug(s) { const m = { č: "c", ć: "c", š: "s", ž: "z", đ: "dj" }; return String(s).toLowerCase().replace(/[čćšžđ]/g, c => m[c]).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "stavka"; }
+function uniq(base, list, self) { let id = base, n = 2; while (list.some(x => x.id === id && x !== self)) id = base + "-" + (n++); return id; }
+function commit() {
+  dirty = JSON.stringify(D) !== JSON.stringify(PUB);
+  if (dirty) store.set("draft", { base: PUB.rev, data: D }); else store.del("draft");
+  renderPublic(); renderBar(); if ($("#adminDlg").open) renderAdmin();
+}
+function renderBar() {
+  $("#adminBar").hidden = !EDITOR; document.body.classList.toggle("editor", EDITOR);
+  $("#abState").textContent = LOCAL ? (dirty ? "Izmene čekaju: preuzmi novi fajl" : "Uređivanje u ovom pregledaču") : (dirty ? "Pregled neobjavljenih izmena" : "Ti uređuješ ovaj sajt");
+  $("#abPublish").hidden = !dirty;
+}
+function openAdmin() { renderAdmin(); openDlg($("#adminDlg")); }
+const fld = (id, label, ctl, req, hint) => `<div class="fld"><label for="${id}">${label}${req ? ' <span class="req" aria-hidden="true">*</span>' : ""}</label>${ctl}${hint ? `<small>${hint}</small>` : ""}</div>`;
+const inp = (id, v, extra) => `<input id="${id}" value="${esc(v)}" ${extra || ""}>`;
+const num = (id, v) => `<input id="${id}" type="number" inputmode="numeric" min="0" step="1" value="${esc(v)}">`;
+const delBtns = (key, label) => ask === key ? `<span class="ad-ask">Obrisati „${esc(label)}”? <button type="button" class="btn red sm" data-ad="yes:${esc(key)}">Da, obriši</button><button type="button" class="btn sm" data-ad="no">Odustani</button></span>` : "";
+function renderAdmin() {
+  $("#adState").textContent = LOCAL ? (dirty ? "Izmene su sačuvane u ovom pregledaču" : "Nema novih izmena") : (dirty ? "Neobjavljene izmene" : "Sve je objavljeno");
+  $("#adPublish").disabled = !dirty || busy; $("#adReset").disabled = !dirty;
+  $("#adTabs").innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === adTab}" data-ad="tab:${k}">${l}</button>`).join("");
+  const b = $("#adBody");
+  if (editing) b.innerHTML = editing.kind === "party" ? partyForm() : editing.kind === "theme" ? themeForm() : faqForm();
+  else b.innerHTML = ({ parties: partyList, themes: themeList, faq: faqList, gallery: galAdmin, settings: setForm })[adTab]();
+}
+function partyList() {
+  const now = Date.now(), all = D.parties.slice().sort((a, b) => (startOf(a) || 0) - (startOf(b) || 0));
+  const up = all.filter(p => !(endOf(p) <= now)), past = all.filter(p => endOf(p) <= now);
+  const row = p => { const t = themeOf(p.theme), k = "party:" + p.id; return `<li class="ad-row${endOf(p) <= now ? " past" : ""}"><span class="ad-date">${esc(fmtNum(p))}</span><span class="ad-t"><b>${esc(p.title)}</b><small>${esc([p.city, t.name, STATUS[p.status], p.sample ? "primer" : ""].filter(Boolean).join(" · "))}</small></span>${delBtns(k, p.title) || `<span class="ad-btns"><button type="button" class="btn sm" data-ad="edit-party:${esc(p.id)}">Izmeni</button><button type="button" class="btn sm" data-ad="dup-party:${esc(p.id)}">Dupliraj</button><button type="button" class="btn sm danger" data-ad="ask:${esc(k)}">Obriši</button></span>`}</li>`; };
+  return `<div class="ad-top"><button type="button" class="btn red" data-ad="new-party">+ Dodaj žurku</button><span class="mut small">${up.length} u najavi${past.length ? ` · ${past.length} prošlih` : ""}</span></div>` +
+    (all.length ? `<ul class="ad-list">${up.map(row).join("")}${past.length ? `<li class="ad-sep">Prošle žurke (ne prikazuju se na sajtu)</li>${past.map(row).join("")}` : ""}</ul>` : `<p class="ad-empty">Još nema žurki. Dodaj prvu: naziv, grad, datum i temu.</p>`);
+}
+function partyForm() {
+  const p = editing.data, cities = [...new Set(D.parties.map(x => x.city).filter(Boolean))];
+  const img = safeImg(p.img);
+  const imgUI = ASSETS ? `<div class="fld"><span class="lbl">Plakat</span><div class="img-row">${img ? `<img src="${esc(img)}" alt="Plakat žurke">` : `<span class="mut small">Bez slike: plakat se pravi iz teme.</span>`}<input type="file" accept="image/*" id="pImgFile" class="sr"><label for="pImgFile" class="btn sm">Otpremi sliku</label>${img ? `<button type="button" class="btn sm" data-ad="img-clear">Ukloni sliku</button>` : ""}</div></div>`
+    : `<p class="mut small">Plakat se pravi iz teme. Svoju sliku možeš da otpremiš kad sajt otvoriš na claude.ai kao vlasnik.</p>`;
+  return `<form class="ad-form" id="adForm" novalidate><h3>${editing.isNew ? "Nova žurka" : "Izmena žurke"}</h3><div class="ad-grid">
+    ${fld("pTitle", "Naziv žurke", inp("pTitle", p.title, 'placeholder="npr. Red Room"'), 1)}
+    ${fld("pTheme", "Tema", `<select id="pTheme"><option value="">Bez teme</option>${D.themes.map(t => `<option value="${esc(t.id)}"${t.id === p.theme ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>`)}
+    ${fld("pCity", "Grad", inp("pCity", p.city, 'list="cityList" placeholder="npr. Beograd"') + `<datalist id="cityList">${cities.map(c => `<option value="${esc(c)}">`).join("")}</datalist>`, 1)}
+    ${fld("pVenue", "Klub ili lokacija", inp("pVenue", p.venue, 'placeholder="Prazno: stiže u poruci"'))}
+    ${fld("pDate", "Datum", inp("pDate", p.date, 'type="date"'), 1)}
+    ${fld("pStart", "Početak", inp("pStart", p.start, 'type="time"'))}
+    ${fld("pEnd", "Kraj", inp("pEnd", p.end, 'type="time"'))}
+    ${fld("pStatus", "Status", `<select id="pStatus">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}"${k === p.status ? " selected" : ""}>${l}</option>`).join("")}</select>`)}
+    ${fld("pEntry", "Ulaz (din)", num("pEntry", p.entry), 0, "0 = besplatan ulaz")}
+    ${fld("pTable", "Sto (din)", num("pTable", p.table), 0, "0 = bez stolova")}
+    ${fld("pTableSeats", "Osoba za stolom", num("pTableSeats", p.tableSeats))}
+    ${fld("pVip", "VIP separe (din)", num("pVip", p.vip), 0, "0 = bez separea")}
+    ${fld("pVipSeats", "Osoba u separeu", num("pVipSeats", p.vipSeats))}
+  </div>${fld("pDesc", "Opis", `<textarea id="pDesc" rows="3" placeholder="Šta gosti mogu da očekuju">${esc(p.desc)}</textarea>`)}${imgUI}
+  <p class="err" id="adErr" role="alert"></p><div class="ad-actions"><button type="submit" class="btn red">Sačuvaj žurku</button><button type="button" class="btn" data-ad="cancel">Odustani</button></div></form>`;
+}
+function readParty() {
+  const p = editing.data, v = id => ($("#" + id) || {}).value || "";
+  Object.assign(p, { title: v("pTitle"), theme: v("pTheme"), city: v("pCity"), venue: v("pVenue"), date: v("pDate"), start: v("pStart") || "23:00", end: v("pEnd") || "05:00", status: v("pStatus") || "prodaja", desc: v("pDesc") });
+  ["entry", "table", "tableSeats", "vip", "vipSeats"].forEach(k => { p[k] = Math.max(0, Math.round(Number(v("p" + k[0].toUpperCase() + k.slice(1))) || 0)); });
+  if (!p.tableSeats) p.tableSeats = 6; if (!p.vipSeats) p.vipSeats = 10;
+}
+function themeList() {
+  return `<div class="ad-top"><button type="button" class="btn red" data-ad="new-theme">+ Dodaj temu</button><span class="mut small">Teme se biraju kad dodaješ žurku.</span></div>` + (D.themes.length ? `<ul class="ad-list">${D.themes.map(t => { const k = "theme:" + t.id, n = D.parties.filter(p => p.theme === t.id).length; return `<li class="ad-row"><span class="ad-date"><span class="tag" style="--c:${esc(t.color)}"><i></i>${esc(MOTIFS.find(m => m[0] === t.motif)?.[1] || "")}</span></span><span class="ad-t"><b>${esc(t.name)}</b><small>${n} ${plural(n, ["žurka", "žurke", "žurki"])}${t.dress ? " · " + esc(t.dress) : ""}</small></span>${ask === k ? `<span class="ad-ask">Obrisati „${esc(t.name)}”?${n ? ` ${n} ${plural(n, ["žurka ostaje", "žurke ostaju", "žurki ostaje"])} bez teme.` : ""} <button type="button" class="btn red sm" data-ad="yes:${esc(k)}">Da, obriši</button><button type="button" class="btn sm" data-ad="no">Odustani</button></span>` : `<span class="ad-btns"><button type="button" class="btn sm" data-ad="edit-theme:${esc(t.id)}">Izmeni</button><button type="button" class="btn sm danger" data-ad="ask:${esc(k)}">Obriši</button></span>`}</li>`; }).join("")}</ul>` : `<p class="ad-empty">Još nema tema. Dodaj prvu, na primer Red Room ili Maskenbal.</p>`);
+}
+function themeForm() {
+  const t = editing.data;
+  return `<form class="ad-form" id="adForm" novalidate><h3>${editing.isNew ? "Nova tema" : "Izmena teme"}</h3><div class="ad-grid">
+    ${fld("tName", "Naziv teme", inp("tName", t.name, 'placeholder="npr. Maskenbal"'), 1)}
+    ${fld("tDress", "Dress code", inp("tDress", t.dress, 'placeholder="npr. Crveno i crno"'))}
+  </div>${fld("tDesc", "Opis", `<textarea id="tDesc" rows="2" placeholder="Muzika, atmosfera, šta je posebno">${esc(t.desc)}</textarea>`)}
+  <fieldset class="fld" style="border:0;padding:0;margin:0 0 14px"><legend class="lbl" style="margin-bottom:8px">Boja</legend><div class="sw">${SWATCH.map(([c, l]) => `<label><input type="radio" name="tColor" value="${c}"${c === t.color ? " checked" : ""}><i style="--c:${c}"></i>${l}</label>`).join("")}</div></fieldset>
+  <fieldset class="fld" style="border:0;padding:0;margin:0 0 14px"><legend class="lbl" style="margin-bottom:8px">Grafika</legend><div class="motifs">${MOTIFS.map(([m, l]) => `<label><input type="radio" name="tMotif" value="${m}"${m === t.motif ? " checked" : ""}>${art(m, t.color, hash(m))}<span>${l}</span></label>`).join("")}</div></fieldset>
+  <p class="err" id="adErr" role="alert"></p><div class="ad-actions"><button type="submit" class="btn red">Sačuvaj temu</button><button type="button" class="btn" data-ad="cancel">Odustani</button></div></form>`;
+}
+function readTheme() {
+  const t = editing.data;
+  t.name = $("#tName").value; t.dress = $("#tDress").value; t.desc = $("#tDesc").value;
+  t.color = ($("input[name=tColor]:checked") || {}).value || t.color; t.motif = ($("input[name=tMotif]:checked") || {}).value || t.motif;
+}
+function faqList() {
+  return `<div class="ad-top"><button type="button" class="btn red" data-ad="new-faq">+ Dodaj pitanje</button></div>` + (D.faq.length ? `<ul class="ad-list">${D.faq.map((f, i) => { const k = "faq:" + i; return `<li class="ad-row"><span class="ad-date">${i + 1}.</span><span class="ad-t"><b>${esc(f.q)}</b><small>${esc(String(f.a || "").slice(0, 90))}</small></span>${delBtns(k, f.q) || `<span class="ad-btns"><button type="button" class="btn sm" data-ad="up-faq:${i}" aria-label="Pomeri gore"${i ? "" : " disabled"}>↑</button><button type="button" class="btn sm" data-ad="down-faq:${i}" aria-label="Pomeri dole"${i < D.faq.length - 1 ? "" : " disabled"}>↓</button><button type="button" class="btn sm" data-ad="edit-faq:${i}">Izmeni</button><button type="button" class="btn sm danger" data-ad="ask:${k}">Obriši</button></span>`}</li>`; }).join("")}</ul>` : `<p class="ad-empty">Nema pitanja. Dodaj ona koja gosti najčešće postavljaju.</p>`);
+}
+function faqForm() {
+  const f = editing.data;
+  return `<form class="ad-form" id="adForm" novalidate><h3>${editing.isNew ? "Novo pitanje" : "Izmena pitanja"}</h3>${fld("qQ", "Pitanje", inp("qQ", f.q), 1)}${fld("qA", "Odgovor", `<textarea id="qA" rows="3">${esc(f.a)}</textarea>`)}<p class="err" id="adErr" role="alert"></p><div class="ad-actions"><button type="submit" class="btn red">Sačuvaj pitanje</button><button type="button" class="btn" data-ad="cancel">Odustani</button></div></form>`;
+}
+function galAdmin() {
+  const up = ASSETS ? `<input type="file" accept="image/*" multiple id="galFiles" class="sr"><label for="galFiles" class="btn red">+ Otpremi fotografije</label>` : `<p class="mut small">Fotografije možeš da otpremiš kad sajt otvoriš na claude.ai kao vlasnik.</p>`;
+  return `<div class="ad-top">${up}<span class="mut small">Galerija se prikazuje na sajtu čim dodaš prvu fotografiju.</span></div>` + (D.gallery.length ? `<div class="gal-ad">${D.gallery.map((g, i) => { const k = "gal:" + i; return `<div class="gi-a"><img src="${esc(safeImg(g.img))}" alt=""><div class="gi-b"><label class="sr" for="cap${i}">Opis fotografije ${i + 1}</label><input id="cap${i}" data-cap="${i}" value="${esc(g.caption)}" placeholder="Opis (opciono)">${ask === k ? `<span class="ad-ask">Obrisati? <button type="button" class="btn red sm" data-ad="yes:${k}">Da</button><button type="button" class="btn sm" data-ad="no">Ne</button></span>` : `<div class="gi-row"><button type="button" class="btn sm" data-ad="gl:${i}" aria-label="Pomeri levo"${i ? "" : " disabled"}>←</button><button type="button" class="btn sm" data-ad="gr:${i}" aria-label="Pomeri desno"${i < D.gallery.length - 1 ? "" : " disabled"}>→</button><button type="button" class="btn sm danger" data-ad="ask:${k}">Obriši</button></div>`}</div></div>`; }).join("")}</div>` : `<p class="ad-empty">Još nema fotografija.</p>`);
+}
+function setForm() {
+  const S = D.settings, ns = D.parties.filter(p => p.sample).length;
+  return `<form class="ad-form" id="adForm" data-kind="settings" novalidate><h3>Podešavanja</h3><div class="ad-grid">
+    ${fld("sName", "Naziv", inp("sName", S.name), 1)}
+    ${fld("sIg", "Instagram korisničko ime", inp("sIg", S.instagram, 'placeholder="buumerangs" autocapitalize="off"'))}
+    ${fld("sWa", "WhatsApp broj", inp("sWa", S.whatsapp, 'inputmode="tel" placeholder="381641234567"'), 0, "Sa pozivnim brojem, bez + i razmaka")}
+    ${fld("sPhone", "Telefon za prikaz", inp("sPhone", S.phone, 'inputmode="tel" placeholder="064 123 4567"'))}
+    ${fld("sEmail", "Email", inp("sEmail", S.email, 'type="email" placeholder="rezervacije@primer.rs"'))}
+    ${fld("sAge", "Najmanji uzrast", num("sAge", S.minAge))}
+    ${fld("sPay", "Napomena o plaćanju", inp("sPay", S.payNote))}
+  </div>${fld("sTag", "Opis na početku sajta", `<textarea id="sTag" rows="3">${esc(S.tagline)}</textarea>`)}
+  <p class="err" id="adErr" role="alert"></p><div class="ad-actions"><button type="submit" class="btn red">Sačuvaj podešavanja</button></div></form>
+  ${ns ? `<div class="box"><h4>Primer sadržaja</h4><p class="mut small">${ns} ${plural(ns, ["žurka je označena", "žurke su označene", "žurki je označeno"])} kao primer. Izmenom žurka postaje tvoja.</p>${ask === "samples" ? `<span class="ad-ask">Obrisati sve primer-žurke? <button type="button" class="btn red sm" data-ad="yes:samples">Da, obriši</button><button type="button" class="btn sm" data-ad="no">Odustani</button></span>` : `<button type="button" class="btn sm danger" data-ad="ask:samples">Obriši primer-žurke</button>`}</div>` : ""}
+  <div class="box"><h4>Rezervna kopija</h4><p class="mut small">Kopira sve podatke sajta kao tekst, da ih sačuvaš negde sa strane.</p><button type="button" class="btn sm" data-ad="backup">${ico("copy")} Kopiraj podatke</button></div>`;
+}
+function focusFirst() { const f = $("#adBody input:not(.sr), #adBody select, #adBody textarea"); if (f) f.focus(); $("#adBody").scrollTop = 0; }
+$("#adminDlg").addEventListener("click", e => {
+  const b = e.target.closest("[data-ad]"); if (!b || b.disabled) return;
+  const raw = b.dataset.ad, i = raw.indexOf(":"), a = i < 0 ? raw : raw.slice(0, i), id = i < 0 ? "" : raw.slice(i + 1);
+  const move = (arr, from, to) => { if (to < 0 || to >= arr.length) return; arr.splice(to, 0, arr.splice(from, 1)[0]); commit(); };
+  if (a === "tab") { adTab = id; editing = null; ask = ""; renderAdmin(); }
+  else if (a === "cancel") { editing = null; renderAdmin(); }
+  else if (a === "ask") { ask = id; renderAdmin(); }
+  else if (a === "no") { ask = ""; renderAdmin(); }
+  else if (a === "yes") {
+    const j = id.indexOf(":"), kind = j < 0 ? id : id.slice(0, j), key = j < 0 ? "" : id.slice(j + 1);
+    if (kind === "party") D.parties = D.parties.filter(p => p.id !== key);
+    if (kind === "theme") { D.themes = D.themes.filter(t => t.id !== key); D.parties.forEach(p => { if (p.theme === key) p.theme = ""; }); }
+    if (kind === "faq") D.faq.splice(+key, 1);
+    if (kind === "gal") D.gallery.splice(+key, 1);
+    if (kind === "samples") D.parties = D.parties.filter(p => !p.sample);
+    ask = ""; commit(); toast("Obrisano iz nacrta");
+  }
+  else if (a === "new-party") { editing = { kind: "party", isNew: true, data: { id: "", title: "", theme: (D.themes[0] || {}).id || "", city: "", venue: "", date: "", start: "23:00", end: "05:00", status: "prodaja", entry: 1000, table: 8000, tableSeats: 6, vip: 0, vipSeats: 10, desc: "", img: "" } }; renderAdmin(); focusFirst(); }
+  else if (a === "edit-party" || a === "dup-party") { const p = D.parties.find(x => x.id === id); if (!p) return; const c = clone(p); if (a === "dup-party") { c.date = ""; c.id = ""; } editing = { kind: "party", isNew: a === "dup-party", ref: a === "edit-party" ? p.id : "", data: c }; renderAdmin(); if (a === "dup-party") $("#pDate").focus(); else focusFirst(); }
+  else if (a === "img-clear") { readParty(); editing.data.img = ""; renderAdmin(); }
+  else if (a === "new-theme") { editing = { kind: "theme", isNew: true, data: { id: "", name: "", desc: "", dress: "", color: SWATCH[0][0], motif: "slash" } }; renderAdmin(); focusFirst(); }
+  else if (a === "edit-theme") { const t = D.themes.find(x => x.id === id); if (!t) return; editing = { kind: "theme", ref: t.id, data: clone(t) }; renderAdmin(); focusFirst(); }
+  else if (a === "new-faq") { editing = { kind: "faq", isNew: true, data: { q: "", a: "" } }; renderAdmin(); focusFirst(); }
+  else if (a === "edit-faq") { editing = { kind: "faq", ref: +id, data: clone(D.faq[+id]) }; renderAdmin(); focusFirst(); }
+  else if (a === "up-faq") move(D.faq, +id, +id - 1);
+  else if (a === "down-faq") move(D.faq, +id, +id + 1);
+  else if (a === "gl") move(D.gallery, +id, +id - 1);
+  else if (a === "gr") move(D.gallery, +id, +id + 1);
+  else if (a === "backup") copy(JSON.stringify(D, null, 2)).then(ok => toast(ok ? "Podaci su kopirani" : "Kopiranje nije uspelo"));
+});
+$("#adminDlg").addEventListener("input", () => { const er = $("#adErr"); if (er && er.textContent) er.textContent = ""; });
+$("#adminDlg").addEventListener("change", async e => {
+  const t = e.target;
+  if (t.name === "tColor") { readTheme(); renderAdmin(); const r = $(`input[name=tColor][value="${t.value}"]`); if (r) r.focus(); return; }
+  if (t.dataset.cap != null) { const g = D.gallery[+t.dataset.cap]; if (g) { g.caption = t.value.trim(); commit(); } return; }
+  if (!ASSETS) return;
+  if (t.id === "pImgFile" && t.files[0]) {
+    readParty(); toast("Otpremam sliku…");
+    try { const r = await ASSETS.upload(t.files[0]); editing.data.img = assetUrl(r); renderAdmin(); toast("Slika je otpremljena"); }
+    catch (err) { toast("Slika nije otpremljena. Probaj manju sliku (do 20 MB)."); }
+  }
+  if (t.id === "galFiles" && t.files.length) {
+    const files = Array.from(t.files); let ok = 0; toast(`Otpremam ${files.length} ${plural(files.length, ["fotografiju", "fotografije", "fotografija"])}…`);
+    for (const f of files) { try { const r = await ASSETS.upload(f); const u = assetUrl(r); if (u) { D.gallery.push({ img: u, caption: "" }); ok++; } } catch (err) {} }
+    commit(); toast(ok === files.length ? "Fotografije su dodate" : `Dodato ${ok} od ${files.length}. Ostale probaj ponovo, manje.`);
+  }
+});
+function assetUrl(r) { const u = r && r.url; if (safeImg(u)) return u; return r && r.id ? "/_blob/" + r.id : ""; }
+$("#adminDlg").addEventListener("submit", e => {
+  e.preventDefault();
+  const err = m => { $("#adErr").textContent = m; };
+  if (editing && editing.kind === "party") {
+    readParty(); const p = editing.data;
+    p.title = p.title.trim(); p.city = p.city.trim(); p.venue = p.venue.trim(); p.desc = p.desc.trim();
+    if (!p.title) { err("Upiši naziv žurke."); $("#pTitle").focus(); return; }
+    if (!p.city) { err("Upiši grad."); $("#pCity").focus(); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) { err("Izaberi datum žurke."); $("#pDate").focus(); return; }
+    delete p.sample;
+    if (editing.isNew) { p.id = uniq(slug(p.title) + "-" + p.date.replace(/-/g, ""), D.parties); D.parties.push(p); }
+    else { const k = D.parties.findIndex(x => x.id === editing.ref); if (k >= 0) D.parties[k] = p; }
+    editing = null; adTab = "parties"; commit(); toast("Žurka je sačuvana. Objavi kad budeš spreman.");
+  } else if (editing && editing.kind === "theme") {
+    readTheme(); const t = editing.data; t.name = t.name.trim(); t.desc = t.desc.trim(); t.dress = t.dress.trim();
+    if (!t.name) { err("Upiši naziv teme."); $("#tName").focus(); return; }
+    if (editing.isNew) { t.id = uniq(slug(t.name), D.themes); D.themes.push(t); }
+    else { const k = D.themes.findIndex(x => x.id === editing.ref); if (k >= 0) D.themes[k] = t; }
+    editing = null; commit(); toast("Tema je sačuvana");
+  } else if (editing && editing.kind === "faq") {
+    const q = $("#qQ").value.trim(), a = $("#qA").value.trim();
+    if (!q) { err("Upiši pitanje."); $("#qQ").focus(); return; }
+    if (editing.isNew) D.faq.push({ q, a }); else D.faq[editing.ref] = { q, a };
+    editing = null; commit(); toast("Pitanje je sačuvano");
+  } else if (adTab === "settings") {
+    const S = D.settings, v = id => $("#" + id).value.trim();
+    if (!v("sName")) { err("Upiši naziv."); $("#sName").focus(); return; }
+    Object.assign(S, { name: v("sName"), instagram: v("sIg").replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[/?#].*$/, ""), whatsapp: v("sWa").replace(/\D/g, ""), phone: v("sPhone"), email: v("sEmail"), minAge: Math.max(0, parseInt(v("sAge"), 10) || 18), payNote: v("sPay"), tagline: v("sTag") });
+    commit(); toast("Podešavanja su sačuvana");
+  }
+});
+function buildDoc(data) {
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return "<!DOCTYPE html>\n<html lang=\"sr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"theme-color\" content=\"#050505\">\n<meta name=\"description\" content=\"Žurke po celoj Srbiji: datumi, teme i rezervacije.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"Buumerangs žurke\">\n<meta property=\"og:description\" content=\"Žurke po celoj Srbiji: datumi, teme i rezervacije.\">\n<title>" + esc(document.title) + "</title>\n" + FONTS + "\n<style id=\"css\">" + CSS_SRC + "</style>\n</head>\n<body>\n" + SHELL + "\n<script type=\"application/json\" id=\"data\">" + json + "<\/script>\n<script id=\"app\">" + APP_SRC + "<\/script>\n</body>\n</html>\n";
+}
+async function publish() {
+  if (!dirty || busy) return;
+  if (LOCAL) {
+    const next = clone(D); next.rev = (PUB.rev || 1) + 1; next.updated = new Date().toISOString(); next.sample = D.parties.some(p => p.sample);
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([buildDoc(next)], { type: "text/html;charset=utf-8" })); a.download = "index.html";
+    topLayer().appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    toast("Preuzet je novi index.html. Otpremi ga na GitHub umesto starog.");
+    return;
+  }
+  if (!ART) { toast("Objavljivanje radi kad sajt otvoriš na claude.ai kao vlasnik."); return; }
+  busy = true; $("#adPublish").disabled = true; $("#abPublish").disabled = true; toast("Objavljujem…");
+  const next = clone(D); next.rev = (PUB.rev || 1) + 1; next.updated = new Date().toISOString(); next.sample = D.parties.some(p => p.sample);
+  try { await ART.publish(buildDoc(next)); store.del("draft"); PUB = clone(next); D = clone(next); dirty = false; renderBar(); toast("Objavljeno. Svi posetioci sada vide izmene."); }
+  catch (e) {
+    const c = String((e && (e.code || e.name || e.message)) || "");
+    toast(/conflict/i.test(c) ? "Sajt je u međuvremenu promenjen na drugom mestu. Stranica se osvežava." : /not_granted|not_writer/i.test(c) ? "Nemaš dozvolu da objaviš izmene ovog sajta." : "Objava nije uspela. Probaj ponovo za koji trenutak.");
+  }
+  finally { busy = false; $("#abPublish").disabled = false; if ($("#adminDlg").open) renderAdmin(); }
+}
+let resetArm = 0;
+$("#adReset").addEventListener("click", () => {
+  if (!resetArm) { resetArm = setTimeout(() => { resetArm = 0; $("#adReset").textContent = "Poništi izmene"; }, 4000); $("#adReset").textContent = "Klikni ponovo da poništiš"; return; }
+  clearTimeout(resetArm); resetArm = 0; $("#adReset").textContent = "Poništi izmene";
+  D = clone(PUB); editing = null; ask = ""; commit(); toast("Izmene su poništene");
+});
+$("#adPublish").addEventListener("click", publish);
+$("#abPublish").addEventListener("click", publish);
+$("#abEdit").addEventListener("click", openAdmin);
+
+function shrinkImage(file) {
+  return new Promise((res, rej) => {
+    if (!/^image\//.test(file.type)) { rej(new Error("type")); return; }
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)); const cv = document.createElement("canvas"); cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); res({ url: cv.toDataURL("image/jpeg", .82) }); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("load")); };
+    im.src = url;
+  });
+}
+function localMode() {
+  const go = () => {
+    if (EDITOR || location.hash !== "#uredi") return;
+    LOCAL = true; EDITOR = true; ASSETS = { upload: shrinkImage };
+    $("#abPublish").textContent = "Preuzmi fajl"; $("#adPublish").textContent = "Preuzmi novi fajl";
+    const dr = store.get("draft");
+    if (dr && dr.base === PUB.rev && dr.data) D = normalize(dr.data);
+    commit(); openAdmin();
+  };
+  go(); window.addEventListener("hashchange", go);
+}
+async function boot() {
+  let inFrame = true; try { inFrame = window.top !== window; } catch (e) {}
+  if (!inFrame && !(window.claude && window.claude.use)) { localMode(); return; }
+  for (let i = 0; i < 40 && !(window.claude && window.claude.use); i++) await sleep(150);
+  const C = window.claude; if (!C || !C.use) return;
+  let user = null, can = false;
+  try { user = await C.use("user"); } catch (e) {}
+  try { can = !!(user && await user.canEdit()); } catch (e) {}
+  if (!can) return;
+  try { ART = await C.use("artifact"); } catch (e) {}
+  try { ASSETS = await C.use("assets"); } catch (e) {}
+  EDITOR = true;
+  const dr = store.get("draft");
+  if (dr && dr.base === PUB.rev && dr.data) { D = normalize(dr.data); toast("Vraćen je tvoj neobjavljeni nacrt"); }
+  commit();
+  if (location.hash === "#uredi") openAdmin();
+}
+
+/* ---------- start ---------- */
+drawBeams(); drawCrowd(); renderPublic();
+setInterval(() => { const n = upcoming()[0], c = $("#tkCount"); if (n && c) c.textContent = countdown(n); }, 30000);
+function route() { const h = location.hash.slice(1); if (h && D.parties.some(p => p.id === h)) openParty(h); else if (h === "uredi" && EDITOR) openAdmin(); }
+window.addEventListener("hashchange", route);
+route();
+boot();
+})();
+</script>
+</body>
+</html>
