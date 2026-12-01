@@ -617,7 +617,7 @@ h2.chrome{animation-delay:1.6s}
 <script type="application/json" id="data">{"rev":1,"sample":false,"settings":{"name":"BUUMERANGS","tagline":"Žurke po celoj Srbiji. Prati najave i rezerviši mesto na vreme.","instagram":"buumerangs","whatsapp":"","phone":"","email":"","minAge":18,"payNote":"Plaćanje na ulazu"},
 "themes":[],
 "parties":[
-{"id":"90-00-tranzit-20261219","title":"90/00","theme":"","city":"Beograd","venue":"Tranzit","date":"2026-12-19","start":"","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Hitovi 90-ih i 2000-ih u elektro zvuku. Pesme koje znaš napamet, sa basom kakav nisi čuo.","img":"slike/2026-12-19-tranzit.jpg"},
+{"id":"90-00-tranzit-20261219","title":"90/00","theme":"","city":"Beograd","venue":"Tranzit","date":"2026-12-19","start":"23:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Hitovi 90-ih i 2000-ih u elektro zvuku. Pesme koje znaš napamet, sa basom kakav nisi čuo.","img":"slike/2026-12-19-tranzit.jpg"},
 {"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg"}],
 "faq":[
 {"q":"Kako da rezervišem sto?","a":"U delu Rezervacija izaberi žurku, tip rezervacije i broj osoba. Sajt napiše poruku, ti je pošalješ, a mi potvrđujemo mesto."},
@@ -874,7 +874,7 @@ function renderEvents() {
       <dl class="nj-hud">
         <div><dt>Lokacija</dt><dd>${esc(place || "stiže u poruci")}</dd></div>
         <div><dt>Vreme</dt><dd>${esc(timeTxt(p))}</dd></div>
-        <div><dt>Ulaz</dt><dd>${esc(cena)}</dd></div>
+        <div><dt>Ulaznice</dt><dd>${esc(cena)}</dd></div>
       </dl>
       <div class="nj-dole">
         <p class="nj-odbr" data-cd="${esc(p.id)}"><span class="sr">Do početka:</span>${cdHtml(p)}</p>
@@ -924,7 +924,7 @@ function renderContact() {
 
 /* ---------- rezervacija ---------- */
 function resTypes(p) {
-  const t = [{ id: "entry", label: "Ulaz", price: p.entry, unit: "po osobi" }];
+  const t = [{ id: "entry", label: "Ulaznica", price: p.entry, unit: "po osobi" }];
   if (p.table > 0) t.push({ id: "table", label: "Sto", price: p.table, seats: p.tableSeats, unit: `do ${p.tableSeats} osoba` });
   if (p.vip > 0) t.push({ id: "vip", label: "VIP separe", price: p.vip, seats: p.vipSeats, unit: `do ${p.vipSeats} osoba` });
   return t;
@@ -1015,7 +1015,7 @@ function openParty(id) {
   $("#pdKick").textContent = [t.name, STATUS[p.status]].filter(Boolean).join(" · ");
   $("#pdTitle").textContent = p.title;
   $("#pdDesc").textContent = p.desc || t.desc || "";
-  const rows = [["cal", "Datum", fmtFull(p)], ["clock", "Vreme", timeTxt(p)], ["pin", "Grad", p.city], ["pin", "Lokacija", p.venue || "Stiže u poruci posle potvrde"], ["ticket", "Ulaz", hasPrice(p) ? price(p.entry) : "Cene uskoro, piši nam za info"]];
+  const rows = [["cal", "Datum", fmtFull(p)], ["clock", "Vreme", timeTxt(p)], ["pin", "Grad", p.city], ["pin", "Lokacija", p.venue || "Stiže u poruci posle potvrde"], ["ticket", "Ulaznice", hasPrice(p) ? price(p.entry) : "uskoro"]];
   if (p.table) rows.push(["users", "Sto", `${price(p.table)} · do ${p.tableSeats} osoba`]);
   if (p.vip) rows.push(["users", "VIP separe", `${price(p.vip)} · do ${p.vipSeats} osoba`]);
   if (t.dress) rows.push(["shirt", "Dress code", t.dress]);
