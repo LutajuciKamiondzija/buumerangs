@@ -435,6 +435,81 @@ h2.chrome{animation-delay:1.6s}
 @keyframes luxGlint{0%,64%{background-position:130% 0,0 0}100%{background-position:-30% 0,0 0}}
 .nj-datum::after{content:"";position:absolute;left:-10%;right:-16%;top:52%;height:75%;pointer-events:none;-webkit-text-stroke:0;background:linear-gradient(90deg,rgba(255,36,51,0),#ff2433 26%,#ffffff 62%,#ff2433 86%,rgba(255,36,51,0));-webkit-mask:radial-gradient(130% 100% at 42% 0%,transparent 61%,#000 62.5%,#000 64.5%,transparent 66.5%);mask:radial-gradient(130% 100% at 42% 0%,transparent 61%,#000 62.5%,#000 64.5%,transparent 66.5%);transform:rotate(-5deg)}
 @media (prefers-reduced-motion:reduce){h1.chrome,h2.chrome,.tk-title.chrome,.nj-datum,.nj-naslov,.pd-over .d{animation:none}}
+
+/* ===== ulaznice: 5 nivoa + separe ===== */
+#ulaznice .sec-head p{max-width:46ch}
+.karte-red{list-style:none;margin:0;padding:8px 4px 22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.karte-red>li{perspective:900px}
+.karta{--rx:0deg;--ry:0deg;--mx:50%;--my:28%;--glow:rgba(0,0,0,0);position:relative;height:100%;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 16px 26px rgba(0,0,0,.65)) drop-shadow(0 0 18px var(--glow))}
+.karta.aktivna{transition:transform .08s linear}
+.k-lice{--perf:104px;position:relative;height:100%;min-height:470px;display:flex;flex-direction:column;gap:10px;padding:18px 18px 0;border-radius:18px;overflow:hidden;isolation:isolate;color:#e9e9ec;border:1px solid var(--rub,#2e2e34);background:var(--telo);-webkit-mask:radial-gradient(circle 11px at 0 calc(100% - var(--perf)),#0000 97%,#000),radial-gradient(circle 11px at 100% calc(100% - var(--perf)),#0000 97%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 11px at 0 calc(100% - var(--perf)),#0000 97%,#000),radial-gradient(circle 11px at 100% calc(100% - var(--perf)),#0000 97%,#000);mask-composite:intersect}
+.k-lice>*{position:relative;z-index:2}
+.k-folija,.k-sjaj{position:absolute!important;inset:0;z-index:1!important;pointer-events:none}
+.k-sjaj{background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.16),transparent 42%);opacity:0;transition:opacity .3s}
+.karta.aktivna .k-sjaj{opacity:1}
+.k-vrh{display:flex;align-items:center;justify-content:space-between}
+.k-logo{width:40px;height:40px;border-radius:50%;background:var(--logo) center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 14px rgba(227,18,31,.35)}
+.k-pips{display:flex;gap:4px}
+.k-pips i{width:7px;height:14px;border-radius:2px;background:rgba(255,255,255,.12);transform:skewX(-14deg)}
+.k-pips i.on{background:var(--pip,#c9c9cf);box-shadow:0 0 8px var(--pip-glow,transparent)}
+.k-rim{font:900 clamp(64px,6vw,92px)/1 var(--disp);letter-spacing:.02em;margin-top:8px;background:var(--rim,linear-gradient(180deg,#bdbdc3,#6d6d74));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.k-ploca{min-height:40px;display:flex;align-items:center}
+.k-prazno{display:block;width:100%;height:36px;border-radius:6px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(255,255,255,.04));box-shadow:inset 0 2px 5px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.05)}
+.k-ime{font:900 22px/1.15 "Cinzel Decorative",var(--disp);background:var(--lux);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.k-dog{margin:4px 0 0;font:700 15px/1.25 var(--disp);letter-spacing:.06em;color:#f1f1f3}
+.k-info{margin:0;font-size:13.5px;line-height:1.5;color:#b9b9c0}
+.k-perf{margin-top:auto;height:0;border-top:2px dashed rgba(255,255,255,.22);margin-left:-18px;margin-right:-18px}
+.k-dno{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px}
+.k-cena{display:grid;font-weight:800;font-size:17px;color:#fff;line-height:1.15}
+.k-cena small{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.k-dno .btn{min-height:40px;padding:0 16px}
+.k-bar{display:block;height:22px;margin:0 -18px;opacity:.5;background:repeating-linear-gradient(90deg,#e8e8ec 0 2px,transparent 2px 4px,#e8e8ec 4px 5px,transparent 5px 8px,#e8e8ec 8px 11px,transparent 11px 13px,#e8e8ec 13px 14px,transparent 14px 17px)}
+/* nivo 1: grafit */
+.k-grafit{--telo:linear-gradient(165deg,#1d1d21,#0d0d0f 70%);--rub:#2f2f35;--pip:#8e8e96}
+/* nivo 2: brušeno srebro */
+.k-srebro{--telo:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(165deg,#3c3c43,#1a1a1d 55%,#2a2a30);--rub:#6f6f78;--pip:#e4e4e8;--rim:linear-gradient(180deg,#ffffff,#c4c4ca 45%,#7a7a82 55%,#efeff2);--glow:rgba(255,255,255,.06)}
+/* nivo 3: hrom */
+.k-hrom{--telo:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.08),transparent 60%),linear-gradient(165deg,#18181b,#0a0a0c 70%);--rub:#9a9aa2;--pip:#fff;--pip-glow:rgba(255,255,255,.6);--rim:var(--lux);--glow:rgba(255,255,255,.08)}
+.k-hrom .k-rim,.k-rubin .k-rim,.k-dijamant .k-rim,.ks-naslov{-webkit-text-stroke:.012em rgba(255,236,238,.5);filter:drop-shadow(0 0 .12em rgba(227,18,31,.55))}
+.k-hrom .k-folija,.k-rubin .k-folija{background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%) no-repeat;background-size:260% 100%;background-position:140% 0;animation:kSweep 6s ease-in-out infinite}
+.k-rubin .k-folija{animation-delay:1.2s}
+@keyframes kSweep{0%,70%{background-position:140% 0}100%{background-position:-40% 0}}
+/* nivo 4: rubin */
+.k-rubin{--telo:radial-gradient(120% 70% at 30% 0%,#9c111d,#40060b 55%,#140205);--rub:#ff4a55;--pip:#ff3340;--pip-glow:#ff3340;--rim:var(--lux);--glow:rgba(227,18,31,.35)}
+.k-rubin .k-info{color:#f0c9cc}
+/* nivo 5: crni dijamant, holografska folija */
+.k-dijamant{--telo:radial-gradient(100% 60% at 50% 0%,rgba(227,18,31,.28),transparent 60%),linear-gradient(165deg,#111114,#030304 70%);--rub:transparent;--pip:#fff;--pip-glow:#ff3340;--rim:var(--lux);--glow:rgba(255,51,64,.5)}
+.k-dijamant .k-lice{border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 0 0 3px rgba(227,18,31,.6)}
+.k-dijamant .k-folija{background:linear-gradient(115deg,transparent 18%,rgba(255,60,80,.28) 32%,rgba(255,255,255,.32) 42%,rgba(140,180,255,.22) 52%,rgba(255,90,210,.2) 62%,rgba(255,60,80,.24) 72%,transparent 86%);background-size:300% 300%;background-position:var(--mx) var(--my);mix-blend-mode:screen;animation:kHolo 7s ease-in-out infinite alternate}
+.k-dijamant .k-folija::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 22%,#fff 0 1px,transparent 2px),radial-gradient(circle at 78% 16%,#fff 0 1.2px,transparent 2.4px),radial-gradient(circle at 64% 48%,#ffd6da 0 1px,transparent 2px),radial-gradient(circle at 30% 70%,#fff 0 1px,transparent 2px),radial-gradient(circle at 86% 64%,#fff 0 1.4px,transparent 2.6px);animation:kIskre 2.8s ease-in-out infinite alternate}
+@keyframes kHolo{from{background-position:0% 0%}to{background-position:100% 100%}}
+@keyframes kIskre{from{opacity:.25}to{opacity:1}}
+.karta.aktivna.k-dijamant .k-folija{animation-play-state:paused}
+/* separe */
+.k-separe{margin-top:26px;--telo:radial-gradient(70% 120% at 0% 50%,rgba(227,18,31,.34),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 6px),linear-gradient(120deg,#160306,#050505 60%,#120206);--glow:rgba(227,18,31,.45);height:auto}
+.k-separe .k-lice{--perfx:300px;min-height:0;flex-direction:row;padding:0;border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),inset 0 0 0 3px rgba(227,18,31,.55);-webkit-mask:radial-gradient(circle 12px at calc(100% - var(--perfx)) 0,#0000 97%,#000),radial-gradient(circle 12px at calc(100% - var(--perfx)) 100%,#0000 97%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 12px at calc(100% - var(--perfx)) 0,#0000 97%,#000),radial-gradient(circle 12px at calc(100% - var(--perfx)) 100%,#0000 97%,#000);mask-composite:intersect}
+.k-separe .k-folija{background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%) no-repeat;background-size:260% 100%;background-position:140% 0;animation:kSweep 7s ease-in-out infinite 2s}
+.ks-levo{flex:1;display:flex;flex-direction:column;gap:10px;padding:24px 28px;min-width:0}
+.ks-oznaka{font:900 13px/1 var(--sans);letter-spacing:.3em;color:#fff;padding:7px 10px 7px 13px;border:1px solid rgba(255,51,64,.7);border-radius:999px;box-shadow:0 0 14px rgba(255,51,64,.45)}
+.ks-naslov{font:900 clamp(48px,6vw,84px)/1 "Cinzel Decorative",var(--disp);background:var(--lux);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.k-separe .k-ploca{max-width:420px}
+.ks-desno{width:300px;flex:none;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 28px;border-left:2px dashed rgba(255,255,255,.22)}
+.ks-desno .k-cena{font-size:22px}
+.ks-desno .k-bar{margin:6px 0 0}
+@media (max-width:1100px){
+.karte-red{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(230px,34%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;margin:0 calc(-1*max(5vw,16px));padding-left:max(5vw,16px);padding-right:max(5vw,16px);scroll-padding-left:max(5vw,16px)}
+.karte-red>li{scroll-snap-align:start}
+}
+@media (max-width:640px){
+.karte-red{grid-auto-columns:76%}
+.k-separe .k-lice{--perfx:0px;flex-direction:column;-webkit-mask:none;mask:none}
+.ks-desno{width:auto;border-left:0;border-top:2px dashed rgba(255,255,255,.22)}
+.ks-levo,.ks-desno{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+.karta{transition:none}
+.k-hrom .k-folija,.k-rubin .k-folija,.k-dijamant .k-folija,.k-dijamant .k-folija::after,.k-separe .k-folija{animation:none}
+}
 </style>
 </head>
 <body>
@@ -502,6 +577,16 @@ h2.chrome{animation-delay:1.6s}
     <ol class="events" id="events"></ol>
   </div>
 </section>
+<section class="band alt" id="ulaznice" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="chrome" id="ulNaslov">Ulaznice za Doček</h2>
+      <p class="mut" id="ulOpis"></p>
+    </div>
+    <div id="karte"></div>
+  </div>
+</section>
+
 <section class="band" id="turneja">
   <div class="wrap">
     <div class="sec-head">
@@ -618,7 +703,7 @@ h2.chrome{animation-delay:1.6s}
 "themes":[],
 "parties":[
 {"id":"90-00-tranzit-20261219","title":"90/00","theme":"","city":"Beograd","venue":"Tranzit","date":"2026-12-19","start":"23:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Hitovi 90-ih i 2000-ih u elektro zvuku. Pesme koje znaš napamet, sa basom kakav nisi čuo.","img":"slike/2026-12-19-tranzit.jpg"},
-{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg"}],
+{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg","karte":[{"id":"k1","naziv":"","cena":0},{"id":"k2","naziv":"","cena":0},{"id":"k3","naziv":"","cena":0},{"id":"k4","naziv":"","cena":0},{"id":"k5","naziv":"","cena":0},{"id":"separe","naziv":"","cena":0,"separe":true}]}],
 "faq":[
 {"q":"Kako da rezervišem sto?","a":"U delu Rezervacija izaberi žurku, tip rezervacije i broj osoba. Sajt napiše poruku, ti je pošalješ, a mi potvrđujemo mesto."},
 {"q":"Kako se plaća?","a":"Plaćanje je na ulazu. Cene na sajtu su okvirne, a tačan iznos potvrđujemo u poruci."},
@@ -717,7 +802,10 @@ const themeOf = id => D.themes.find(t => t.id === id) || { id: "", name: "", des
 const canBook = p => p.status !== "rasprodato" && p.status !== "uskoro";
 function upcoming() { const now = Date.now(); return D.parties.filter(p => p.date && endOf(p) > now).sort((a, b) => startOf(a) - startOf(b)); }
 const safeImg = u => (typeof u === "string" && (u.startsWith("/_blob/") || u.startsWith("https://") || /^slike\/[\w.-]+\.(jpe?g|png|webp|gif)$/.test(u) || /^data:image\/(jpeg|png|webp|gif);base64,/.test(u))) ? u : "";
-const hasPrice = p => p.entry > 0 || p.table > 0 || p.vip > 0;
+const hasPrice = p => p.entry > 0 || p.table > 0 || p.vip > 0 || (Array.isArray(p.karte) && p.karte.some(k => k.cena > 0));
+const RIM = ["I", "II", "III", "IV", "V", "VI", "VII"];
+const kartaNaziv = (k, i) => k.naziv || (k.separe ? "Separe" : `Nivo ${RIM[i] || i + 1}`);
+let pendingTier = "";
 const timeTxt = p => p.start ? (p.end ? `${p.start}–${p.end}` : `od ${p.start}`) : "vreme uskoro";
 const igUser = () => String(D.settings.instagram || "").replace(/^@/, "");
 const waNum = () => String(D.settings.whatsapp || "").replace(/\D/g, "");
@@ -825,7 +913,7 @@ function renderPublic() {
   const stats = [[ups.length, ["žurka u najavi", "žurke u najavi", "žurki u najavi"]], [cities.length, ["grad", "grada", "gradova"]]];
   $("#stats").innerHTML = stats.map(([n, f]) => `<div><dt>${plural(n, f)}</dt><dd class="chrome">${n}</dd></div>`).join("");
   $("#sampleNote").hidden = !D.parties.some(p => p.sample);
-  renderTicket(); renderFilters(); renderEvents(); renderThemes(); renderRoute(); renderRes(); renderGallery(); renderFaq(); renderContact();
+  renderTicket(); renderFilters(); renderEvents(); renderKarte(); renderThemes(); renderRoute(); renderRes(); renderGallery(); renderFaq(); renderContact();
 }
 function renderTicket() {
   const n = upcoming()[0], el = $("#nextTicket");
@@ -878,12 +966,75 @@ function renderEvents() {
       </dl>
       <div class="nj-dole">
         <p class="nj-odbr" data-cd="${esc(p.id)}"><span class="sr">Do početka:</span>${cdHtml(p)}</p>
-        <div class="nj-akcije">${canBook(p) ? `<button type="button" class="btn red" data-book="${esc(p.id)}">Rezerviši</button>` : ""}<button type="button" class="btn nj-btn" data-open="${esc(p.id)}">Detalji</button></div>
+        <div class="nj-akcije">${canBook(p) ? `<button type="button" class="btn red" data-book="${esc(p.id)}">Rezerviši</button>` : ""}${Array.isArray(p.karte) && p.karte.length ? `<a class="btn nj-btn" href="#ulaznice">Ulaznice</a>` : ""}<button type="button" class="btn nj-btn" data-open="${esc(p.id)}">Detalji</button></div>
       </div>
     </div>
   </div></div>
 </li>`;
   }).join("");
+}
+function renderKarte() {
+  const sec = $("#ulaznice"); if (!sec) return;
+  const p = upcoming().find(x => Array.isArray(x.karte) && x.karte.length);
+  sec.hidden = !p; if (!p) return;
+  const x = dp(p), datum = `${x.d}.${x.m + 1}.${x.y}.`, mesto = [p.venue, p.city].filter(Boolean).join(", ");
+  const sat = p.start ? `od ${Number(p.start.split(":")[0])}h` : "vreme uskoro";
+  $("#ulNaslov").textContent = `Ulaznice: ${p.title}`;
+  $("#ulOpis").textContent = `${velikoPrvo(fmtFull(p))} ${mesto}. Pet nivoa, od najpovoljnije do najekskluzivnije, i separe.`;
+  const obicne = p.karte.filter(k => !k.separe), separei = p.karte.filter(k => k.separe), n = obicne.length;
+  const KL = ["grafit", "srebro", "hrom", "rubin", "dijamant"];
+  const plocica = k => k.naziv ? `<span class="k-ime">${esc(k.naziv)}</span>` : `<span class="k-prazno"><span class="sr">Naziv uskoro</span></span>`;
+  const cena = k => Number(k.cena) > 0 ? price(k.cena) : "uskoro";
+  const karta = (k, i) => {
+    const kl = KL[Math.round(i * (KL.length - 1) / Math.max(1, n - 1))] || "hrom";
+    const pips = obicne.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("");
+    return `<li><article class="karta k-${kl}" data-tilt aria-label="${esc(kartaNaziv(k, i))}, nivo ${i + 1} od ${n}">
+  <div class="k-lice">
+    <span class="k-folija" aria-hidden="true"></span><span class="k-sjaj" aria-hidden="true"></span>
+    <header class="k-vrh"><span class="k-logo" aria-hidden="true"></span><span class="k-pips" aria-hidden="true">${pips}</span></header>
+    <div class="k-rim" aria-hidden="true">${RIM[i] || i + 1}</div>
+    <div class="k-ploca">${plocica(k)}</div>
+    <p class="k-dog">${esc(p.title)}</p>
+    <p class="k-info">${esc(datum)}<br>${esc(mesto)}<br>${esc(sat)}</p>
+    <div class="k-perf" aria-hidden="true"></div>
+    <footer class="k-dno"><span class="k-cena"><small>Cena</small>${esc(cena(k))}</span>${canBook(p) ? `<button type="button" class="btn red sm" data-book="${esc(p.id)}" data-karta="${esc(k.id)}">Rezerviši</button>` : ""}</footer>
+    <span class="k-bar" aria-hidden="true"></span>
+  </div>
+</article></li>`;
+  };
+  const separe = k => `<article class="karta k-separe" data-tilt aria-label="${esc(kartaNaziv(k, 0))}">
+  <div class="k-lice">
+    <span class="k-folija" aria-hidden="true"></span><span class="k-sjaj" aria-hidden="true"></span>
+    <div class="ks-levo">
+      <header class="k-vrh"><span class="k-logo" aria-hidden="true"></span><span class="ks-oznaka">VIP</span></header>
+      <div class="ks-naslov" aria-hidden="true">Separe</div>
+      <div class="k-ploca">${plocica(k)}</div>
+      <p class="k-info">${esc(p.title)}<br>${esc(datum)} ${esc(mesto)}, ${esc(sat)}</p>
+    </div>
+    <div class="ks-desno">
+      <span class="k-cena"><small>Cena separea</small>${esc(cena(k))}</span>
+      ${canBook(p) ? `<button type="button" class="btn red" data-book="${esc(p.id)}" data-karta="${esc(k.id)}">Rezerviši separe</button>` : ""}
+      <span class="k-bar" aria-hidden="true"></span>
+    </div>
+  </div>
+</article>`;
+  $("#karte").innerHTML = `<ol class="karte-red">${obicne.map(karta).join("")}</ol>${separei.map(separe).join("")}`;
+  bindTilt();
+}
+const velikoPrvo = t => t.charAt(0).toUpperCase() + t.slice(1);
+function bindTilt() {
+  if (RM || !matchMedia("(hover: hover)").matches) return;
+  $$("[data-tilt]").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--rx", ((0.5 - py) * 12).toFixed(2) + "deg");
+      el.style.setProperty("--ry", ((px - 0.5) * (el.classList.contains("k-separe") ? 6 : 14)).toFixed(2) + "deg");
+      el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      el.classList.add("aktivna");
+    });
+    el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); el.classList.remove("aktivna"); });
+  });
 }
 function renderThemes() {
   if (!$("#themes")) return;
@@ -924,6 +1075,10 @@ function renderContact() {
 
 /* ---------- rezervacija ---------- */
 function resTypes(p) {
+  if (Array.isArray(p.karte) && p.karte.length) {
+    let i = 0;
+    return p.karte.map(k => ({ id: "karta:" + k.id, label: kartaNaziv(k, k.separe ? 0 : i++), price: Number(k.cena) || 0, unit: k.separe ? "ceo separe" : "po osobi", flat: !!k.separe }));
+  }
   const t = [{ id: "entry", label: "Ulaznica", price: p.entry, unit: "po osobi" }];
   if (p.table > 0) t.push({ id: "table", label: "Sto", price: p.table, seats: p.tableSeats, unit: `do ${p.tableSeats} osoba` });
   if (p.vip > 0) t.push({ id: "vip", label: "VIP separe", price: p.vip, seats: p.vipSeats, unit: `do ${p.vipSeats} osoba` });
@@ -941,7 +1096,8 @@ function renderRes() {
 function renderTypes() {
   const p = D.parties.find(x => x.id === $("#rParty").value); if (!p) return;
   const prev = ($("#rTypes input:checked") || {}).value;
-  const ts = resTypes(p), pick = ts.some(t => t.id === prev) ? prev : (ts.find(t => t.id === "table") || ts[0]).id;
+  const ts = resTypes(p), pick = pendingTier && ts.some(t => t.id === pendingTier) ? pendingTier : ts.some(t => t.id === prev) ? prev : (ts.find(t => t.id === "table") || ts[0]).id;
+  pendingTier = "";
   $("#rTypes").innerHTML = ts.map(t => `<label class="opt"><input type="radio" name="rType" value="${t.id}"${t.id === pick ? " checked" : ""}><span class="t"><b>${t.label}</b><small>${esc(t.unit)}</small></span><span class="p">${hasPrice(p) ? price(t.price) : "cena uskoro"}</span></label>`).join("");
   updTotal();
 }
@@ -949,7 +1105,7 @@ function calc() {
   const p = D.parties.find(x => x.id === $("#rParty").value) || upcoming()[0];
   const ts = resTypes(p), t = ts.find(x => x.id === ($("#rTypes input:checked") || {}).value) || ts[0];
   const n = Math.min(40, Math.max(1, parseInt($("#rPeople").value, 10) || 1));
-  const units = t.seats ? Math.ceil(n / t.seats) : n;
+  const units = t.seats ? Math.ceil(n / t.seats) : (t.flat ? 1 : n);
   return { p, t, n, units, total: t.price * units };
 }
 function updTotal() {
@@ -1050,7 +1206,7 @@ async function copy(text) {
 document.addEventListener("click", e => {
   const t = e.target;
   const c = t.closest("[data-close]"); if (c) { c.closest("dialog").close(); return; }
-  const b = t.closest("[data-book]"); if (b) { openBook(b.dataset.book); return; }
+  const b = t.closest("[data-book]"); if (b) { pendingTier = b.dataset.karta ? "karta:" + b.dataset.karta : ""; openBook(b.dataset.book); return; }
   const o = t.closest("[data-open]"); if (o) { openParty(o.dataset.open); return; }
   const ct = t.closest("[data-city]"); if (ct) { fCity = ct.dataset.city; if (!fCity) fTheme = ""; renderFilters(); renderEvents(); renderRoute(); if (ct.closest("#route")) $("#zurke").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); return; }
   const th = t.closest("[data-theme-go]"); if (th) { const id = th.dataset.themeGo; if (!upcoming().some(p => p.theme === id)) { toast("Za ovu temu novi datum stiže uskoro"); return; } fTheme = id; fCity = ""; renderFilters(); renderEvents(); renderRoute(); $("#zurke").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); return; }
