@@ -11,7 +11,7 @@
 <title>Buumerangs žurke</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Unbounded:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style id="css">
 /* VOICE  žurka: luksuzno i noćno, hrom i crveno svetlo u tami
    IDEA   VIP ulaznica i klupski plakat: datumi su otcepljive karte, gradovi su stanice turneje
@@ -356,6 +356,74 @@ dialog::backdrop{background:rgba(0,0,0,.84)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 body.editor .toast{bottom:92px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== najave: hrom, futuristički ===== */
+.events{gap:30px}
+.najava{position:relative;--cut:26px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(227,18,31,.2))}
+.najava::before,.najava::after{content:"";position:absolute;z-index:2;width:22px;height:22px;pointer-events:none;border:0 solid var(--red-hi);filter:drop-shadow(0 0 6px rgba(255,51,64,.9))}
+.najava::before{top:-8px;right:-8px;border-width:2px 2px 0 0}
+.najava::after{bottom:-8px;left:-8px;border-width:0 0 2px 2px}
+.nj-okvir{position:relative;padding:1.5px;background:linear-gradient(125deg,#fff 0%,#7c7c84 14%,#1d1d21 34%,#ff3340 50%,#1d1d21 66%,#8a8a91 86%,#fff 100%);clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.nj-okvir::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:120% 0}
+.najava:hover .nj-okvir::before{animation:njSjaj 1.1s cubic-bezier(.4,0,.2,1)}
+@keyframes njSjaj{from{background-position:120% 0}to{background-position:-20% 0}}
+.nj-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(280px,40%) minmax(0,1fr);min-height:330px;background:radial-gradient(90% 70% at 100% 0%,rgba(227,18,31,.16),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),linear-gradient(160deg,#141417,#08080a 70%);clip-path:polygon(calc(var(--cut) - .6px) 0,100% 0,100% calc(100% - var(--cut) + .6px),calc(100% - var(--cut) + .6px) 100%,0 100%,0 calc(var(--cut) - .6px))}
+.nj-art{position:relative;display:block;width:100%;min-height:100%;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.nj-art .poster{position:absolute;inset:0;width:100%;height:100%}
+.nj-art .poster img,.nj-art .poster svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.najava:hover .nj-art .poster img,.najava:hover .nj-art .poster svg{transform:scale(1.04)}
+.nj-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 62%,rgba(10,10,12,.85) 100%)}
+.nj-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.nj-art:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+.nj-body{position:relative;display:grid;gap:14px;align-content:center;padding:30px clamp(20px,3vw,40px) 30px clamp(20px,2.4vw,32px)}
+.nj-top{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.nj-datum,.nj-naslov,.nj-odbr b{font-family:"Unbounded",var(--sans)}
+.nj-datum{font-weight:900;font-size:clamp(46px,5.4vw,76px);line-height:.9;letter-spacing:-.04em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 1px rgba(255,60,70,.9)) drop-shadow(0 0 16px rgba(227,18,31,.55))}
+.nj-dan{display:grid;gap:2px;padding-left:16px;border-left:1px solid #3a3a40;color:var(--mut);font-size:14px;line-height:1.3}
+.nj-dan b{color:#ff4b57;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.nj-st{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;font-size:13px;font-weight:800;letter-spacing:.05em;color:#f1f1f3;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01));border:1px solid #3d3d44;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.nj-st i{width:8px;height:8px;border-radius:50%;background:var(--red-hi);box-shadow:0 0 0 3px rgba(255,51,64,.18),0 0 10px var(--red-hi)}
+.nj-st.st-rasprodato i,.nj-st.st-uskoro i{background:#8a8a91;box-shadow:none}
+.nj-naslov{font-weight:800;font-size:clamp(26px,2.8vw,40px);line-height:1.05;letter-spacing:-.01em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
+.nj-opis{color:#c9c9cf;max-width:56ch}
+.nj-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 0;border-top:1px solid transparent;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,#ff3340,#6a6a72 30%,#2a2a2f 70%,transparent) 1}
+.nj-hud div{padding:12px 14px 12px 0;min-width:0}
+.nj-hud div+div{padding-left:16px;border-left:1px solid #26262b}
+.nj-hud dt{color:#ff4b57;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.nj-hud dd{margin:3px 0 0;color:#f4f4f5;font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
+.nj-dole{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:2px}
+.nj-odbr{display:flex;gap:8px;margin:0}
+.nj-odbr>span:not(.sr):not(.nj-uzivo){display:grid;justify-items:center;min-width:64px;padding:8px 10px 7px;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,#1b1b1f,#0b0b0d);border:1px solid #2f2f35;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.nj-odbr b{color:#fff;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(255,51,64,.6)}
+.nj-uzivo{color:#ff4b57;font-weight:800}
+.nj-akcije{display:flex;flex-wrap:wrap;gap:10px}
+.nj-btn{border-color:#4a4a52;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
+.najava.out .nj-art{filter:grayscale(.7) brightness(.6)}
+@media (max-width:900px){
+.najava{--cut:18px}
+.najava::before,.najava::after{width:16px;height:16px}
+.nj-in{grid-template-columns:1fr;min-height:0}
+.nj-art{aspect-ratio:4/3;min-height:0}
+.nj-art::after{background:linear-gradient(180deg,transparent 55%,rgba(10,10,12,.95) 100%)}
+.nj-body{margin-top:-30px;padding:0 20px 24px}
+.nj-hud{grid-template-columns:1fr 1fr}
+.nj-hud div,.nj-hud div+div{padding:10px 0;border-left:0}
+.nj-hud div:first-child{grid-column:1/-1}
+.nj-hud div+div{border-top:1px solid #26262b}
+.nj-hud div:nth-child(3){padding-left:16px;border-left:1px solid #26262b}
+.nj-st{margin-left:0}
+}
+@media (max-width:440px){
+.nj-odbr{width:100%}
+.nj-odbr>span:not(.sr):not(.nj-uzivo){flex:1;min-width:0}
+.nj-akcije{width:100%}
+.nj-akcije .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+.najava:hover .nj-okvir::before{animation:none}
+.nj-art .poster img,.nj-art .poster svg{transition:none}
+.najava:hover .nj-art .poster img,.najava:hover .nj-art .poster svg{transform:none}
+}
 </style>
 </head>
 <body>
@@ -386,7 +454,7 @@ body.editor .toast{bottom:92px}
   <div class="top-in">
     <a class="brand" href="#pocetak"><span class="mark" role="img" aria-label="Znak"></span><span class="brand-name" data-s="name">BUUMERANGS</span></a>
     <nav class="nav" id="nav" aria-label="Glavna navigacija">
-      <a href="#zurke">Žurke</a><a href="#teme">Teme</a><a href="#turneja">Gradovi</a><a href="#rezervacija">Rezervacija</a><a href="#pitanja">Pitanja</a><a href="#kontakt">Kontakt</a>
+      <a href="#zurke">Žurke</a><a href="#turneja">Gradovi</a><a href="#rezervacija">Rezervacija</a><a href="#pitanja">Pitanja</a><a href="#kontakt">Kontakt</a>
     </nav>
     <a class="btn red sm" href="#rezervacija">Rezerviši</a>
     <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Otvori meni"><svg class="ic"><use href="#i-menu"/></svg></button>
@@ -413,27 +481,16 @@ body.editor .toast{bottom:92px}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="chrome">Žurke u najavi</h2>
-      <p class="mut">Izaberi grad ili temu. Na svaku žurku možeš da rezervišeš ulaz, sto ili VIP separe.</p>
+      <p class="mut">Izaberi žurku i rezerviši mesto. Potvrdu dobijaš porukom.</p>
     </div>
     <div class="filters">
       <div class="chips" id="cityChips" role="group" aria-label="Grad"></div>
-      <label><span class="sr">Tema</span><select id="themeFilter"></select></label>
+      <label hidden><span class="sr">Tema</span><select id="themeFilter"></select></label>
     </div>
     <p class="note" id="sampleNote" hidden>Primer sadržaja: ove žurke su ogledne dok organizator ne unese prave datume.</p>
     <ol class="events" id="events"></ol>
   </div>
 </section>
-
-<section class="band alt" id="teme">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="chrome">Teme žurki</h2>
-      <p class="mut">Svaka noć ima svoj kod oblačenja i svoju muziku. Dodirni temu da vidiš njene datume.</p>
-    </div>
-    <div class="themes" id="themes"></div>
-  </div>
-</section>
-
 <section class="band" id="turneja">
   <div class="wrap">
     <div class="sec-head">
@@ -546,25 +603,17 @@ body.editor .toast{bottom:92px}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script type="application/json" id="data">{"rev":1,"sample":false,"settings":{"name":"BUUMERANGS","tagline":"Žurke po celoj Srbiji: Beograd, Novi Sad, Niš, Kragujevac i Subotica. Svaka noć ima svoju temu, a ekipa se uvek vraća.","instagram":"buumerangs","whatsapp":"","phone":"","email":"","minAge":18,"payNote":"Plaćanje na ulazu"},
-"themes":[
-{"id":"red-room","name":"Red Room","desc":"Crveno svetlo, tamni bas i ekipa obučena u crveno i crno.","dress":"Crveno i crno","color":"#e3121f","motif":"slash"},
-{"id":"chrome-night","name":"Chrome Night","desc":"Srebro, metal i šljokice pod disko kuglom. Najsjajniji outfit dobija flašu za sto.","dress":"Metalik i srebro","color":"#c9ccd1","motif":"disco"},
-{"id":"throwback","name":"Throwback","desc":"Hitovi 90-ih i 2000-ih koje znaš napamet, u elektro zvuku.","dress":"Y2K","color":"#ff2d6f","motif":"wave"},
-{"id":"balkan","name":"Balkan Boomerang","desc":"Pop-folk, ex-YU i kafanski klasici do jutra. Pevaju svi.","dress":"Slobodno","color":"#ff4d2e","motif":"rings"},
-{"id":"masquerade","name":"Masquerade","desc":"Maske su obavezne do ponoći. Posle toga otkrivamo ko je ko.","dress":"Maska i elegantno","color":"#8b0a1a","motif":"mask"},
-{"id":"docek","name":"Doček","desc":"Najveća noć godine: odbrojavanje, konfete i penušavo u ponoć.","dress":"Svečano","color":"#e3121f","motif":"spark"}],
+<script type="application/json" id="data">{"rev":1,"sample":false,"settings":{"name":"BUUMERANGS","tagline":"Žurke po celoj Srbiji. Prati najave i rezerviši mesto na vreme.","instagram":"buumerangs","whatsapp":"","phone":"","email":"","minAge":18,"payNote":"Plaćanje na ulazu"},
+"themes":[],
 "parties":[
-{"id":"90-00-tranzit-20261219","title":"90/00","theme":"throwback","city":"Beograd","venue":"Tranzit","date":"2026-12-19","start":"","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Hitovi 90-ih i 2000-ih u elektro zvuku. Pesme koje znaš napamet, sa basom kakav nisi čuo.","img":"slike/2026-12-19-tranzit.jpg"},
-{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"docek","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg"}],
+{"id":"90-00-tranzit-20261219","title":"90/00","theme":"","city":"Beograd","venue":"Tranzit","date":"2026-12-19","start":"","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Hitovi 90-ih i 2000-ih u elektro zvuku. Pesme koje znaš napamet, sa basom kakav nisi čuo.","img":"slike/2026-12-19-tranzit.jpg"},
+{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg"}],
 "faq":[
 {"q":"Kako da rezervišem sto?","a":"U delu Rezervacija izaberi žurku, tip rezervacije i broj osoba. Sajt napiše poruku, ti je pošalješ, a mi potvrđujemo mesto."},
-{"q":"Kada saznajem lokaciju?","a":"Lokaciju šaljemo potvrđenim gostima u poruci, najkasnije dan pre žurke."},
 {"q":"Kako se plaća?","a":"Plaćanje je na ulazu. Cene na sajtu su okvirne, a tačan iznos potvrđujemo u poruci."},
 {"q":"Mogu li da otkažem rezervaciju?","a":"Možeš. Javi nam se najkasnije 24 sata pre žurke da sto oslobodimo za druge."},
 {"q":"Može li ulaz bez rezervacije?","a":"Može, dok ima mesta. Za stolove i separee preporučujemo rezervaciju na vreme."},
 {"q":"Koliko godina moram da imam?","a":"Ulaz je samo za punoletne. Ponesi ličnu kartu, proveravamo na ulazu."}],
-
 "gallery":[]}</script>
 <script id="app">
 (() => {
@@ -574,7 +623,7 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const SHELL = $("#site").outerHTML;
 const CSS_SRC = $("#css").textContent;
 const APP_SRC = $("#app").textContent;
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Unbounded:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">';
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -762,7 +811,7 @@ function renderPublic() {
   $("#rAgeL").textContent = `Svi u rezervaciji imaju ${S.minAge}+ godina`;
   $("#footTxt").textContent = `© ${new Date().getFullYear()} ${S.name} · Žurke po Srbiji · ${S.minAge}+ · Rezervacije se potvrđuju porukom`;
   const ups = upcoming(), cities = [...new Set(ups.map(p => p.city).filter(Boolean))];
-  const stats = [[ups.length, ["žurka u najavi", "žurke u najavi", "žurki u najavi"]], [cities.length, ["grad", "grada", "gradova"]], [D.themes.length, ["tema", "teme", "tema"]]];
+  const stats = [[ups.length, ["žurka u najavi", "žurke u najavi", "žurki u najavi"]], [cities.length, ["grad", "grada", "gradova"]]];
   $("#stats").innerHTML = stats.map(([n, f]) => `<div><dt>${plural(n, f)}</dt><dd class="chrome">${n}</dd></div>`).join("");
   $("#sampleNote").hidden = !D.parties.some(p => p.sample);
   renderTicket(); renderFilters(); renderEvents(); renderThemes(); renderRoute(); renderRes(); renderGallery(); renderFaq(); renderContact();
@@ -785,28 +834,48 @@ function renderFilters() {
   $("#themeFilter").innerHTML = `<option value="">Sve teme</option>` + used.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
   $("#themeFilter").value = fTheme;
 }
+function cdHtml(p) {
+  const ms = startOf(p) - Date.now();
+  if (ms <= 0) return `<span class="nj-uzivo">${esc(countdown(p))}</span>`;
+  const m = Math.floor(ms / 6e4);
+  return [[Math.floor(m / 1440), ["dan", "dana", "dana"]], [Math.floor((m % 1440) / 60), ["sat", "sata", "sati"]], [m % 60, ["min", "min", "min"]]]
+    .map(([n, f]) => `<span><b>${String(n).padStart(2, "0")}</b>${plural(n, f)}</span>`).join("");
+}
 function renderEvents() {
   const all = upcoming(), list = all.filter(p => (!fCity || p.city === fCity) && (!fTheme || p.theme === fTheme));
   const el = $("#events");
   if (!all.length) { el.innerHTML = `<li class="empty"><b>Novi datumi stižu uskoro</b><span class="mut">Prati nas na Instagramu da prvi saznaš.</span></li>`; return; }
   if (!list.length) { el.innerHTML = `<li class="empty"><b>Za ovaj izbor nema žurki u najavi</b><button type="button" class="btn sm" data-city="">Prikaži sve žurke</button></li>`; return; }
   el.innerHTML = list.map(p => {
-    const t = themeOf(p.theme), x = dp(p);
-    const from = hasPrice(p) ? [p.entry ? `ulaz ${price(p.entry)}` : "ulaz besplatan", p.table ? `sto ${price(p.table)}` : ""].filter(Boolean).join(" · ") : "cene uskoro";
-    return `<li class="ev${p.status === "rasprodato" ? " out" : ""}">
-      <div class="ev-date"><span class="d chrome">${x.d}</span><span class="m">${MON[x.m]}</span><span class="w">${WD_L[x.wd]}</span></div>
-      <div class="ev-art">${poster(p)}</div>
-      <div class="ev-main">
-        <div class="ev-tags">${t.name ? `<span class="tag" style="--c:${esc(t.color)}"><i></i>${esc(t.name)}</span>` : ""}<span class="st st-${esc(p.status)}">${esc(STATUS[p.status])}</span></div>
-        <h3 class="chrome">${esc(p.title)}</h3>
-        <p class="meta">${ico("pin")}<span>${esc(p.city)} · ${esc(p.venue || "lokacija stiže u poruci")}</span></p>
-        <p class="meta">${ico("clock")}<span class="nw">${esc(timeTxt(p))}</span><span>· ${esc(from)}</span></p>
+    const x = dp(p), place = [p.venue, p.city].filter(Boolean).join(", ");
+    const cena = hasPrice(p) ? [p.entry ? `ulaz ${price(p.entry)}` : "ulaz besplatan", p.table ? `sto ${price(p.table)}` : ""].filter(Boolean).join(", ") : "uskoro";
+    return `<li class="najava${p.status === "rasprodato" ? " out" : ""}">
+  <div class="nj-okvir"><div class="nj-in">
+    <button type="button" class="nj-art" data-open="${esc(p.id)}" aria-label="Detalji: ${esc(p.title)}">${poster(p)}<span class="nj-scan" aria-hidden="true"></span></button>
+    <div class="nj-body">
+      <div class="nj-top">
+        <span class="nj-datum">${x.d}.${x.m + 1}.</span>
+        <span class="nj-dan"><b>${WD_L[x.wd]}</b>${esc(p.city)}</span>
+        <span class="nj-st st-${esc(p.status)}"><i></i>${esc(STATUS[p.status])}</span>
       </div>
-      <div class="ev-act">${canBook(p) ? `<button type="button" class="btn red sm" data-book="${esc(p.id)}">Rezerviši</button>` : ""}<button type="button" class="btn sm" data-open="${esc(p.id)}">Detalji</button></div>
-    </li>`;
+      <h3 class="nj-naslov">${esc(p.title)}</h3>
+      ${p.desc ? `<p class="nj-opis">${esc(p.desc)}</p>` : ""}
+      <dl class="nj-hud">
+        <div><dt>Lokacija</dt><dd>${esc(place || "stiže u poruci")}</dd></div>
+        <div><dt>Vreme</dt><dd>${esc(timeTxt(p))}</dd></div>
+        <div><dt>Ulaz</dt><dd>${esc(cena)}</dd></div>
+      </dl>
+      <div class="nj-dole">
+        <p class="nj-odbr" data-cd="${esc(p.id)}"><span class="sr">Do početka:</span>${cdHtml(p)}</p>
+        <div class="nj-akcije">${canBook(p) ? `<button type="button" class="btn red" data-book="${esc(p.id)}">Rezerviši</button>` : ""}<button type="button" class="btn nj-btn" data-open="${esc(p.id)}">Detalji</button></div>
+      </div>
+    </div>
+  </div></div>
+</li>`;
   }).join("");
 }
 function renderThemes() {
+  if (!$("#themes")) return;
   const ups = upcoming();
   $("#themes").innerHTML = D.themes.map(t => {
     const nx = ups.find(p => p.theme === t.id);
@@ -1243,7 +1312,7 @@ async function boot() {
 
 /* ---------- start ---------- */
 drawBeams(); drawCrowd(); renderPublic();
-setInterval(() => { const n = upcoming()[0], c = $("#tkCount"); if (n && c) c.textContent = countdown(n); }, 30000);
+setInterval(() => { const n = upcoming()[0], c = $("#tkCount"); if (n && c) c.textContent = countdown(n); $$("[data-cd]").forEach(el => { const p = D.parties.find(x => x.id === el.dataset.cd); if (p) el.innerHTML = `<span class="sr">Do početka:</span>` + cdHtml(p); }); }, 30000);
 function route() { const h = location.hash.slice(1); if (h && D.parties.some(p => p.id === h)) openParty(h); else if (h === "uredi" && EDITOR) openAdmin(); }
 window.addEventListener("hashchange", route);
 route();
