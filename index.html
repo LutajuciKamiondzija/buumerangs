@@ -677,10 +677,10 @@ h2.chrome{animation-delay:1.6s}
   <div class="wrap res">
     <div class="res-info">
       <h2 class="chrome">Rezervacija</h2>
-      <p class="mut">Popuni formular i sajt sam napiše poruku. Ti je pošalješ, a mi potvrđujemo mesto i šaljemo lokaciju.</p>
+      <p class="mut" id="resLead">Popuni formular i sajt sam napiše poruku. Ti je pošalješ, a mi potvrđujemo mesto i šaljemo lokaciju.</p>
       <ol class="steps">
         <li><span class="ci"><svg class="ic"><use href="#i-ticket"/></svg></span><b>Izaberi žurku i mesto</b><span>Ulaz, sto ili VIP separe, za koliko god vas ima.</span></li>
-        <li><span class="ci"><svg class="ic"><use href="#i-send"/></svg></span><b>Pošalji poruku</b><span>Na WhatsApp ili Instagram, jednim dodirom.</span></li>
+        <li><span class="ci"><svg class="ic"><use href="#i-send"/></svg></span><b id="resStepB">Pošalji poruku</b><span id="resStepS">Na WhatsApp ili Instagram, jednim dodirom.</span></li>
         <li><span class="ci"><svg class="ic"><use href="#i-check"/></svg></span><b>Sačekaj potvrdu</b><span>Rezervacija važi kad je potvrdimo porukom.</span></li>
       </ol>
     </div>
@@ -702,7 +702,8 @@ h2.chrome{animation-delay:1.6s}
         <label class="check"><input type="checkbox" id="rAge" aria-describedby="eAge"><span id="rAgeL">Svi u rezervaciji imaju 18+ godina</span></label>
         <p class="err" id="eAge"></p>
         <div class="total"><span><b class="sr">Okvirno</b><span class="mut">Okvirno</span><br><small class="mut" data-s="payNote">Plaćanje na ulazu</small></span><b class="chrome" id="rTotal">0 din</b></div>
-        <button class="btn red" type="submit" style="width:100%">Napravi poruku za rezervaciju</button>
+        <input type="checkbox" id="rBot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <button class="btn red" type="submit" id="rSubmit" style="width:100%">Napravi poruku za rezervaciju</button>
       </form>
       <div class="done" id="resDone" hidden></div>
     </div>
@@ -775,13 +776,13 @@ h2.chrome{animation-delay:1.6s}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-<script type="application/json" id="data">{"rev":1,"sample":false,"settings":{"name":"BUUMERANGS","tagline":"Žurke po celoj Srbiji. Prati najave i rezerviši mesto na vreme.","instagram":"buumerangs","whatsapp":"","phone":"","email":"","minAge":18,"payNote":"Plaćanje na ulazu"},
+<script type="application/json" id="data">{"rev":1,"sample":false,"settings":{"name":"BUUMERANGS","tagline":"Žurke po celoj Srbiji. Prati najave i rezerviši mesto na vreme.","instagram":"buumerangs","whatsapp":"","phone":"","email":"","minAge":18,"payNote":"Plaćanje na ulazu","prijem":"211dd8e8-05a9-433c-8135-a93dd0111c1f"},
 "themes":[],
 "parties":[
 {"id":"90-00-tranzit-20261219","title":"90/00","theme":"","city":"Beograd","venue":"Tranzit","date":"2026-12-19","start":"23:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Hitovi 90-ih i 2000-ih u elektro zvuku. Pesme koje znaš napamet, sa basom kakav nisi čuo.","img":"slike/2026-12-19-tranzit.jpg"},
 {"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg","karte":[{"id":"k1","naziv":"","cena":0},{"id":"k2","naziv":"","cena":0},{"id":"k3","naziv":"","cena":0},{"id":"k4","naziv":"","cena":0},{"id":"k5","naziv":"","cena":0},{"id":"separe","naziv":"","cena":0,"separe":true}]}],
 "faq":[
-{"q":"Kako da rezervišem sto?","a":"U delu Rezervacija izaberi žurku, tip rezervacije i broj osoba. Sajt napiše poruku, ti je pošalješ, a mi potvrđujemo mesto."},
+{"q":"Kako da rezervišem sto?","a":"U delu Rezervacija izaberi žurku, tip rezervacije i broj osoba, pa pošalji rezervaciju direktno sa sajta. Javljamo ti se porukom da potvrdimo mesto."},
 {"q":"Kako se plaća?","a":"Plaćanje je na ulazu. Cene na sajtu su okvirne, a tačan iznos potvrđujemo u poruci."},
 {"q":"Mogu li da otkažem rezervaciju?","a":"Možeš. Javi nam se najkasnije 24 sata pre žurke da sto oslobodimo za druge."},
 {"q":"Može li ulaz bez rezervacije?","a":"Može, dok ima mesta. Za stolove i separee preporučujemo rezervaciju na vreme."},
@@ -810,7 +811,7 @@ const store = {
 const STATUS = { prodaja: "U prodaji", poslednja: "Poslednja mesta", rana: "Rana prodaja", rasprodato: "Rasprodato", uskoro: "Uskoro u prodaji" };
 const SWATCH = [["#e3121f", "Grimiz"], ["#8b0a1a", "Vino"], ["#ff4d2e", "Žar"], ["#ff2d6f", "Ruž"], ["#c9ccd1", "Srebro"], ["#9fb6c9", "Led"]];
 const MOTIFS = [["slash", "Zraci"], ["rings", "Krugovi"], ["grid", "Mreža"], ["mask", "Maska"], ["spark", "Vatromet"], ["wave", "Ekvilajzer"], ["disco", "Disko kugla"]];
-const DEF_SET = { name: "BUUMERANGS", tagline: "", instagram: "", whatsapp: "", phone: "", email: "", minAge: 18, payNote: "Plaćanje na ulazu" };
+const DEF_SET = { name: "BUUMERANGS", tagline: "", instagram: "", whatsapp: "", phone: "", email: "", minAge: 18, payNote: "Plaćanje na ulazu", prijem: "" };
 
 /* ---------- datumi (beogradsko vreme) ---------- */
 const WD = ["ned", "pon", "uto", "sre", "čet", "pet", "sub"];
@@ -885,6 +886,10 @@ let pendingTier = "";
 const timeTxt = p => p.start ? (p.end ? `${p.start}–${p.end}` : `od ${p.start}`) : "vreme uskoro";
 const igUser = () => String(D.settings.instagram || "").replace(/^@/, "");
 const waNum = () => String(D.settings.whatsapp || "").replace(/\D/g, "");
+/* prijem rezervacija: Web3Forms ključ (stiže na mejl) ili link Google Apps Script-a (stiže u tabelu) */
+const W3F_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const GAS_RE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+const prijem = () => { const v = String(D.settings.prijem || "").trim(); return W3F_RE.test(v) ? { kind: "w3f", v } : GAS_RE.test(v) ? { kind: "gas", v } : null; };
 
 /* ---------- grafika ---------- */
 function rng(seed) { let s = Math.abs(Math.floor(seed)) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; }
@@ -984,6 +989,11 @@ function renderPublic() {
   const S = D.settings;
   $$("[data-s]").forEach(el => { const v = S[el.dataset.s]; if (v) el.textContent = v; });
   $("#rAgeL").textContent = `Svi u rezervaciji imaju ${S.minAge}+ godina`;
+  const direct = !!prijem();
+  $("#resLead").textContent = direct ? "Popuni formular i pošalji rezervaciju direktno sa sajta. Mi potvrđujemo mesto porukom i šaljemo lokaciju." : "Popuni formular i sajt sam napiše poruku. Ti je pošalješ, a mi potvrđujemo mesto i šaljemo lokaciju.";
+  $("#resStepB").textContent = direct ? "Pošalji rezervaciju" : "Pošalji poruku";
+  $("#resStepS").textContent = direct ? "Jednim dodirom, bez kopiranja i dopisivanja." : "Na WhatsApp ili Instagram, jednim dodirom.";
+  $("#rSubmit").textContent = direct ? "Pošalji rezervaciju" : "Napravi poruku za rezervaciju";
   $("#footTxt").textContent = `© ${new Date().getFullYear()} ${S.name} · Žurke po Srbiji · ${S.minAge}+ · Rezervacije se potvrđuju porukom`;
   const ups = upcoming(), cities = [...new Set(ups.map(p => p.city).filter(Boolean))];
   const stats = [[ups.length, ["žurka u najavi", "žurke u najavi", "žurki u najavi"]], [cities.length, ["grad", "grada", "gradova"]]];
@@ -1248,26 +1258,67 @@ Object.keys(V).forEach(id => {
   el.addEventListener(id === "rAge" ? "change" : "input", () => { if (el.dataset.t || errOf(el).textContent) setErr(el, V[id](el)); });
 });
 (() => { const d = store.get("guest"); if (d) { $("#rName").value = d.name || ""; $("#rPhone").value = d.phone || ""; $("#rIg").value = d.ig || ""; } })();
-let lastMsg = "";
-$("#resForm").addEventListener("submit", e => {
+let lastMsg = "", sending = false;
+function backToForm(focusId) { $("#resDone").hidden = true; $("#resForm").hidden = false; if (focusId) $("#" + focusId).focus(); }
+function showDone() { $("#resForm").hidden = true; $("#resDone").hidden = false; $("#resDone").scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" }); }
+function showMsgPanel(title, lead, retry) {
+  const wa = waNum(), igu = igUser(), S = D.settings;
+  const btns = [];
+  if (retry) btns.push(`<button type="button" class="btn red" id="reSend">${ico("send")} Pošalji ponovo</button>`);
+  if (wa) btns.push(`<a class="btn${retry ? "" : " red"}" href="https://wa.me/${wa}?text=${encodeURIComponent(lastMsg)}" target="_blank" rel="noopener">${ico("chat")} Pošalji na WhatsApp</a>`);
+  if (igu) btns.push(`<a class="btn${retry || wa ? "" : " red"}" id="igGo" href="https://ig.me/m/${encodeURIComponent(igu)}" target="_blank" rel="noopener">${ico("send")} Kopiraj i otvori Instagram poruke</a>`);
+  $("#resDone").innerHTML = `<h3 class="chrome">${esc(title)}</h3><p class="mut">${esc(lead)}</p><pre class="msg" id="msgText"></pre><div class="done-act">${btns.join("")}<div class="row2"><button type="button" class="btn" id="cpMsg">${ico("copy")} Kopiraj tekst</button><button type="button" class="btn" id="edMsg">Izmeni</button></div>${S.phone ? `<p class="mut small">Ili pozovi: <b>${esc(S.phone)}</b></p>` : ""}</div>`;
+  $("#msgText").textContent = lastMsg;
+  const ig2 = $("#igGo"); if (ig2) ig2.addEventListener("click", () => { copy(lastMsg).then(ok => toast(ok ? "Tekst je kopiran, nalepi ga u poruku" : "Kopiraj tekst iznad pa ga nalepi u poruku")); });
+  $("#cpMsg").addEventListener("click", () => copy(lastMsg).then(ok => toast(ok ? "Tekst je kopiran" : "Označi tekst iznad i kopiraj ga")));
+  $("#edMsg").addEventListener("click", () => backToForm("rName"));
+  const rs = $("#reSend"); if (rs) rs.addEventListener("click", () => { backToForm(); $("#rSubmit").click(); });
+  showDone();
+}
+async function sendRes(pr, data) {
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  const to = ctl ? setTimeout(() => ctl.abort(), 15000) : 0;
+  try {
+    if (pr.kind === "w3f") {
+      const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(Object.assign({ access_key: pr.v }, data)), signal: ctl ? ctl.signal : undefined });
+      const j = await r.json().catch(() => ({}));
+      return !!(r.ok && j.success);
+    }
+    await fetch(pr.v, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined });
+    return true;
+  } catch (e) { return false; }
+  finally { clearTimeout(to); }
+}
+$("#resForm").addEventListener("submit", async e => {
   e.preventDefault();
+  if (sending) return;
   let first = null;
   Object.keys(V).forEach(id => { const el = $("#" + id); el.dataset.t = "1"; const m = V[id](el); setErr(el, m); if (m && !first) first = el; });
   if (first) { first.focus(); return; }
   const c = calc(), name = $("#rName").value.trim(), phone = $("#rPhone").value.trim(), ig = $("#rIg").value.trim().replace(/^@+/, ""), note = $("#rNote").value.trim();
   store.set("guest", { name, phone, ig });
-  lastMsg = [`Zdravo! Želim rezervaciju za ${D.settings.name}.`, "", `Žurka: ${c.p.title}, ${c.p.city}${c.p.venue ? ", " + c.p.venue : ""} (${fmtShort(c.p)}${c.p.start ? " u " + c.p.start : ""})`, `Rezervacija: ${c.t.label}${c.t.seats && c.units > 1 ? ` × ${c.units}` : ""}`, `Broj osoba: ${c.n}`, `Ime: ${name}`, `Telefon: ${phone}`, ig ? `Instagram: @${ig}` : "", note ? `Napomena: ${note}` : "", hasPrice(c.p) ? `Okvirno: ${price(c.total)}` : ""].filter((l, i) => l || i === 1).join("\n");
-  const wa = waNum(), igu = igUser(), S = D.settings;
-  const btns = [];
-  if (wa) btns.push(`<a class="btn red" href="https://wa.me/${wa}?text=${encodeURIComponent(lastMsg)}" target="_blank" rel="noopener">${ico("chat")} Pošalji na WhatsApp</a>`);
-  if (igu) btns.push(`<a class="btn${wa ? "" : " red"}" id="igGo" href="https://ig.me/m/${encodeURIComponent(igu)}" target="_blank" rel="noopener">${ico("send")} Kopiraj i otvori Instagram poruke</a>`);
-  $("#resDone").innerHTML = `<h3 class="chrome">Još samo jedna poruka</h3><p class="mut">Pošalji ovaj tekst i čekaj potvrdu. Rezervacija važi kad je potvrdimo.</p><pre class="msg" id="msgText"></pre><div class="done-act">${btns.join("")}<div class="row2"><button type="button" class="btn" id="cpMsg">${ico("copy")} Kopiraj tekst</button><button type="button" class="btn" id="edMsg">Izmeni</button></div>${S.phone ? `<p class="mut small">Ili pozovi: <b>${esc(S.phone)}</b></p>` : ""}</div>`;
-  $("#msgText").textContent = lastMsg;
-  const ig2 = $("#igGo"); if (ig2) ig2.addEventListener("click", () => { copy(lastMsg).then(ok => toast(ok ? "Tekst je kopiran, nalepi ga u poruku" : "Kopiraj tekst iznad pa ga nalepi u poruku")); });
-  $("#cpMsg").addEventListener("click", () => copy(lastMsg).then(ok => toast(ok ? "Tekst je kopiran" : "Označi tekst iznad i kopiraj ga")));
-  $("#edMsg").addEventListener("click", () => { $("#resDone").hidden = true; $("#resForm").hidden = false; $("#rName").focus(); });
-  $("#resForm").hidden = true; $("#resDone").hidden = false;
-  $("#resDone").scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" });
+  const zurka = `${c.p.title}, ${c.p.city}${c.p.venue ? ", " + c.p.venue : ""} (${fmtShort(c.p)}${c.p.start ? " u " + c.p.start : ""})`;
+  const tip = `${c.t.label}${c.t.seats && c.units > 1 ? ` × ${c.units}` : ""}`;
+  const okvirno = hasPrice(c.p) ? price(c.total) : "";
+  lastMsg = [`Zdravo! Želim rezervaciju za ${D.settings.name}.`, "", `Žurka: ${zurka}`, `Rezervacija: ${tip}`, `Broj osoba: ${c.n}`, `Ime: ${name}`, `Telefon: ${phone}`, ig ? `Instagram: @${ig}` : "", note ? `Napomena: ${note}` : "", okvirno ? `Okvirno: ${okvirno}` : ""].filter((l, i) => l || i === 1).join("\n");
+  const pr = prijem();
+  if (!pr) { showMsgPanel("Još samo jedna poruka", "Pošalji ovaj tekst i čekaj potvrdu. Rezervacija važi kad je potvrdimo.", false); return; }
+  const btn = $("#rSubmit"), label = btn.textContent;
+  sending = true; btn.disabled = true; btn.textContent = "Šaljem…";
+  const data = {
+    subject: `Rezervacija: ${c.p.title} ${fmtShort(c.p)} · ${name}, ${c.n} ${plural(c.n, ["osoba", "osobe", "osoba"])}`,
+    from_name: `${D.settings.name} sajt`,
+    "Žurka": zurka, "Datum žurke": c.p.date || "", "Rezervacija": tip, "Broj osoba": c.n, "Ime": name, "Telefon": phone,
+    "Instagram": ig ? "@" + ig : "", "Napomena": note, "Okvirno": okvirno
+  };
+  const ok = $("#rBot").checked ? true : await sendRes(pr, data);
+  sending = false; btn.disabled = false; btn.textContent = label;
+  if (!ok) { showMsgPanel("Slanje nije uspelo", "Rezervacija trenutno nije prošla. Pošalji je ponovo za koji trenutak ili nam pošalji ovu poruku.", true); return; }
+  const S = D.settings;
+  $("#resDone").innerHTML = `<h3 class="chrome">Rezervacija je poslata</h3><p class="mut">Hvala, ${esc(name.split(/\s+/)[0])}! Javljamo ti se na <b>${esc(phone)}</b> da potvrdimo mesto. Rezervacija važi kad je potvrdimo.</p><pre class="msg" id="msgText"></pre><div class="done-act"><button type="button" class="btn" id="newRes">Napravi još jednu rezervaciju</button>${S.phone ? `<p class="mut small">Pitanja? Pozovi: <b>${esc(S.phone)}</b></p>` : ""}</div>`;
+  $("#msgText").textContent = lastMsg.split("\n").slice(2).join("\n");
+  $("#newRes").addEventListener("click", () => { $("#rNote").value = ""; backToForm("rParty"); });
+  showDone();
 });
 function openBook(id) {
   closeAll();
@@ -1436,7 +1487,8 @@ function setForm() {
     ${fld("sEmail", "Email", inp("sEmail", S.email, 'type="email" placeholder="rezervacije@primer.rs"'))}
     ${fld("sAge", "Najmanji uzrast", num("sAge", S.minAge))}
     ${fld("sPay", "Napomena o plaćanju", inp("sPay", S.payNote))}
-  </div>${fld("sTag", "Opis na početku sajta", `<textarea id="sTag" rows="3">${esc(S.tagline)}</textarea>`)}
+  </div>${fld("sPrijem", "Prijem rezervacija", inp("sPrijem", S.prijem, 'autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Web3Forms ključ ili Google Sheets link"'), 0, prijem() ? "Uključeno: gosti šalju rezervaciju direktno sa sajta." : "Prazno: gost dobija poruku koju sam šalje na Instagram ili WhatsApp. Upiši Web3Forms ključ da rezervacije stižu na mejl.")}
+  ${fld("sTag", "Opis na početku sajta", `<textarea id="sTag" rows="3">${esc(S.tagline)}</textarea>`)}
   <p class="err" id="adErr" role="alert"></p><div class="ad-actions"><button type="submit" class="btn red">Sačuvaj podešavanja</button></div></form>
   ${ns ? `<div class="box"><h4>Primer sadržaja</h4><p class="mut small">${ns} ${plural(ns, ["žurka je označena", "žurke su označene", "žurki je označeno"])} kao primer. Izmenom žurka postaje tvoja.</p>${ask === "samples" ? `<span class="ad-ask">Obrisati sve primer-žurke? <button type="button" class="btn red sm" data-ad="yes:samples">Da, obriši</button><button type="button" class="btn sm" data-ad="no">Odustani</button></span>` : `<button type="button" class="btn sm danger" data-ad="ask:samples">Obriši primer-žurke</button>`}</div>` : ""}
   <div class="box"><h4>Rezervna kopija</h4><p class="mut small">Kopira sve podatke sajta kao tekst, da ih sačuvaš negde sa strane.</p><button type="button" class="btn sm" data-ad="backup">${ico("copy")} Kopiraj podatke</button></div>`;
@@ -1517,7 +1569,8 @@ $("#adminDlg").addEventListener("submit", e => {
   } else if (adTab === "settings") {
     const S = D.settings, v = id => $("#" + id).value.trim();
     if (!v("sName")) { err("Upiši naziv."); $("#sName").focus(); return; }
-    Object.assign(S, { name: v("sName"), instagram: v("sIg").replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[/?#].*$/, ""), whatsapp: v("sWa").replace(/\D/g, ""), phone: v("sPhone"), email: v("sEmail"), minAge: Math.max(0, parseInt(v("sAge"), 10) || 18), payNote: v("sPay"), tagline: v("sTag") });
+    if (v("sPrijem") && !W3F_RE.test(v("sPrijem")) && !GAS_RE.test(v("sPrijem"))) { err("Prijem rezervacija: nalepi ceo Web3Forms ključ (oblik xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx) ili ceo Google Sheets link koji se završava sa /exec."); $("#sPrijem").focus(); return; }
+    Object.assign(S, { prijem: v("sPrijem"), name: v("sName"), instagram: v("sIg").replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[/?#].*$/, ""), whatsapp: v("sWa").replace(/\D/g, ""), phone: v("sPhone"), email: v("sEmail"), minAge: Math.max(0, parseInt(v("sAge"), 10) || 18), payNote: v("sPay"), tagline: v("sTag") });
     commit(); toast("Podešavanja su sačuvana");
   }
 });
