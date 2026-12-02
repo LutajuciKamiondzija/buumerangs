@@ -442,7 +442,7 @@ h2.chrome{animation-delay:1.6s}
 .karte-red>li{perspective:900px}
 .karta{--rx:0deg;--ry:0deg;--mx:50%;--my:28%;--glow:rgba(0,0,0,0);position:relative;height:100%;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 16px 26px rgba(0,0,0,.65)) drop-shadow(0 0 18px var(--glow))}
 .karta.aktivna{transition:transform .08s linear}
-.k-lice{--perf:86px;position:relative;height:100%;min-height:470px;display:flex;flex-direction:column;gap:0;padding:0;border-radius:18px;overflow:hidden;isolation:isolate;color:#e9e9ec;border:1px solid var(--rub,#2e2e34);background:var(--telo);-webkit-mask:radial-gradient(circle 11px at 0 calc(100% - var(--perf)),#0000 97%,#000),radial-gradient(circle 11px at 100% calc(100% - var(--perf)),#0000 97%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 11px at 0 calc(100% - var(--perf)),#0000 97%,#000),radial-gradient(circle 11px at 100% calc(100% - var(--perf)),#0000 97%,#000);mask-composite:intersect}
+.k-lice{--perf:104px;position:relative;height:100%;min-height:470px;display:flex;flex-direction:column;gap:0;padding:0;border-radius:18px;overflow:hidden;isolation:isolate;color:#e9e9ec;border:1px solid var(--rub,#2e2e34);background:var(--telo);-webkit-mask:radial-gradient(circle 11px at 0 calc(100% - var(--perf)),#0000 97%,#000),radial-gradient(circle 11px at 100% calc(100% - var(--perf)),#0000 97%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 11px at 0 calc(100% - var(--perf)),#0000 97%,#000),radial-gradient(circle 11px at 100% calc(100% - var(--perf)),#0000 97%,#000);mask-composite:intersect}
 .k-lice>*{position:relative;z-index:2}
 .k-folija,.k-sjaj{position:absolute!important;inset:0;z-index:1!important;pointer-events:none}
 .k-sjaj{background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.16),transparent 42%);opacity:0;transition:opacity .3s}
@@ -459,10 +459,14 @@ h2.chrome{animation-delay:1.6s}
 .k-dog{margin:4px 0 0;font:700 15px/1.25 var(--disp);letter-spacing:.06em;color:#f1f1f3}
 .k-info{margin:0;font-size:13.5px;line-height:1.5;color:#b9b9c0}
 .k-perf{margin-top:auto;height:0;border-top:2px dashed rgba(255,255,255,.22)}
-.k-dno{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px;padding:0 16px}
+.k-dno{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;min-height:80px;padding:10px 16px}
+.k-cena{min-width:0}
+.k-ulaz{grid-column:1/-1;display:block;font-style:normal;font-size:12px;font-weight:600;line-height:1.3;color:var(--mut);margin-top:4px}
+.k-ulaz span{white-space:nowrap}
+.ks-desno .k-ulaz{margin-top:-10px;font-size:13px}
 .k-cena{display:grid;font-weight:800;font-size:17px;color:#fff;line-height:1.15}
-.k-cena small{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.k-dno .btn{min-height:40px;padding:0 16px}
+.k-cena small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.k-dno .btn{min-height:40px;padding:0 14px;flex:none}
 .k-bar{display:block;height:22px;margin:0;opacity:.5;background:repeating-linear-gradient(90deg,#e8e8ec 0 2px,transparent 2px 4px,#e8e8ec 4px 5px,transparent 5px 8px,#e8e8ec 8px 11px,transparent 11px 13px,#e8e8ec 13px 14px,transparent 14px 17px)}
 /* nivo 1: grafit */
 .k-grafit{--telo:linear-gradient(165deg,#1d1d21,#0d0d0f 70%);--rub:#2f2f35;--pip:#8e8e96}
@@ -833,7 +837,7 @@ h2.chrome{animation-delay:1.6s}
 "themes":[],
 "parties":[
 {"id":"90-00-tranzit-20261219","title":"90/00","theme":"","city":"Beograd","venue":"Tranzit","date":"2026-12-19","start":"23:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Hitovi 90-ih i 2000-ih u elektro zvuku. Pesme koje znaš napamet, sa basom kakav nisi čuo.","img":"slike/2026-12-19-tranzit.jpg"},
-{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg","karte":[{"id":"k1","naziv":"Standard","cena":0,"benefiti":[]},{"id":"k2","naziv":"Silver","cena":0,"benefiti":[]},{"id":"k3","naziv":"Gold","cena":0,"benefiti":[]},{"id":"k4","naziv":"Platinum","cena":0,"benefiti":[]},{"id":"k5","naziv":"Elite","cena":0,"benefiti":[]},{"id":"separe","naziv":"Separe","cena":0,"separe":true,"benefiti":[]}],"mesta":{"barski":{"slobodno":30,"min":5},"separe":{"slobodno":2,"min":7}}}],
+{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg","karte":[{"id":"k1","naziv":"Standard","cena":990,"ulaz":1190,"benefiti":[]},{"id":"k2","naziv":"Silver","cena":1190,"ulaz":1490,"benefiti":[]},{"id":"k3","naziv":"Gold","cena":0,"benefiti":[]},{"id":"k4","naziv":"Platinum","cena":0,"benefiti":[]},{"id":"k5","naziv":"Elite","cena":0,"benefiti":[]},{"id":"separe","naziv":"Separe","cena":0,"separe":true,"benefiti":[]}],"mesta":{"barski":{"slobodno":30,"min":5},"separe":{"slobodno":2,"min":7}}}],
 "faq":[
 {"q":"Kako da rezervišem sto?","a":"U delu Rezervacija izaberi žurku, tip rezervacije i broj osoba, pa pošalji rezervaciju direktno sa sajta. Javljamo ti se porukom da potvrdimo mesto."},
 {"q":"Kako se plaća?","a":"Plaćanje je na ulazu. Cene na sajtu su okvirne, a tačan iznos potvrđujemo u poruci."},
@@ -939,6 +943,7 @@ let pendingTier = "", pendingMesto = "", KQ = {}, KQP = "";
 const imaKarte = p => !!p && Array.isArray(p.karte) && p.karte.length > 0;
 const mestaOf = p => { const m = (p && p.mesta) || {}, f = x => x ? { slobodno: Math.max(0, Number(x.slobodno) || 0), min: Math.max(1, Number(x.min) || 1) } : null; return { barski: f(m.barski), separe: f(m.separe) }; };
 const MESTO_L = { bez: "Bez stola", barski: "Barski sto", separe: "Separe" };
+const karteOd = p => { const c = (p.karte || []).map(k => Number(k.cena) || 0).filter(v => v > 0); return c.length ? Math.min(...c) : 0; };
 const slobodnih = n => `${n} ${plural(n, ["slobodan", "slobodna", "slobodnih"])}`;
 const timeTxt = p => p.start ? (p.end ? `${p.start}–${p.end}` : `od ${p.start}`) : "vreme uskoro";
 const igUser = () => String(D.settings.instagram || "").replace(/^@/, "");
@@ -1090,7 +1095,7 @@ function renderEvents() {
   if (!list.length) { el.innerHTML = `<li class="empty"><b>Za ovaj izbor nema žurki u najavi</b><button type="button" class="btn sm" data-city="">Prikaži sve žurke</button></li>`; return; }
   el.innerHTML = list.map(p => {
     const x = dp(p), place = [p.venue, p.city].filter(Boolean).join(", ");
-    const cena = hasPrice(p) ? [p.entry ? `ulaz ${price(p.entry)}` : "ulaz besplatan", p.table ? `sto ${price(p.table)}` : ""].filter(Boolean).join(", ") : "uskoro";
+    const cena = imaKarte(p) ? (karteOd(p) ? `karte od ${price(karteOd(p))} u preprodaji` : "uskoro") : hasPrice(p) ? [p.entry ? `ulaz ${price(p.entry)}` : "ulaz besplatan", p.table ? `sto ${price(p.table)}` : ""].filter(Boolean).join(", ") : "uskoro";
     return `<li class="najava${p.status === "rasprodato" ? " out" : ""}">
   <div class="nj-okvir"><div class="nj-in">
     <button type="button" class="nj-art" data-open="${esc(p.id)}" aria-label="Detalji: ${esc(p.title)}">${poster(p)}<span class="nj-scan" aria-hidden="true"></span></button>
@@ -1162,6 +1167,8 @@ function renderKarte() {
   const KL = ["grafit", "srebro", "hrom", "rubin", "dijamant"];
   const plocica = k => k.naziv ? `<span class="k-ime">${esc(k.naziv)}</span>` : `<span class="k-prazno"><span class="sr">Naziv uskoro</span></span>`;
   const cena = k => Number(k.cena) > 0 ? price(k.cena) : "uskoro";
+  const ulazH = k => Number(k.cena) > 0 && Number(k.ulaz) > 0 ? `<em class="k-ulaz">na ulazu <span>${esc(price(k.ulaz))}</span></em>` : "";
+  const cenaH = (k, lbl) => Number(k.cena) > 0 ? `<span class="k-cena"><small>Preprodaja${lbl ? " " + lbl : ""}</small>${esc(price(k.cena))}</span>` : `<span class="k-cena"><small>Cena${lbl ? " " + lbl : ""}</small>uskoro</span>`;
   const ben = k => Array.isArray(k.benefiti) && k.benefiti.filter(Boolean).length ? `<ul class="k-ben">${k.benefiti.filter(Boolean).map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : `<p class="k-ben-u">Benefiti stižu uskoro</p>`;
   const M = mestaOf(p);
   const karta = (k, i) => {
@@ -1181,7 +1188,7 @@ function renderKarte() {
       ${ben(k)}
     </div>
     <div class="k-perf" aria-hidden="true"></div>
-    <footer class="k-dno"><span class="k-cena"><small>Cena</small>${esc(cena(k))}</span>${canBook(p) ? `<button type="button" class="btn red sm" data-book="${esc(p.id)}" data-karta="${esc(k.id)}">Rezerviši</button>` : ""}</footer>
+    <footer class="k-dno">${cenaH(k)}${canBook(p) ? `<button type="button" class="btn red sm" data-book="${esc(p.id)}" data-karta="${esc(k.id)}">Rezerviši</button>` : ""}${ulazH(k)}</footer>
     <span class="k-bar" aria-hidden="true"></span>
   </div>
 </article></li>`;
@@ -1198,7 +1205,7 @@ function renderKarte() {
       ${ben(k)}
     </div>
     <div class="ks-desno">
-      <span class="k-cena"><small>Cena po osobi</small>${esc(cena(k))}</span>
+      ${cenaH(k, "po osobi")}${ulazH(k)}
       ${M.separe ? `<p class="ks-uslov">Separe se rezerviše za ${M.separe.min} osoba sa Separe kartama · ${M.separe.slobodno ? esc(slobodnih(M.separe.slobodno)) : "popunjeno"}</p>` : ""}
       ${canBook(p) ? `<button type="button" class="btn red" data-book="${esc(p.id)}" data-karta="${esc(k.id)}">Rezerviši separe</button>` : ""}
       <span class="k-bar" aria-hidden="true"></span>
@@ -1303,7 +1310,7 @@ function renderKarteForm(p) {
   let i = 0;
   const rows = p.karte.map(k => {
     const nm = kartaNaziv(k, k.separe ? 0 : i++), q = KQ[k.id] || 0;
-    return `<div class="kq-r${q ? " on" : ""}"><span class="t"><b>${esc(nm)}</b><small>po osobi · ${Number(k.cena) > 0 ? price(k.cena) : "cena uskoro"}</small></span><div class="stepper"><button type="button" data-kq="-1" data-k="${esc(k.id)}" aria-label="Manje karata ${esc(nm)}">−</button><output>${q}</output><button type="button" data-kq="1" data-k="${esc(k.id)}" aria-label="Više karata ${esc(nm)}">+</button></div></div>`;
+    return `<div class="kq-r${q ? " on" : ""}"><span class="t"><b>${esc(nm)}</b><small>po osobi · ${Number(k.cena) > 0 ? `${price(k.cena)} preprodaja${Number(k.ulaz) > 0 ? `, ${price(k.ulaz)} na ulazu` : ""}` : "cena uskoro"}</small></span><div class="stepper"><button type="button" data-kq="-1" data-k="${esc(k.id)}" aria-label="Manje karata ${esc(nm)}">−</button><output>${q}</output><button type="button" data-kq="1" data-k="${esc(k.id)}" aria-label="Više karata ${esc(nm)}">+</button></div></div>`;
   }).join("");
   const opt = (id, sub, m) => { const off = m && !m.slobodno; return `<label class="opt${off ? " off" : ""}"><input type="radio" name="rMesto" value="${id}"${off ? " disabled" : ""}><span class="t"><b>${MESTO_L[id]}</b><small>${sub}</small></span>${m ? `<span class="p">${off ? "popunjeno" : esc(slobodnih(m.slobodno))}</span>` : ""}</label>`; };
   $("#rTypes").innerHTML = `<div class="kq">${rows}</div><p class="f-sub">Mesto</p><div class="opts">${opt("bez", "Samo karte")}${M.barski ? opt("barski", `Uslov: ${M.barski.min} osoba sa kartama, bilo koji nivo`, M.barski) : ""}${M.separe ? opt("separe", `Uslov: ${M.separe.min} osoba sa Separe kartama`, M.separe) : ""}</div>`;
@@ -1334,10 +1341,10 @@ function renderTypes() {
 function calc() {
   const p = D.parties.find(x => x.id === $("#rParty").value) || upcoming()[0];
   if (imaKarte(p)) {
-    let i = 0, n = 0, total = 0, sep = 0; const parts = [];
-    p.karte.forEach(k => { const nm = kartaNaziv(k, k.separe ? 0 : i++), q = KQ[k.id] || 0; if (!q) return; n += q; total += (Number(k.cena) || 0) * q; if (k.separe) sep += q; parts.push(`${nm} × ${q}`); });
+    let i = 0, n = 0, total = 0, sep = 0, nep = 0; const parts = [];
+    p.karte.forEach(k => { const nm = kartaNaziv(k, k.separe ? 0 : i++), q = KQ[k.id] || 0; if (!q) return; n += q; total += (Number(k.cena) || 0) * q; if (!(Number(k.cena) > 0)) nep += q; if (k.separe) sep += q; parts.push(`${nm} × ${q}`); });
     const mesto = ($("#rTypes input[name=rMesto]:checked") || {}).value || "bez";
-    return { p, karte: true, n, total, sep, mesto, parts, units: 1, t: { label: parts.join(", ") || "bez karata", price: 0 } };
+    return { p, karte: true, n, total, sep, nep, mesto, parts, units: 1, t: { label: parts.join(", ") || "bez karata", price: 0 } };
   }
   const ts = resTypes(p), t = ts.find(x => x.id === ($("#rTypes input:checked") || {}).value) || ts[0];
   const n = Math.min(40, Math.max(1, parseInt($("#rPeople").value, 10) || 1));
@@ -1348,8 +1355,8 @@ function updTotal() {
   const c = calc();
   if (c.karte) {
     const g = kartaGreska(c);
-    $("#rTotal").textContent = hasPrice(c.p) ? price(c.total) : "po dogovoru";
-    $("#rHint").textContent = c.n ? `${c.n} ${plural(c.n, ["karta", "karte", "karata"])} · ${MESTO_L[c.mesto]}${g ? ". " + g : ""}` : "Izaberi karte iznad: za svaku osobu po jednu.";
+    $("#rTotal").textContent = !c.n ? "—" : c.nep ? "po dogovoru" : price(c.total);
+    $("#rHint").textContent = c.n ? `${c.n} ${plural(c.n, ["karta", "karte", "karata"])} · ${MESTO_L[c.mesto]}${g ? ". " + g : c.nep ? ". Za deo karata cena stiže uskoro, iznos potvrđujemo porukom." : ". Okvirno po ceni iz preprodaje."}` : "Izaberi karte iznad: za svaku osobu po jednu.";
     if (!g) $("#eKarte").textContent = "";
     return;
   }
@@ -1426,7 +1433,7 @@ $("#resForm").addEventListener("submit", async e => {
   store.set("guest", { name, phone, ig });
   const zurka = `${c.p.title}, ${c.p.city}${c.p.venue ? ", " + c.p.venue : ""} (${fmtShort(c.p)}${c.p.start ? " u " + c.p.start : ""})`;
   const tip = c.karte ? c.parts.join(", ") : `${c.t.label}${c.t.seats && c.units > 1 ? ` × ${c.units}` : ""}`;
-  const okvirno = hasPrice(c.p) ? price(c.total) : "";
+  const okvirno = c.karte ? (c.n && !c.nep ? `${price(c.total)} (preprodaja)` : "") : hasPrice(c.p) ? price(c.total) : "";
   lastMsg = [`Zdravo! Želim rezervaciju za ${D.settings.name}.`, "", `Žurka: ${zurka}`, c.karte ? `Karte: ${tip}` : `Rezervacija: ${tip}`, c.karte ? `Mesto: ${MESTO_L[c.mesto]}` : "", `Broj osoba: ${c.n}`, `Ime: ${name}`, `Telefon: ${phone}`, ig ? `Instagram: @${ig}` : "", note ? `Napomena: ${note}` : "", okvirno ? `Okvirno: ${okvirno}` : ""].filter((l, i) => l || i === 1).join("\n");
   const pr = prijem();
   if (!pr) { showMsgPanel("Još samo jedna poruka", "Pošalji ovaj tekst i čekaj potvrdu. Rezervacija važi kad je potvrdimo.", false); return; }
@@ -1465,7 +1472,7 @@ function openParty(id) {
   $("#pdKick").textContent = [t.name, STATUS[p.status]].filter(Boolean).join(" · ");
   $("#pdTitle").textContent = p.title;
   $("#pdDesc").textContent = p.desc || t.desc || "";
-  const rows = [["cal", "Datum", fmtFull(p)], ["clock", "Vreme", timeTxt(p)], ["pin", "Grad", p.city], ["pin", "Lokacija", p.venue || "Stiže u poruci posle potvrde"], ["ticket", "Ulaznice", hasPrice(p) ? price(p.entry) : "uskoro"]];
+  const rows = [["cal", "Datum", fmtFull(p)], ["clock", "Vreme", timeTxt(p)], ["pin", "Grad", p.city], ["pin", "Lokacija", p.venue || "Stiže u poruci posle potvrde"], ["ticket", "Ulaznice", imaKarte(p) ? (karteOd(p) ? `od ${price(karteOd(p))} u preprodaji` : "uskoro") : hasPrice(p) ? price(p.entry) : "uskoro"]];
   if (p.table) rows.push(["users", "Sto", `${price(p.table)} · do ${p.tableSeats} osoba`]);
   if (p.vip) rows.push(["users", "VIP separe", `${price(p.vip)} · do ${p.vipSeats} osoba`]);
   if (t.dress) rows.push(["shirt", "Dress code", t.dress]);
