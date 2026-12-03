@@ -331,6 +331,7 @@ dialog::backdrop{background:rgba(0,0,0,.84)}
 .ad-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .img-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .img-row img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line2)}
+.img-row img.karta-mini{width:180px;height:70px;object-fit:contain;background:#000}
 .sw{display:flex;flex-wrap:wrap;gap:8px}
 .sw label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
 .sw label:has(input:checked){border-color:#f2f2f4}
@@ -602,6 +603,16 @@ h2.chrome{animation-delay:1.6s}
 .k-ben li{display:flex;gap:8px}
 .k-ben li::before{content:"";flex:none;width:5px;height:5px;margin-top:6px;border-radius:50%;background:var(--pip,#c9c9cf);box-shadow:0 0 6px var(--pip-glow,transparent)}
 .k-ben-u{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+/* karte kao slike (horizontalne karte za štampu) */
+.karte-slike{list-style:none;margin:0;padding:8px 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px}
+.kslika{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kslika img{display:block;width:100%;height:auto;aspect-ratio:1600/622;border-radius:12px;background:#0b0b0c;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.kslika-dno{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.kslika-dno .k-ben{grid-auto-flow:column;grid-auto-columns:max-content;gap:6px 18px}
+.kslika-dno .ks-uslov{flex-basis:100%;font-size:13.5px}
+.kslika-tekst{display:grid;gap:6px;padding:18px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2)}
+.kslika-tekst b{font-size:20px}
+@media (max-width:760px){.karte-slike{grid-template-columns:minmax(0,1fr);gap:26px}.kslika-dno .k-ben{grid-auto-flow:row}}
 .ks-uslov{margin:0;font-size:14px;line-height:1.45;color:#f0c9cc}
 .mesta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
 @media (max-width:760px){.mesta{grid-template-columns:minmax(0,1fr)}}
@@ -844,7 +855,7 @@ h2.chrome{animation-delay:1.6s}
 "themes":[],
 "parties":[
 {"id":"90-00-tranzit-20261219","title":"Kao nekad","theme":"","city":"Beograd","venue":"Tranzit","date":"2026-12-19","start":"23:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Hitovi 90-ih i 2000-ih u elektro zvuku. Pesme koje znaš napamet, sa basom kakav nisi čuo.","img":"slike/2026-12-19-tranzit.jpg"},
-{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg","karte":[{"id":"k1","naziv":"Standard","cena":990,"ulaz":1190,"benefiti":["Samo ulaz","Bez pića"]},{"id":"k2","naziv":"Silver","cena":1190,"ulaz":1490,"benefiti":["Ulaz","1 piće"]},{"id":"k3","naziv":"Gold","cena":1790,"benefiti":["Ulaz","3 pića"],"ulaz":2090},{"id":"k4","naziv":"Platinum","cena":2490,"benefiti":["Ulaz","5 pića"],"ulaz":2790},{"id":"k5","naziv":"Elite","cena":4490,"benefiti":["Ulaz","10 pića"],"ulaz":4990},{"id":"separe","naziv":"Separe","cena":3500,"separe":true,"benefiti":["2 premium flaše za separe","6 Red Bull-a ili sokova po izboru"]}],"mesta":{"barski":{"slobodno":30,"min":5},"separe":{"slobodno":2,"min":7}}}],
+{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg","karte":[{"id":"k1","naziv":"Standard","cena":990,"ulaz":1190,"benefiti":["Samo ulaz","Bez pića"],"slika":"slike/karta-2026-12-31-standard.webp"},{"id":"k2","naziv":"Silver","cena":1190,"ulaz":1490,"benefiti":["Ulaz","1 piće"],"slika":"slike/karta-2026-12-31-silver.webp"},{"id":"k3","naziv":"Gold","cena":1790,"benefiti":["Ulaz","3 pića"],"ulaz":2090,"slika":"slike/karta-2026-12-31-gold.webp"},{"id":"k4","naziv":"Platinum","cena":2490,"benefiti":["Ulaz","5 pića"],"ulaz":2790,"slika":"slike/karta-2026-12-31-platinum.webp"},{"id":"k5","naziv":"Elite","cena":4490,"benefiti":["Ulaz","10 pića"],"ulaz":4990,"slika":"slike/karta-2026-12-31-elite.webp"},{"id":"separe","naziv":"Separe","cena":3500,"separe":true,"benefiti":["2 premium flaše za separe","6 Red Bull-a ili sokova po izboru"],"slika":"slike/karta-2026-12-31-separe.webp"}],"mesta":{"barski":{"slobodno":30,"min":5},"separe":{"slobodno":2,"min":7}}}],
 "faq":[
 {"q":"Kako da rezervišem sto?","a":"U delu Rezervacija izaberi žurku, tip rezervacije i broj osoba, pa pošalji rezervaciju direktno sa sajta. Javljamo ti se porukom da potvrdimo mesto."},
 {"q":"Kako se plaća?","a":"Plaćanje je na ulazu. Cene na sajtu su okvirne, a tačan iznos potvrđujemo u poruci."},
@@ -1224,6 +1235,20 @@ function renderKarte() {
     return `<article class="mesto${m.slobodno ? "" : " puno"}"><div class="m-broj chrome">${m.slobodno}</div><h3>${naziv}</h3><p>${m.slobodno ? `${esc(slobodnih(m.slobodno))} za rezervaciju` : "Popunjeno"}</p><p>${uslov}</p>${m.slobodno && canBook(p) ? `<button type="button" class="btn red sm" data-book="${esc(p.id)}" data-mesto="${key}">${dugme}</button>` : ""}</article>`;
   };
   const mestaH = (M.barski || M.separe) ? `<div class="mesta">${plocaM("barski", "Barski stolovi", M.barski ? `Uslov: <b>${M.barski.min} osoba</b> sa kartama, bilo koji nivo` : "", "Rezerviši barski sto")}${plocaM("separe", "Separei", M.separe ? `Uslov: <b>${M.separe.min} osoba</b> sa <b>Separe</b> kartama` : "", "Rezerviši separe")}</div>` : "";
+  if (p.karte.some(k => safeImg(k.slika))) {
+    let ni = 0;
+    const stavka = k => {
+      const nm = kartaNaziv(k, k.separe ? 0 : ni++), img = safeImg(k.slika);
+      const opis = `${nm}: ${p.title}, ${datum} ${mesto}, ${sat}${Number(k.cena) > 0 ? `, ${price(k.cena)} u pretprodaji` : ""}${Number(k.ulaz) > 0 ? `, na ulazu ${price(k.ulaz)}` : ""}`;
+      const lice = img ? `<img src="${esc(img)}" alt="${esc(opis)}" width="1600" height="622" loading="lazy" decoding="async">`
+        : `<div class="kslika-tekst"><b>${esc(nm)}</b><span>${Number(k.cena) > 0 ? esc(price(k.cena)) + " u pretprodaji" : "cena uskoro"}</span></div>`;
+      const uslov = k.separe && M.separe ? `<p class="ks-uslov">Separe se rezerviše za ${M.separe.min} osoba sa Separe kartama · ${M.separe.slobodno ? esc(slobodnih(M.separe.slobodno)) : "popunjeno"}</p>` : "";
+      const dugme = canBook(p) ? `<button type="button" class="btn red sm" data-book="${esc(p.id)}" data-karta="${esc(k.id)}">${k.separe ? "Rezerviši separe" : "Rezerviši"}</button>` : "";
+      return `<li class="kslika">${lice}<div class="kslika-dno">${ben(k)}${dugme}${uslov}</div></li>`;
+    };
+    $("#karte").innerHTML = `<ul class="karte-slike">${obicne.map(stavka).join("")}${separei.map(stavka).join("")}</ul>${mestaH}`;
+    return;
+  }
   $("#karte").innerHTML = `<ol class="karte-red">${obicne.map(karta).join("")}</ol>${separei.map(separe).join("")}${mestaH}`;
   bindTilt();
 }
@@ -1589,8 +1614,13 @@ function kartaFlds(p) {
   let i = 0;
   return `<fieldset class="ad-set"><legend>Karte</legend><p class="mut small">Cena 0 = na sajtu piše „cena uskoro”. Pogodnosti upiši jednu po redu.</p>${p.karte.map((k, j) => {
     const nm = kartaNaziv(k, k.separe ? 0 : i++);
-    return `<div class="ad-karta"><h4>${esc(nm)}</h4><div class="ad-grid">${fld("kN" + j, "Naziv", inp("kN" + j, k.naziv || ""))}${fld("kC" + j, k.separe ? "Preprodaja po osobi (din)" : "Preprodaja (din)", num("kC" + j, Number(k.cena) || 0))}${fld("kU" + j, "Na ulazu (din)", num("kU" + j, Number(k.ulaz) || 0), 0, "0 = ne prikazuje se")}</div>${fld("kB" + j, "Pogodnosti", `<textarea id="kB${j}" rows="2" placeholder="npr. Ulaz&#10;3 pića">${esc((k.benefiti || []).filter(Boolean).join("\n"))}</textarea>`)}</div>`;
+    return `<div class="ad-karta"><h4>${esc(nm)}</h4><div class="ad-grid">${fld("kN" + j, "Naziv", inp("kN" + j, k.naziv || ""))}${fld("kC" + j, k.separe ? "Preprodaja po osobi (din)" : "Preprodaja (din)", num("kC" + j, Number(k.cena) || 0))}${fld("kU" + j, "Na ulazu (din)", num("kU" + j, Number(k.ulaz) || 0), 0, "0 = ne prikazuje se")}</div>${fld("kB" + j, "Pogodnosti", `<textarea id="kB${j}" rows="2" placeholder="npr. Ulaz&#10;3 pića">${esc((k.benefiti || []).filter(Boolean).join("\n"))}</textarea>`)}${kartaSlikaUI(k, j, nm)}</div>`;
   }).join("")}</fieldset>`;
+}
+function kartaSlikaUI(k, j, nm) {
+  const img = safeImg(k.slika);
+  if (!ASSETS) return img ? `<p class="mut small">Na sajtu se prikazuje slika karte. Novu sliku možeš da otpremiš kad sajt otvoriš na claude.ai kao vlasnik.</p>` : "";
+  return `<div class="fld"><span class="lbl">Slika karte</span><div class="img-row">${img ? `<img class="karta-mini" src="${esc(img)}" alt="Slika karte ${esc(nm)}">` : `<span class="mut small">Bez slike: karta se crta na sajtu.</span>`}<input type="file" accept="image/*" id="kI${j}" data-kimg="${j}" class="sr"><label for="kI${j}" class="btn sm">Otpremi sliku</label>${img ? `<button type="button" class="btn sm" data-ad="kimg-clear:${j}">Ukloni sliku</button>` : ""}</div></div>`;
 }
 function mestaFlds(p) {
   const m = p.mesta || {}, b = m.barski || {}, s = m.separe || {};
@@ -1682,6 +1712,7 @@ $("#adminDlg").addEventListener("click", e => {
   else if (a === "new-party") { editing = { kind: "party", isNew: true, data: { id: "", title: "", theme: (D.themes[0] || {}).id || "", city: "", venue: "", date: "", start: "23:00", end: "05:00", status: "prodaja", entry: 1000, table: 8000, tableSeats: 6, vip: 0, vipSeats: 10, desc: "", img: "" } }; renderAdmin(); focusFirst(); }
   else if (a === "edit-party" || a === "dup-party") { const p = D.parties.find(x => x.id === id); if (!p) return; const c = clone(p); if (a === "dup-party") { c.date = ""; c.id = ""; } editing = { kind: "party", isNew: a === "dup-party", ref: a === "edit-party" ? p.id : "", data: c }; renderAdmin(); if (a === "dup-party") $("#pDate").focus(); else focusFirst(); }
   else if (a === "img-clear") { readParty(); editing.data.img = ""; renderAdmin(); }
+  else if (a === "kimg-clear") { readParty(); const k = (editing.data.karte || [])[+id]; if (k) k.slika = ""; renderAdmin(); }
   else if (a === "new-theme") { editing = { kind: "theme", isNew: true, data: { id: "", name: "", desc: "", dress: "", color: SWATCH[0][0], motif: "slash" } }; renderAdmin(); focusFirst(); }
   else if (a === "edit-theme") { const t = D.themes.find(x => x.id === id); if (!t) return; editing = { kind: "theme", ref: t.id, data: clone(t) }; renderAdmin(); focusFirst(); }
   else if (a === "new-faq") { editing = { kind: "faq", isNew: true, data: { q: "", a: "" } }; renderAdmin(); focusFirst(); }
@@ -1698,6 +1729,12 @@ $("#adminDlg").addEventListener("change", async e => {
   if (t.name === "tColor") { readTheme(); renderAdmin(); const r = $(`input[name=tColor][value="${t.value}"]`); if (r) r.focus(); return; }
   if (t.dataset.cap != null) { const g = D.gallery[+t.dataset.cap]; if (g) { g.caption = t.value.trim(); commit(); } return; }
   if (!ASSETS) return;
+  if (t.dataset.kimg != null && t.files[0]) {
+    readParty(); toast("Otpremam sliku karte…");
+    try { const r = await ASSETS.upload(t.files[0]); const k = (editing.data.karte || [])[+t.dataset.kimg]; if (k) k.slika = assetUrl(r); renderAdmin(); toast("Slika karte je otpremljena"); }
+    catch (err) { toast("Slika nije otpremljena. Probaj manju sliku (do 20 MB)."); }
+    return;
+  }
   if (t.id === "pImgFile" && t.files[0]) {
     readParty(); toast("Otpremam sliku…");
     try { const r = await ASSETS.upload(t.files[0]); editing.data.img = assetUrl(r); renderAdmin(); toast("Slika je otpremljena"); }
