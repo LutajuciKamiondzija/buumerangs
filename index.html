@@ -217,9 +217,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 .opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;cursor:pointer;background:#0b0b0d}
 .opt:has(input:checked){border-color:var(--red);background:linear-gradient(90deg,rgba(227,18,31,.15),rgba(227,18,31,.03))}
 .opt input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--red);flex:none}
-.opt .t{display:grid;line-height:1.3}
+.opt .t{display:grid;line-height:1.3;min-width:0}
 .opt small{color:var(--mut);font-size:13px}
 .opt .p{margin-left:auto;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 12px}.opt input{grid-row:1/span 2;align-self:center}.opt .p{grid-column:2;margin-left:0;justify-self:start;font-size:13px;padding:2px 10px;border:1px solid var(--line2);border-radius:999px}}
+.kq-r small.kq-ben{color:#e8e8ec;font-weight:600}
+.ad-set{border:1px solid var(--line);border-radius:14px;padding:12px 16px 2px;margin:2px 0 16px;min-width:0}
+.ad-set>legend{font-weight:800;font-size:15px;padding:0 6px}
+.ad-set>p{margin:0 0 12px}
+.ad-karta+.ad-karta{border-top:1px solid var(--line);padding-top:12px}
+.ad-karta h4{margin:0 0 10px;font-size:15px}
 .stepper{display:flex;gap:8px;align-items:center}
 .stepper input{width:84px;text-align:center}
 .stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line2);background:#141416;font-size:22px;line-height:1}
@@ -837,7 +844,7 @@ h2.chrome{animation-delay:1.6s}
 "themes":[],
 "parties":[
 {"id":"90-00-tranzit-20261219","title":"Kao nekad","theme":"","city":"Beograd","venue":"Tranzit","date":"2026-12-19","start":"23:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Hitovi 90-ih i 2000-ih u elektro zvuku. Pesme koje znaš napamet, sa basom kakav nisi čuo.","img":"slike/2026-12-19-tranzit.jpg"},
-{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg","karte":[{"id":"k1","naziv":"Standard","cena":990,"ulaz":1190,"benefiti":[]},{"id":"k2","naziv":"Silver","cena":1190,"ulaz":1490,"benefiti":[]},{"id":"k3","naziv":"Gold","cena":0,"benefiti":[]},{"id":"k4","naziv":"Platinum","cena":0,"benefiti":[]},{"id":"k5","naziv":"Elite","cena":0,"benefiti":[]},{"id":"separe","naziv":"Separe","cena":0,"separe":true,"benefiti":[]}],"mesta":{"barski":{"slobodno":30,"min":5},"separe":{"slobodno":2,"min":7}}}],
+{"id":"docek-grand-20261231","title":"Doček Nove godine","theme":"","city":"Despotovac","venue":"Grand","date":"2026-12-31","start":"21:00","end":"","status":"prodaja","entry":0,"table":0,"tableSeats":6,"vip":0,"vipSeats":10,"desc":"Dočekujemo 2027. u Grandu uz DJ Uroša. Počinjemo u 21h, a u ponoć odbrojavamo zajedno.","img":"slike/2026-12-31-grand.jpg","karte":[{"id":"k1","naziv":"Standard","cena":990,"ulaz":1190,"benefiti":["Samo ulaz","Bez pića"]},{"id":"k2","naziv":"Silver","cena":1190,"ulaz":1490,"benefiti":["Ulaz","1 piće"]},{"id":"k3","naziv":"Gold","cena":0,"benefiti":["Ulaz","3 pića"]},{"id":"k4","naziv":"Platinum","cena":0,"benefiti":["Ulaz","5 pića"]},{"id":"k5","naziv":"Elite","cena":0,"benefiti":["Ulaz","10 pića"]},{"id":"separe","naziv":"Separe","cena":0,"separe":true,"benefiti":["2 premium flaše za separe","6 Red Bull-a ili sokova po izboru"]}],"mesta":{"barski":{"slobodno":30,"min":5},"separe":{"slobodno":2,"min":7}}}],
 "faq":[
 {"q":"Kako da rezervišem sto?","a":"U delu Rezervacija izaberi žurku, tip rezervacije i broj osoba, pa pošalji rezervaciju direktno sa sajta. Javljamo ti se porukom da potvrdimo mesto."},
 {"q":"Kako se plaća?","a":"Plaćanje je na ulazu. Cene na sajtu su okvirne, a tačan iznos potvrđujemo u poruci."},
@@ -1310,7 +1317,7 @@ function renderKarteForm(p) {
   let i = 0;
   const rows = p.karte.map(k => {
     const nm = kartaNaziv(k, k.separe ? 0 : i++), q = KQ[k.id] || 0;
-    return `<div class="kq-r${q ? " on" : ""}"><span class="t"><b>${esc(nm)}</b><small>po osobi · ${Number(k.cena) > 0 ? `${price(k.cena)} preprodaja${Number(k.ulaz) > 0 ? `, ${price(k.ulaz)} na ulazu` : ""}` : "cena uskoro"}</small></span><div class="stepper"><button type="button" data-kq="-1" data-k="${esc(k.id)}" aria-label="Manje karata ${esc(nm)}">−</button><output>${q}</output><button type="button" data-kq="1" data-k="${esc(k.id)}" aria-label="Više karata ${esc(nm)}">+</button></div></div>`;
+    return `<div class="kq-r${q ? " on" : ""}"><span class="t"><b>${esc(nm)}</b>${Array.isArray(k.benefiti) && k.benefiti.filter(Boolean).length ? `<small class="kq-ben">${esc(k.benefiti.filter(Boolean).join(" · "))}</small>` : ""}<small>po osobi · ${Number(k.cena) > 0 ? `${price(k.cena)} preprodaja${Number(k.ulaz) > 0 ? `, ${price(k.ulaz)} na ulazu` : ""}` : "cena uskoro"}</small></span><div class="stepper"><button type="button" data-kq="-1" data-k="${esc(k.id)}" aria-label="Manje karata ${esc(nm)}">−</button><output>${q}</output><button type="button" data-kq="1" data-k="${esc(k.id)}" aria-label="Više karata ${esc(nm)}">+</button></div></div>`;
   }).join("");
   const opt = (id, sub, m) => { const off = m && !m.slobodno; return `<label class="opt${off ? " off" : ""}"><input type="radio" name="rMesto" value="${id}"${off ? " disabled" : ""}><span class="t"><b>${MESTO_L[id]}</b><small>${sub}</small></span>${m ? `<span class="p">${off ? "popunjeno" : esc(slobodnih(m.slobodno))}</span>` : ""}</label>`; };
   $("#rTypes").innerHTML = `<div class="kq">${rows}</div><p class="f-sub">Mesto</p><div class="opts">${opt("bez", "Samo karte")}${M.barski ? opt("barski", `Uslov: ${M.barski.min} osoba sa kartama, bilo koji nivo`, M.barski) : ""}${M.separe ? opt("separe", `Uslov: ${M.separe.min} osoba sa Separe kartama`, M.separe) : ""}</div>`;
@@ -1574,14 +1581,40 @@ function partyForm() {
     ${fld("pTableSeats", "Osoba za stolom", num("pTableSeats", p.tableSeats))}
     ${fld("pVip", "VIP separe (din)", num("pVip", p.vip), 0, "0 = bez separea")}
     ${fld("pVipSeats", "Osoba u separeu", num("pVipSeats", p.vipSeats))}
-  </div>${fld("pDesc", "Opis", `<textarea id="pDesc" rows="3" placeholder="Šta gosti mogu da očekuju">${esc(p.desc)}</textarea>`)}${imgUI}
+  </div>${kartaFlds(p)}${mestaFlds(p)}${fld("pDesc", "Opis", `<textarea id="pDesc" rows="3" placeholder="Šta gosti mogu da očekuju">${esc(p.desc)}</textarea>`)}${imgUI}
   <p class="err" id="adErr" role="alert"></p><div class="ad-actions"><button type="submit" class="btn red">Sačuvaj žurku</button><button type="button" class="btn" data-ad="cancel">Odustani</button></div></form>`;
+}
+function kartaFlds(p) {
+  if (!Array.isArray(p.karte) || !p.karte.length) return "";
+  let i = 0;
+  return `<fieldset class="ad-set"><legend>Karte</legend><p class="mut small">Cena 0 = na sajtu piše „cena uskoro”. Pogodnosti upiši jednu po redu.</p>${p.karte.map((k, j) => {
+    const nm = kartaNaziv(k, k.separe ? 0 : i++);
+    return `<div class="ad-karta"><h4>${esc(nm)}</h4><div class="ad-grid">${fld("kN" + j, "Naziv", inp("kN" + j, k.naziv || ""))}${fld("kC" + j, k.separe ? "Preprodaja po osobi (din)" : "Preprodaja (din)", num("kC" + j, Number(k.cena) || 0))}${fld("kU" + j, "Na ulazu (din)", num("kU" + j, Number(k.ulaz) || 0), 0, "0 = ne prikazuje se")}</div>${fld("kB" + j, "Pogodnosti", `<textarea id="kB${j}" rows="2" placeholder="npr. Ulaz&#10;3 pića">${esc((k.benefiti || []).filter(Boolean).join("\n"))}</textarea>`)}</div>`;
+  }).join("")}</fieldset>`;
+}
+function mestaFlds(p) {
+  const m = p.mesta || {}, b = m.barski || {}, s = m.separe || {};
+  const n = (id, val) => `<input id="${id}" type="number" inputmode="numeric" min="0" step="1" value="${val == null ? "" : esc(val)}">`;
+  return `<fieldset class="ad-set"><legend>Stolovi i separei</legend><p class="mut small">Kad potvrdiš rezervaciju, smanji broj slobodnih i objavi. 0 = popunjeno. Prazno = ova žurka ih nema.</p><div class="ad-grid">${fld("mBs", "Barski stolovi: slobodno", n("mBs", b.slobodno))}${fld("mBm", "Barski sto: najmanje osoba", n("mBm", b.min))}${fld("mSs", "Separei: slobodno", n("mSs", s.slobodno))}${fld("mSm", "Separe: najmanje osoba", n("mSm", s.min))}</div></fieldset>`;
 }
 function readParty() {
   const p = editing.data, v = id => ($("#" + id) || {}).value || "";
   Object.assign(p, { title: v("pTitle"), theme: v("pTheme"), city: v("pCity"), venue: v("pVenue"), date: v("pDate"), start: v("pStart") || "23:00", end: v("pEnd") || "05:00", status: v("pStatus") || "prodaja", desc: v("pDesc") });
   ["entry", "table", "tableSeats", "vip", "vipSeats"].forEach(k => { p[k] = Math.max(0, Math.round(Number(v("p" + k[0].toUpperCase() + k.slice(1))) || 0)); });
   if (!p.tableSeats) p.tableSeats = 6; if (!p.vipSeats) p.vipSeats = 10;
+  const cel = id => Math.max(0, Math.round(Number(v(id)) || 0));
+  if (Array.isArray(p.karte)) p.karte.forEach((k, j) => {
+    if (!$("#kN" + j)) return;
+    k.naziv = v("kN" + j).trim(); k.cena = cel("kC" + j); k.ulaz = cel("kU" + j);
+    k.benefiti = v("kB" + j).split("\n").map(x => x.trim()).filter(Boolean);
+  });
+  if ($("#mBs")) {
+    const rd = id => { const t = v(id).trim(); return t === "" ? null : Math.max(0, Math.round(Number(t) || 0)); };
+    const old = p.mesta || {}, m = {}, bs = rd("mBs"), ss = rd("mSs");
+    if (bs !== null) m.barski = { slobodno: bs, min: rd("mBm") || (old.barski || {}).min || 1 };
+    if (ss !== null) m.separe = { slobodno: ss, min: rd("mSm") || (old.separe || {}).min || 1 };
+    if (m.barski || m.separe) p.mesta = m; else delete p.mesta;
+  }
 }
 function themeList() {
   return `<div class="ad-top"><button type="button" class="btn red" data-ad="new-theme">+ Dodaj temu</button><span class="mut small">Teme se biraju kad dodaješ žurku.</span></div>` + (D.themes.length ? `<ul class="ad-list">${D.themes.map(t => { const k = "theme:" + t.id, n = D.parties.filter(p => p.theme === t.id).length; return `<li class="ad-row"><span class="ad-date"><span class="tag" style="--c:${esc(t.color)}"><i></i>${esc(MOTIFS.find(m => m[0] === t.motif)?.[1] || "")}</span></span><span class="ad-t"><b>${esc(t.name)}</b><small>${n} ${plural(n, ["žurka", "žurke", "žurki"])}${t.dress ? " · " + esc(t.dress) : ""}</small></span>${ask === k ? `<span class="ad-ask">Obrisati „${esc(t.name)}”?${n ? ` ${n} ${plural(n, ["žurka ostaje", "žurke ostaju", "žurki ostaje"])} bez teme.` : ""} <button type="button" class="btn red sm" data-ad="yes:${esc(k)}">Da, obriši</button><button type="button" class="btn sm" data-ad="no">Odustani</button></span>` : `<span class="ad-btns"><button type="button" class="btn sm" data-ad="edit-theme:${esc(t.id)}">Izmeni</button><button type="button" class="btn sm danger" data-ad="ask:${esc(k)}">Obriši</button></span>`}</li>`; }).join("")}</ul>` : `<p class="ad-empty">Još nema tema. Dodaj prvu, na primer Red Room ili Maskenbal.</p>`);
