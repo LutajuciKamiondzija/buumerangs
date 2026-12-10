@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0418">
-<title>Žurka 90-ih · Buumerang igrica</title>
+<title>Kao nekad · Buumerang igrica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800;900&family=VT323&display=swap" rel="stylesheet">
 <style>
-/* VOICE: Beograd 90-ih, VHS noć, neon i šuškave trenerke; najava žurke 19.12.
+/* VOICE: Beograd 2000-ih, VHS noć, neon i šuškave trenerke; najava žurke 19.12.
    IDEA: igrica je VHS snimak noćnog Novog Beograda: PLAY ▶ u uglu, laseri sa splava
    PICTURE: blokovi i Genex kula, most sa crvenim svetlima nad rekom, Jugo, Fića i Golf dvojka pod natrijumskim lampama, trafika
    COLOUR and TYPE: ljubičasta noć, magenta, cijan, žuta, laser zelena; hrom naslovi Unbounded, VHS natpisi VT323, tekst Manrope
@@ -182,12 +182,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
 const CFG={
   instagram:'buumerangs',   // Instagram profil za kontakt i chat
   whatsapp:'',              // npr. '381641234567' (bez + i razmaka); prazno = dugme sakriveno
-  phone:'',                 // npr. '+381 64 123 4567'; prazno = ne prikazuje se
+  phone:'060 54 54 066',    // prazno = ne prikazuje se
   sponsor:'XXX',            // ime pića na flašama od 81 do 100
   moveFrom:50,              // posle ovog broja poena prepreke počinju da se pomeraju gore-dole
   party:{                   // najava žurke na početnom ekranu i na kraju
-    name:'Žurka 90-ih', date:'2026-12-19', label:'19.12.', city:'Beograd', venue:'Tranzit', venueIn:'u Tranzitu',
-    desc:'Domaći hitovi 90-ih i 2000-ih u elektro zvuku.'
+    name:'Kao nekad', date:'2026-12-19', label:'19.12.', city:'Beograd', venue:'Tranzit', venueIn:'u Tranzitu',
+    desc:'Domaći hitovi 2000-ih u elektro zvuku.'
   },
   goal:100
 };
@@ -792,7 +792,7 @@ $('composer').addEventListener('submit',async e=>{
 $('igBtn').addEventListener('click',()=>{if(lastMsg)copyText(lastMsg)});
 document.querySelectorAll('.igl').forEach(a=>{a.href='https://instagram.com/'+CFG.instagram;a.textContent='@'+CFG.instagram});
 $('igBtn').href='https://ig.me/m/'+CFG.instagram;
-if(CFG.phone)$('phoneLine').textContent=' · Tel: '+CFG.phone;
+if(CFG.phone){const pl=$('phoneLine'),a=document.createElement('a');a.className='igl';a.href='tel:+381'+CFG.phone.replace(/\D/g,'').replace(/^0/,'');a.textContent=CFG.phone;pl.append(' · Tel: ',a);}
 $('xxxName').textContent=STAGES[3].name;
 {const PT=CFG.party;$('pDate').textContent=PT.label;$('pName').textContent=PT.name;$('pWhere').textContent=PT.city+' · '+PT.venue;$('pDesc').textContent=PT.desc;
  $('osdR').textContent=PT.label+' '+PT.city.toUpperCase();$('oParty').textContent=PT.label+' '+PT.venueIn;$('pNote').textContent='Vidimo se '+PT.label+' '+PT.venueIn+'!';
