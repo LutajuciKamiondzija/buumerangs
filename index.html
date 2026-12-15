@@ -722,6 +722,7 @@ h2.chrome{animation-delay:1.6s}
 .phone .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;box-shadow:0 0 0 8px rgba(227,18,31,.25),0 12px 32px -8px rgba(227,18,31,.9);transition:background-color .15s}
 .phone .play svg{width:30px;height:30px;fill:currentColor;margin-left:4px}
 .phone:hover .play{background:var(--red-hi)}
+.game+.game{margin-top:clamp(48px,7vw,88px);padding-top:clamp(48px,7vw,88px);border-top:1px solid #1b1b1e}
 </style>
 </head>
 <body>
@@ -807,6 +808,17 @@ h2.chrome{animation-delay:1.6s}
   </div>
 </section>
 <section class="band alt" id="igrica" data-strana="igrica">
+  <div class="wrap game">
+    <div class="game-l">
+      <p class="game-k">Novogodišnja igrica · Doček 31.12. · Grand Despotovac</p>
+      <h2 class="chrome">Deda Mraz baca bumerang</h2>
+      <p class="mut">Deda Mraz stoji na tvrđavi, a ti mu pokazuješ kuda da baci bumerang. Pogađaj poklone, kuglice i rakete, izbegavaj olujne oblake i skupi 2027 poena pre ponoći.</p>
+      <ol class="game-lv"><li><b>Poklon</b>+20 poena</li><li><b>Kuglica</b>+15 poena</li><li><b>Raketa</b>+30 i vatromet</li><li><b>Oblak</b>Grom, −30</li></ol>
+      <p class="game-n"><b>Stigni do 2027 pre ponoći</b>, napravi screenshot ekrana pobede i javi se adminu za nagradu. Bez screenshota nema nagrade.</p>
+      <div class="cta"><a class="btn red" href="deda-mraz.html">Igraj igricu</a></div>
+    </div>
+    <a class="phone" href="deda-mraz.html"><img src="slike/igrica-deda-mraz.webp" alt="Ekran igrice: Deda Mraz na tvrđavi baca zlatni bumerang među poklone i rakete" width="360" height="738" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></span><span class="sr">Igraj igricu Deda Mraz baca bumerang</span></a>
+  </div>
   <div class="wrap game">
     <div class="game-l">
       <p class="game-k">Igrica do žurke · 19.12. · Tranzit</p>
@@ -1155,7 +1167,7 @@ function renderOdeljci() {
     kp ? ["ulaznice", "ticket", "Ulaznice", `${kp.title}${od ? ` · karte od ${price(od)}` : ""}`, "Izaberi kartu"] : null,
     ["zurke", "cal", "Žurke", ups.length ? ups.map(p => p.title).join(" · ") : "Novi datumi uskoro"],
     ["rezervacija", "check", "Rezervacija", "Sto, separe ili ulaz"],
-    ["igrica", "game", "Igrica", "Baci bumerang i osvoji nagradu"],
+    ["igrica", "game", "Igrica", "Deda Mraz baca bumerang: skupi 2027 do ponoći"],
     ["kontakt", "chat", "Kontakt", "Instagram, telefon i česta pitanja"]
   ].filter(Boolean);
   const el = $("#odeljciLista");
