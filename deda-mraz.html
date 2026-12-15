@@ -183,7 +183,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
   <a class="btn" id="igBtn" href="https://ig.me/m/buumerangs" target="_blank" rel="noopener">Pošalji adminu na Instagramu</a>
   <a class="btn alt hide" id="waBtn" href="#" target="_blank" rel="noopener" style="margin-top:10px">Pošalji na WhatsApp</a>
   <p class="contact">Kontakt: <a href="https://instagram.com/buumerangs" target="_blank" rel="noopener" id="igLink">@buumerangs</a><span id="phoneLine"></span></p>
-  <a class="ghost" href="index.html#ulaznice">Karte za Doček</a>
+  <a class="ghost" id="wKarte" href="index.html#ulaznice">Karte za Doček</a>
   <button class="ghost" id="again" type="button">Igraj ponovo</button>
 </section>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -858,7 +858,7 @@ addEventListener('blur',()=>{if(state==='play')pause()});
 $('pDate').textContent=CFG.party.label;$('pName').textContent=CFG.party.name;$('pWhere').textContent=CFG.party.where;
 $('oParty').textContent=CFG.party.label+' · '+CFG.party.where;
 $('goalA').textContent=CFG.goal;$('goalTxt').textContent='/ '+CFG.goal;$('prizeA').classList.toggle('hide',!CFG.nagrada);
-$('oKarte').href=CFG.karte;
+$('oKarte').href=CFG.karte;$('wKarte').href=CFG.karte;
 document.querySelectorAll('[data-p]').forEach(el=>{el.textContent='+'+PTS[el.dataset.p]+(el.dataset.p==='raketa'?' i vatromet':'')});
 $('igBtn').href='https://ig.me/m/'+CFG.instagram;$('igLink').href='https://instagram.com/'+CFG.instagram;$('igLink').textContent='@'+CFG.instagram;
 if(CFG.phone)$('phoneLine').textContent=' · '+CFG.phone;
