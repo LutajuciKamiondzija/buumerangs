@@ -16,7 +16,7 @@
 <style>
 /* VOICE: Doček Nove godine u Grandu u Despotovcu, 31.12. sa DJ Urošem; ista igrica kao „Baci bumerang”, u novogodišnjem ruhu
    IDEA: Deda Mraz baci bumerang, a ti ga provlačiš između novogodišnjih prepreka do 100
-   PICTURE: noćna tvrđava osvetljena crveno kao na plakatu, brda i jelke pod snegom, fenjeri, kućica sa natpisom GRAND, vatromet na nebu
+   PICTURE: noćna tvrđava osvetljena crveno kao na plakatu, brda i jelke pod snegom, fenjeri, vatromet na nebu
    COLOUR and TYPE: crna noć, grimiz, zlato i sneg; hrom naslovi Unbounded, tekst Manrope
    LAYOUT: portret pozornica; najava Dočeka na vrhu početne kartice, pobeda kao donji panel sa napomenom za screenshot i chatom */
 :root{color-scheme:dark;--bg:#070304;--ink:#f6f3f3;--mute:#c4b4b6;--red:#ff2a3d;--line:rgba(255,255,255,.1);
@@ -304,22 +304,10 @@ function xmasTree(x,cx,base,ht){
     const g=x.createRadialGradient(cx+w,y,0,cx+w,y,5);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(cx+w-5,y-5,10,10);x.fillStyle=c;x.beginPath();x.arc(cx+w,y,1.4,0,7);x.fill()}
   x.save();x.translate(cx,base-ht-4);x.fillStyle='#ffd27a';x.shadowColor='#ffd27a';x.shadowBlur=10;x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr2=i%2?2.6:6.5;x.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}x.closePath();x.fill();x.restore();
 }
-function house(x,cx,base){
-  const w=98,hh=56,X=cx-w/2,Y=base-hh;
-  const gl=x.createRadialGradient(cx,Y-14,2,cx,Y-14,70);gl.addColorStop(0,'rgba(255,42,61,.35)');gl.addColorStop(1,'rgba(255,42,61,0)');x.fillStyle=gl;x.fillRect(cx-70,Y-84,140,120);
-  x.fillStyle='#1a0c0e';x.fillRect(X,Y,w,hh);
-  x.fillStyle='#120708';x.beginPath();x.moveTo(X-8,Y+2);x.lineTo(X+10,Y-16);x.lineTo(X+w-10,Y-16);x.lineTo(X+w+8,Y+2);x.closePath();x.fill();
-  x.fillStyle='#eef2f8';x.beginPath();x.moveTo(X-9,Y+2);x.quadraticCurveTo(X-6,Y-4,X+10,Y-17);x.lineTo(X+w-10,Y-17);x.quadraticCurveTo(X+w+6,Y-4,X+w+9,Y+2);x.lineTo(X+w+4,Y+3);x.lineTo(X+w-12,Y-12);x.lineTo(X+12,Y-12);x.lineTo(X-4,Y+3);x.closePath();x.fill();
-  for(const wx of[X+12,X+w-34]){const g=x.createLinearGradient(0,Y+14,0,Y+38);g.addColorStop(0,'#ffe2a8');g.addColorStop(1,'#ff9a4a');x.fillStyle=g;x.fillRect(wx,Y+14,22,22);x.fillStyle='#1a0c0e';x.fillRect(wx+10,Y+14,2,22);x.fillRect(wx,Y+24,22,2);x.fillStyle='#eef2f8';x.fillRect(wx-2,Y+36,26,3)}
-  x.fillStyle='#2a1114';x.fillRect(cx-9,Y+22,18,hh-22);x.fillStyle='#ffd27a';x.fillRect(cx+4,Y+38,2,2);
-  x.fillStyle='#0a0506';rr(x,cx-34,Y-44,68,22,4);x.fill();x.strokeStyle='#3a1014';x.lineWidth=1;x.stroke();
-  x.font='800 13px Unbounded, Manrope, sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#ff2a3d';x.shadowBlur=10;x.fillStyle='#ff6a75';x.fillText('GRAND',cx,Y-32.5);x.fillText('GRAND',cx,Y-32.5);x.shadowBlur=0;
-}
 function buildStreet(w,h){
   const s=mk(w,h),x=s.x,base=h;
   lamp(x,70,base);lamp(x,430,base);
   xmasTree(x,250,base,96);
-  house(x,600,base);
   x.fillStyle='#e8edf4';for(const q of[[150,58,11],[340,50,9],[500,40,10],[712,40,9]]){x.beginPath();x.ellipse(q[0],base,q[1],q[2],0,Math.PI,0);x.fill()}
   return s;
 }
