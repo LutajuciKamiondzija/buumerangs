@@ -10,10 +10,10 @@
 <meta property="og:title" content="Doček · Deda Mraz baca bumerang">
 <meta property="og:description" content="Provuci bumerang do 100 i osvoji nagradu za Doček Nove godine.">
 <link rel="icon" href="slike/logo-kapa-mali.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fontovi/unbounded.woff" as="font" type="font/woff" crossorigin>
 <style>
+@font-face{font-family:"Manrope";src:url("fontovi/manrope.woff") format("woff");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Unbounded";src:url("fontovi/unbounded.woff") format("woff");font-weight:600 900;font-style:normal;font-display:swap}
 /* VOICE: Doček Nove godine u Grandu u Despotovcu, 31.12. sa DJ Urošem; ista igrica kao „Baci bumerang”, u novogodišnjem ruhu
    IDEA: Deda Mraz baci bumerang, a ti ga provlačiš između novogodišnjih prepreka do 100
    PICTURE: noćna tvrđava osvetljena crveno kao na plakatu, brda i jelke pod snegom, fenjeri, vatromet na nebu
@@ -171,7 +171,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
 <form class="cmp" id="composer"><input id="msgIn" maxlength="300" autocomplete="off" placeholder="Ime i Instagram ili telefon" aria-label="Poruka adminu"><button type="submit" aria-label="Pošalji adminu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
 <div class="sendout hide" id="sendOut"><a class="btn igl-dm" id="igBtn" href="https://ig.me/m/buumerangs" target="_blank" rel="noopener">Otvori Instagram chat</a><a class="btn alt hide" id="waBtn" href="#" target="_blank" rel="noopener">Pošalji na WhatsApp</a></div>
 </div>
-<p class="contact">Kontakt: <a class="igl" href="https://instagram.com/buumerangs" target="_blank" rel="noopener">@buumerangs</a><span id="phoneLine"></span></p>
+<p class="contact">Kontakt: <a class="igl" href="https://instagram.com/buumerangs" target="_blank" rel="noopener">@buumerangs</a><span id="phoneLine"></span> · <a class="igl" href="uslovi.html#igrice">Pravila nagrade</a> · <a class="igl" href="privatnost.html">Privatnost</a></p>
 <p class="pnote" id="pNote"></p>
 <button class="ghost wide" id="again">Igraj ponovo</button>
 </section>
