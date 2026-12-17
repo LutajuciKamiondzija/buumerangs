@@ -1,0 +1,36 @@
+name: Advent kalendar - otvaranje vrata
+
+on:
+  schedule:
+    # 00:00-00:55 po beogradskom vremenu (23h UTC) svake noći od 21. do 31.12.
+    - cron: '*/5 23 20-30 12 *'
+    # rezervna provera svakog sata, ako GitHub preskoči neko pokretanje
+    - cron: '17 * 21-31 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: advent
+  cancel-in-progress: false
+
+jobs:
+  otvori:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Objavi ključeve za vrata koja su na redu
+        env:
+          ADVENT_TAJNA: ${{ secrets.ADVENT_TAJNA }}
+        run: python3 advent/otvori.py
+      - name: Sačuvaj i objavi
+        run: |
+          if git diff --quiet -- advent/kljucevi.json; then exit 0; fi
+          git config user.name "Buumerangs kalendar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add advent/kljucevi.json
+          git commit -m "Advent: nova vrata su otvorena"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

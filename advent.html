@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="robots" content="noindex">
+<meta name="description" content="Adventski kalendar za Elite goste Buumerangs Dočeka u Grandu, Despotovac. Od 21. do 31. decembra svake ponoći otvaraju se nova vrata.">
+<meta property="og:title" content="Adventski kalendar · Buumerangs Doček">
+<meta property="og:description" content="Samo za Elite goste. Od 21. do 31. decembra svake ponoći nova vrata.">
+<title>Adventski kalendar · Buumerangs</title>
+<link rel="icon" href="slike/znak.webp">
+<link rel="preload" href="fontovi/manrope.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fontovi/gelasio-700.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* VOICE  Elite karta za Doček: noć, hrom i grimiz, kao otcepljiva karta i vrata koja se otvaraju u ponoć
+   IDEA   jedanaest vrata 21-31, svako je mala karta sa perforacijom; poslednja, 31, je duplo šira: to je sama noć Dočeka
+   PICTURE tvrđava u Despotovcu osvetljena crveno, ista kao na plakatu, tone u tamu na dnu stranice
+   COLOUR crna #050505, hrom za brojeve i naslov, grimiz #e3121f samo za vrata koja čekaju da ih otvoriš
+   TYPE   Gelasio Bold za brojeve i naslove, Manrope za tekst */
+@font-face{font-family:"Gelasio";src:url("fontovi/gelasio-700.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope";src:url("fontovi/manrope.woff") format("woff");font-weight:400 800;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--bg:#050505;--ink:#f2f2f4;--mut:#a8a8af;--line:#2a2a30;--line2:#3a3a40;--red:#e3121f;--red-hi:#ff3340;
+--chrome:linear-gradient(180deg,#fff 0%,#e3e3e7 32%,#8a8a91 50%,#f4f4f6 66%,#a6a6ad 100%);
+--disp:"Gelasio",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:rgba(255,51,64,.7)}
+a:hover{color:#ff8a92}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-64px;z-index:20;background:var(--red);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.top{position:relative;z-index:2;border-bottom:1px solid #151517}
+.top-in{max-width:980px;margin:0 auto;padding:0 20px;min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:38px;height:38px}
+.brand span{font:700 19px/1 var(--disp);letter-spacing:.08em}
+.top-d{color:var(--mut);font-size:14px;font-weight:600;text-align:right;line-height:1.3}
+.top-d b{display:block;color:var(--ink);font-weight:800}
+
+.scena{position:relative;isolation:isolate}
+.scena::before{content:"";position:absolute;inset:0 0 auto;height:520px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(120,8,18,.32),rgba(60,4,10,.12) 45%,transparent)}
+.wrap{max-width:980px;margin:0 auto;padding:44px 20px 0}
+.kick{margin:0 0 10px;color:#ff4b57;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h1{margin:0;font:700 clamp(44px,9vw,84px)/.98 var(--disp);letter-spacing:-.01em}
+.lead{margin:16px 0 0;max-width:46ch;font-size:clamp(17px,2.2vw,19px);line-height:1.55;color:#dcdce0}
+
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:26px 0 22px;min-height:40px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border:1px solid var(--line2);border-radius:6px;background:#0d0d0f;font-weight:800;font-size:14px;letter-spacing:.06em}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--red-hi)}
+.odbr{color:var(--mut);font-size:15px}
+.odbr b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* kapija */
+.kapija{max-width:520px;margin:30px 0 10px;padding:24px;border:1px solid var(--line2);border-radius:8px;background:linear-gradient(170deg,#141416,#09090a 70%)}
+.kapija h2{margin:0 0 8px;font:700 26px/1.15 var(--disp)}
+.kapija p{margin:0 0 16px;color:#cfcfd4}
+.kapija label{display:block;margin:0 0 6px;font-weight:700;font-size:14px}
+.kapija input{width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--line2);border-radius:6px;background:#060607;font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.kapija input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(227,18,31,.25)}
+.kapija .err{margin:10px 0 0;color:#ff7d86;font-size:15px}
+.kapija .err:empty{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:6px;background:var(--red);color:#fff;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#f1202d;color:#fff}
+.btn:disabled{opacity:.6;cursor:progress}
+.btn.siv{background:#141416;border-color:var(--line2)}
+.kapija .btn{width:100%;margin-top:14px}
+.kapija .alt{margin:16px 0 0;font-size:15px;color:var(--mut)}
+
+/* vrata */
+.vrata{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.vrata{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.vrata li{display:flex;perspective:900px}
+.vrata li.v31{grid-column:span 2}
+.v{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:150px;padding:12px;border:1px solid var(--line2);border-radius:6px;background:linear-gradient(165deg,#1b1b1f,#0b0b0d 72%);text-align:left;overflow:hidden;transform-origin:left center;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+@media (min-width:720px){.v{min-height:190px;padding:16px}}
+.v::after{content:"";position:absolute;left:0;right:0;bottom:34px;border-top:1px dashed rgba(255,255,255,.14)}
+.v-br{font:700 clamp(40px,9vw,58px)/.9 var(--disp)}
+.v-m{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.v-dno{position:relative;z-index:1;font-size:12.5px;line-height:1.25;color:var(--mut)}
+button.v{cursor:pointer;font:inherit;color:inherit}
+/* čeka da ga otvoriš */
+.v.nova{border-color:rgba(255,58,70,.85);background:radial-gradient(120% 90% at 0% 0%,rgba(227,18,31,.34),transparent 62%),linear-gradient(165deg,#1d0a0d,#0b0b0d 72%);box-shadow:0 0 0 1px rgba(255,58,70,.25),0 0 26px -6px rgba(227,18,31,.75)}
+.v.nova .v-dno{color:#fff;font-weight:800}
+.v.nova .v-dno::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--red-hi);vertical-align:1px}
+/* otvorena */
+.v.otv{border-color:#4a1a1f;background:linear-gradient(165deg,#170b0d,#0a0a0b 75%)}
+.v.otv .v-br{font-size:22px;color:#ff4b57}
+.v-naz{position:relative;z-index:1;font-weight:800;font-size:14.5px;line-height:1.25;color:#fff}
+@media (min-width:720px){.v-naz{font-size:16px}}
+/* zaključana */
+.v.zak{opacity:.6}
+.v.zak .v-dno svg{width:13px;height:13px;margin-right:5px;vertical-align:-2px;stroke:currentColor;fill:none;stroke-width:2}
+.v.otvara{transform:rotateY(-78deg)}
+.v31 .v{min-height:150px}
+.v31 .v.nova .v-br,.v31 .v.zak .v-br{font-size:clamp(40px,9vw,58px)}
+.v31 .v-m::after{content:" · Doček"}
+@media (prefers-reduced-motion:reduce){.v{transition:none}.v.otvara{transform:none}}
+
+.greska{margin:18px 0 0;padding:14px 16px;border:1px solid #5a141b;border-radius:6px;background:#140607;color:#ffd6da}
+.greska button{margin-left:6px;background:none;border:0;padding:0;color:#fff;font-weight:800;text-decoration:underline;cursor:pointer}
+.napomena{max-width:62ch;margin:26px 0 0;color:var(--mut);font-size:15px}
+.napomena a{color:var(--ink)}
+.tvrdjava{display:block;width:100%;height:clamp(150px,26vw,250px);margin-top:36px;object-fit:cover;object-position:center 40%;-webkit-mask:linear-gradient(180deg,transparent,#000 45%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 45%,#000 70%,transparent);opacity:.9}
+.foot{border-top:1px solid #151517;padding:22px 20px 38px}
+.foot-in{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;color:var(--mut);font-size:15px}
+.foot-in span{margin-right:auto}
+.foot-in a,.foot-in button{min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--ink);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.foot-in a:hover,.foot-in button:hover{color:#ff8a92}
+
+/* nagrada */
+dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line2);border-radius:8px;background:#0b0b0c;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+.n{position:relative;padding:26px 22px 22px}
+.n-x{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer}
+.n-x:hover{color:#fff}
+.n-x svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.n-k{margin:0 44px 10px 0;color:#ff4b57;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.n h2{margin:0 0 12px;font:700 clamp(30px,7vw,40px)/1.05 var(--disp)}
+.n-o{margin:0;font-size:17px;line-height:1.6;color:#e4e4e7}
+.kupon{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:22px;padding:14px 16px;border:1px dashed rgba(255,255,255,.3);border-radius:6px;background:#121214}
+.kupon b{grid-row:span 2;font:700 26px/1 var(--disp);padding-right:16px;border-right:1px dashed rgba(255,255,255,.3)}
+.kupon span{font-size:13px;color:var(--mut);line-height:1.35}
+.kupon strong{font-size:15px}
+</style>
+</head>
+<body>
+<a class="skip" href="#glavno">Preskoči na sadržaj</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><img src="slike/logo-kapa-mali.webp" alt="" width="38" height="38"><span class="chrome">BUUMERANGS</span></a>
+    <p class="top-d" style="margin:0"><b>Doček 31.12.</b>Despotovac</p>
+  </div>
+</header>
+
+<main id="glavno" tabindex="-1" class="scena">
+  <div class="wrap">
+    <p class="kick">Samo za Elite goste</p>
+    <h1 class="chrome">Adventski kalendar</h1>
+    <p class="lead">Od 21. do 31. decembra svake ponoći otvaraju se nova vrata. Sve što je iza njih čeka te na Dočeku u Grandu.</p>
+
+    <div class="kapija" id="kapija" hidden>
+      <h2 class="chrome">Kalendar je zaključan</h2>
+      <p>Pristup imaju samo gosti sa Elite kartom za Doček 31.12. Skeniraj QR kod sa svoje karte ili upiši kod koji piše ispod njega.</p>
+      <form id="kodForma" novalidate>
+        <label for="kod">Kod sa Elite karte</label>
+        <input id="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="E00-XXXX-XXXX-XXXX" aria-describedby="kodGr">
+        <p class="err" id="kodGr" role="alert"></p>
+        <button class="btn" type="submit" id="kodBtn">Otvori kalendar</button>
+      </form>
+      <p class="alt">Nemaš Elite kartu? <a href="./#ulaznice">Pogledaj ulaznice za Doček</a></p>
+    </div>
+
+    <div id="kal" hidden>
+      <div class="status" aria-live="polite"><span class="chip" id="chip"><i aria-hidden="true"></i><span id="chipT"></span></span><span class="odbr" id="odbr"></span></div>
+      <ol class="vrata" id="vrata" aria-label="Vrata kalendara"></ol>
+      <div class="greska" id="greska" hidden></div>
+      <p class="napomena">Sve iza vrata važi uz tvoju Elite kartu sa istim brojem. Kad otvoriš vrata, ostaju otvorena do Dočeka. Pravila su u <a href="uslovi.html#advent">Uslovima</a>, a za pitanja piši na <a href="https://www.instagram.com/buumerangs/" rel="noopener">@buumerangs</a> ili zovi <a href="tel:+381605454066">060 54 54 066</a>.</p>
+    </div>
+  </div>
+  <img class="tvrdjava" src="slike/advent-tvrdjava.webp" alt="" width="1170" height="292">
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 Buumerangs</span>
+    <a href="./">Početna</a>
+    <a href="privatnost.html">Privatnost</a>
+    <a href="uslovi.html">Uslovi</a>
+    <button type="button" id="zaboravi" hidden>Zaboravi kod na ovom uređaju</button>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="nNaslov">
+  <div class="n">
+    <button class="n-x" type="button" id="dlgX" aria-label="Zatvori"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p class="n-k" id="nKick"></p>
+    <h2 class="chrome" id="nNaslov"></h2>
+    <p class="n-o" id="nOpis"></p>
+    <div class="kupon"><b id="nBr"></b><strong>Pokaži ovaj ekran osoblju</strong><span>uz svoju Elite kartu sa istim brojem</span></div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const GOD = 2026, DANI = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
+const DAN_IME = ["nedelja", "ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota"];
+const KLJUCEVI = ["advent/kljucevi.json", "https://raw.githubusercontent.com/LutajuciKamiondzija/buumerangs/main/advent/kljucevi.json"];
+const SVI = /^E(\d\d)([0-9A-HJKMNP-TV-Z]{12})$/;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const st = {
+  get(k) { try { return JSON.parse(localStorage.getItem("bmg:advent:" + k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem("bmg:advent:" + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem("bmg:advent:" + k); } catch (e) {} }
+};
+const iso = d => `${GOD}-12-${d}`;
+// ponoć po beogradskom vremenu (u decembru UTC+1)
+const ponoc = d => Date.UTC(GOD, 11, d, 0, 0, 0) - 3600e3;
+let pomak = 0; // razlika između vremena servera i telefona, samo za prikaz
+const sad = () => Date.now() + pomak;
+
+function cisti(kod) {
+  return String(kod || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+}
+function lep(kod) { const k = cisti(kod); return `${k.slice(0, 3)}-${k.slice(3, 7)}-${k.slice(7, 11)}-${k.slice(11, 15)}`; }
+
+let PODACI = null, M = null, BR = 0, OTV = {};
+async function podaci() {
+  if (!PODACI) { const r = await fetch("advent/kalendar.json", { cache: "no-cache" }); if (!r.ok) throw new Error("podaci"); PODACI = await r.json(); }
+  return PODACI;
+}
+async function otkljucaj(kod) {
+  const k = cisti(kod), m = SVI.exec(k);
+  if (!m) return { greska: "Kod ima 15 slova i brojeva i počinje slovom E, na primer E07-XXXX-XXXX-XXXX." };
+  const n = +m[1], P = await podaci(), om = P.omot[String(n)];
+  if (!om) return { greska: "Ovaj kod ne otvara kalendar. Proveri slova i brojeve sa karte." };
+  try {
+    const baza = await crypto.subtle.importKey("raw", enc.encode(k), "PBKDF2", false, ["deriveKey"]);
+    const kek = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode("buumerangs-advent-" + n), iterations: P.iter }, baza, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const glavni = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(om[0]), additionalData: enc.encode("omot") }, kek, b64(om[1]));
+    return { m: new Uint8Array(glavni), n };
+  } catch (e) { return { greska: "Ovaj kod ne otvara kalendar. Proveri slova i brojeve sa karte." }; }
+}
+
+async function kljucevi() {
+  let svi = {}, ok = false;
+  for (const [i, url] of KLJUCEVI.entries()) {
+    try {
+      const r = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) continue;
+      if (i === 0) { const d = Date.parse(r.headers.get("Date") || ""); if (d) pomak = d - Date.now(); }
+      Object.assign(svi, await r.json()); ok = true;
+      const trebaju = DANI.filter(d => sad() >= ponoc(d) && !svi[iso(d)]);
+      if (!trebaju.length) break;
+    } catch (e) {}
+  }
+  return ok ? svi : null;
+}
+async function otvoriVrata(d, hex) {
+  const P = await podaci(), v = P.vrata[iso(d)];
+  const dk = new Uint8Array(hex.match(/../g).map(h => parseInt(h, 16)));
+  const ikm = new Uint8Array(64); ikm.set(M, 0); ikm.set(dk, 32);
+  const baza = await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveKey"]);
+  const kl = await crypto.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: enc.encode("buumerangs-advent"), info: enc.encode(iso(d)) }, baza, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(v[0]), additionalData: enc.encode(iso(d)) }, kl, b64(v[1]));
+  return JSON.parse(dec.decode(pt));
+}
+
+const katanac = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function nacrtaj() {
+  const vidjeno = st.get("vidjeno") || [];
+  $("#vrata").innerHTML = DANI.map(d => {
+    const o = OTV[d], cls = d === 31 ? ' class="v31"' : "";
+    const mes = `<span class="v-m">${d === 31 ? "Dec" : "Decembar"}</span>`;
+    if (o && vidjeno.includes(d)) return `<li${cls}><button type="button" class="v otv" data-d="${d}" aria-label="Vrata ${d}: ${o.n}. Pogledaj"><span class="v-br">${d}.</span><span class="v-naz">${o.n.replace(/[<>&]/g, "")}</span><span class="v-dno">Pogledaj</span></button></li>`;
+    if (o) return `<li${cls}><button type="button" class="v nova" data-d="${d}" aria-label="Vrata ${d} su otvorena. Otvori ih"><span class="v-br chrome">${d}</span>${mes}<span class="v-dno">Otvori</span></button></li>`;
+    const stize = sad() >= ponoc(d);
+    return `<li${cls}><div class="v zak"><span class="v-br chrome">${d}</span>${mes}<span class="v-dno">${katanac}${stize ? "Uskoro" : `${d}.12.`}</span></div></li>`;
+  }).join("");
+}
+function odbrojavanje() {
+  const t = sad(), sled = DANI.find(d => !OTV[d] && t < ponoc(d));
+  const el = $("#odbr");
+  if (DANI.every(d => OTV[d])) { el.textContent = "Sva vrata su otvorena. Vidimo se na Dočeku!"; return null; }
+  if (sled === undefined) { el.innerHTML = "Nova vrata se otvaraju za koji minut."; return null; }
+  let s = Math.max(0, Math.floor((ponoc(sled) - t) / 1000));
+  const dd = Math.floor(s / 86400); s %= 86400;
+  const hh = String(Math.floor(s / 3600)).padStart(2, "0"), mm = String(Math.floor(s / 60) % 60).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
+  el.innerHTML = `${sled === 21 ? "Prva vrata" : "Sledeća vrata"} za <b>${dd ? dd + " d " : ""}${hh}:${mm}:${ss}</b>`;
+  return sled;
+}
+
+async function osvezi() {
+  const k = await kljucevi();
+  const g = $("#greska");
+  if (!k) { g.hidden = false; g.innerHTML = 'Ne mogu da proverim vrata. Proveri internet. <button type="button" id="ponovo">Pokušaj ponovo</button>'; $("#ponovo").onclick = () => { g.hidden = true; osvezi(); }; nacrtaj(); return; }
+  g.hidden = true;
+  for (const d of DANI) {
+    if (OTV[d] || !k[iso(d)]) continue;
+    try { OTV[d] = await otvoriVrata(d, k[iso(d)]); } catch (e) {}
+  }
+  nacrtaj();
+}
+let cekam = 0;
+setInterval(() => {
+  if ($("#kal").hidden) return;
+  const sled = odbrojavanje();
+  const t = sad(), dug = DANI.some(d => !OTV[d] && t >= ponoc(d));
+  // posle ponoći proveravaj nova vrata na svaki minut, dok se ne pojave
+  if (dug && Date.now() - cekam > 60000) { cekam = Date.now(); osvezi(); }
+}, 1000);
+
+const dlg = $("#dlg");
+function pokazi(d) {
+  const o = OTV[d]; if (!o) return;
+  const dt = new Date(Date.UTC(GOD, 11, d, 12));
+  $("#nKick").textContent = `Vrata ${d} · ${DAN_IME[dt.getUTCDay()]} ${d}. decembar`;
+  $("#nNaslov").textContent = o.n; $("#nOpis").textContent = o.o;
+  $("#nBr").textContent = "E" + String(BR).padStart(2, "0");
+  if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+}
+$("#dlgX").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("#vrata").addEventListener("click", e => {
+  const b = e.target.closest("button[data-d]"); if (!b) return;
+  const d = +b.dataset.d, vid = st.get("vidjeno") || [];
+  if (!vid.includes(d)) {
+    st.set("vidjeno", vid.concat(d));
+    b.classList.add("otvara");
+    setTimeout(() => { nacrtaj(); pokazi(d); const nb = $(`button[data-d="${d}"]`); if (nb) dlg.addEventListener("close", () => nb.focus(), { once: true }); }, RM ? 0 : 480);
+  } else { pokazi(d); dlg.addEventListener("close", () => b.focus(), { once: true }); }
+});
+
+async function udji(kod, izForme) {
+  const btn = $("#kodBtn"); btn.disabled = true; btn.textContent = "Proveravam…";
+  let r;
+  try { r = await otkljucaj(kod); } catch (e) { r = { greska: "Ne mogu da učitam kalendar. Proveri internet i pokušaj ponovo." }; }
+  btn.disabled = false; btn.textContent = "Otvori kalendar";
+  if (r.greska) {
+    if (!izForme) st.del("kod");
+    $("#kapija").hidden = false; $("#kal").hidden = true; $("#zaboravi").hidden = true;
+    if (izForme || kod) { $("#kodGr").textContent = r.greska; $("#kod").setAttribute("aria-invalid", "true"); }
+    if (izForme) $("#kod").focus();
+    return;
+  }
+  M = r.m; BR = r.n; st.set("kod", lep(kod));
+  $("#kapija").hidden = true; $("#kal").hidden = false; $("#zaboravi").hidden = false;
+  $("#chipT").textContent = "ELITE " + String(BR).padStart(2, "0");
+  nacrtaj(); odbrojavanje(); await osvezi(); odbrojavanje();
+}
+$("#kodForma").addEventListener("submit", e => { e.preventDefault(); udji($("#kod").value, true); });
+$("#kod").addEventListener("input", () => { $("#kodGr").textContent = ""; $("#kod").removeAttribute("aria-invalid"); });
+$("#zaboravi").onclick = () => { st.del("kod"); st.del("vidjeno"); location.replace(location.pathname); };
+$(".skip").addEventListener("click", e => { e.preventDefault(); $("#glavno").focus(); });
+
+// kod stiže iz QR koda (posle #), pa ga sklanjamo iz adrese da se ne deli slučajno
+let izQr = location.hash.slice(1);
+try { izQr = decodeURIComponent(izQr); } catch (e) {}
+if (izQr) history.replaceState(null, "", location.pathname + location.search);
+const kod = izQr || st.get("kod");
+if (kod) { if (izQr) $("#kod").value = lep(izQr); udji(kod, false); }
+else $("#kapija").hidden = false;
+})();
+</script>
+</body>
+</html>
