@@ -211,7 +211,8 @@ let pomak = 0; // razlika između vremena servera i telefona, samo za prikaz
 const sad = () => Date.now() + pomak;
 
 function cisti(kod) {
-  return String(kod || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+  const k = String(kod || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+  return /^\d\d[0-9A-Z]{12}$/.test(k) ? "E" + k : k; // QR link nosi kod bez slova E
 }
 function lep(kod) { const k = cisti(kod); return `${k.slice(0, 3)}-${k.slice(3, 7)}-${k.slice(7, 11)}-${k.slice(11, 15)}`; }
 
