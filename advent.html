@@ -55,11 +55,13 @@ h1{margin:0;font:700 clamp(44px,9vw,84px)/.98 var(--disp);letter-spacing:-.01em}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:26px 0 22px;min-height:40px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border:1px solid var(--line2);border-radius:6px;background:#0d0d0f;font-weight:800;font-size:14px;letter-spacing:.06em}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--red-hi)}
+.chip svg{width:15px;height:15px;fill:none;stroke:#ff5b66;stroke-width:2.2;stroke-linecap:round}
+.chip.bez{letter-spacing:.04em;font-size:13px;text-transform:uppercase}
 .odbr{color:var(--mut);font-size:15px}
 .odbr b{color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* kapija */
-.kapija{max-width:520px;margin:30px 0 10px;padding:24px;border:1px solid var(--line2);border-radius:8px;background:linear-gradient(170deg,#141416,#09090a 70%)}
+.kapija{max-width:520px;margin:28px 0 0;scroll-margin-top:20px;padding:24px;border:1px solid var(--line2);border-radius:8px;background:linear-gradient(170deg,#141416,#09090a 70%)}
 .kapija h2{margin:0 0 8px;font:700 26px/1.15 var(--disp)}
 .kapija p{margin:0 0 16px;color:#cfcfd4}
 .kapija label{display:block;margin:0 0 6px;font-weight:700;font-size:14px}
@@ -84,6 +86,10 @@ h1{margin:0;font:700 clamp(44px,9vw,84px)/.98 var(--disp);letter-spacing:-.01em}
 .v::after{content:"";position:absolute;left:0;right:0;bottom:34px;border-top:1px dashed rgba(255,255,255,.14)}
 .v-br{font:700 clamp(40px,9vw,58px)/.9 var(--disp)}
 .v-m{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.v-dan{display:block;margin-top:2px;font-size:12px;font-weight:700;color:#cfcfd4;letter-spacing:.02em}
+.v-gore{display:flex;flex-direction:column}
+.v.zak.q{cursor:pointer}
+.v.zak.q:hover{opacity:.85;border-color:#5a141b}
 .v-dno{position:relative;z-index:1;font-size:12.5px;line-height:1.25;color:var(--mut)}
 button.v{cursor:pointer;font:inherit;color:inherit}
 /* čeka da ga otvoriš */
@@ -101,7 +107,6 @@ button.v{cursor:pointer;font:inherit;color:inherit}
 .v.otvara{transform:rotateY(-78deg)}
 .v31 .v{min-height:150px}
 .v31 .v.nova .v-br,.v31 .v.zak .v-br{font-size:clamp(40px,9vw,58px)}
-.v31 .v-m::after{content:" · Doček"}
 @media (prefers-reduced-motion:reduce){.v{transition:none}.v.otvara{transform:none}}
 
 .greska{margin:18px 0 0;padding:14px 16px;border:1px solid #5a141b;border-radius:6px;background:#140607;color:#ffd6da}
@@ -146,23 +151,25 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
     <h1 class="chrome">Adventski kalendar</h1>
     <p class="lead">Od 21. do 31. decembra svake ponoći otvaraju se nova vrata. Sve što je iza njih čeka te na Dočeku u Grandu.</p>
 
-    <div class="kapija" id="kapija" hidden>
-      <h2 class="chrome">Kalendar je zaključan</h2>
-      <p>Pristup imaju samo gosti sa Elite kartom za Doček 31.12. Skeniraj QR kod sa svoje karte ili upiši kod koji piše ispod njega.</p>
-      <form id="kodForma" novalidate>
-        <label for="kod">Kod sa Elite karte</label>
-        <input id="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="E00-XXXX-XXXX-XXXX" aria-describedby="kodGr">
-        <p class="err" id="kodGr" role="alert"></p>
-        <button class="btn" type="submit" id="kodBtn">Otvori kalendar</button>
-      </form>
-      <p class="alt">Nemaš Elite kartu? <a href="./#ulaznice">Pogledaj ulaznice za Doček</a></p>
-    </div>
-
-    <div id="kal" hidden>
-      <div class="status" aria-live="polite"><span class="chip" id="chip"><i aria-hidden="true"></i><span id="chipT"></span></span><span class="odbr" id="odbr"></span></div>
+    <div id="kal">
+      <div class="status" aria-live="polite"><span class="chip" id="chip"><i aria-hidden="true" id="chipDot" hidden></i><svg id="chipKat" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="chipT">Samo uz QR kod sa Elite karte</span></span><span class="odbr" id="odbr"></span></div>
       <ol class="vrata" id="vrata" aria-label="Vrata kalendara"></ol>
       <div class="greska" id="greska" hidden></div>
-      <p class="napomena">Sve iza vrata važi uz tvoju Elite kartu sa istim brojem. Kad otvoriš vrata, ostaju otvorena do Dočeka. Pravila su u <a href="uslovi.html#advent">Uslovima</a>, a za pitanja piši na <a href="https://www.instagram.com/buumerangs/" rel="noopener">@buumerangs</a> ili zovi <a href="tel:+381605454066">060 54 54 066</a>.</p>
+
+      <div class="kapija" id="kapija" hidden>
+        <h2 class="chrome">Otvori svoja vrata</h2>
+        <p>Vrata otvaraju samo gosti sa Elite kartom za Doček 31.12. Skeniraj QR kod sa svoje karte ili upiši kod koji piše ispod njega.</p>
+        <form id="kodForma" novalidate>
+          <label for="kod">Kod sa Elite karte</label>
+          <input id="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="E00-XXXX-XXXX-XXXX" aria-describedby="kodGr">
+          <p class="err" id="kodGr" role="alert"></p>
+          <button class="btn" type="submit" id="kodBtn">Otvori kalendar</button>
+        </form>
+        <p class="alt">Nemaš Elite kartu? Ima ih samo 50. <a href="./#ulaznice">Pogledaj ulaznice za Doček</a></p>
+      </div>
+
+      <p class="napomena" id="napBez">Kalendar vide svi, ali vrata otvaraju samo gosti sa Elite kartom, preko QR koda sa karte. Sve iza vrata važi na Dočeku uz tu Elite kartu. Pravila su u <a href="uslovi.html#advent">Uslovima</a>, a za pitanja piši na <a href="https://www.instagram.com/buumerangs/" rel="noopener">@buumerangs</a> ili zovi <a href="tel:+381605454066">060 54 54 066</a>.</p>
+      <p class="napomena" id="napSa" hidden>Sve iza vrata važi uz tvoju Elite kartu sa istim brojem. Kad otvoriš vrata, ostaju otvorena do Dočeka. Pravila su u <a href="uslovi.html#advent">Uslovima</a>, a za pitanja piši na <a href="https://www.instagram.com/buumerangs/" rel="noopener">@buumerangs</a> ili zovi <a href="tel:+381605454066">060 54 54 066</a>.</p>
     </div>
   </div>
   <img class="tvrdjava" src="slike/advent-tvrdjava.webp" alt="" width="1170" height="292">
@@ -259,15 +266,19 @@ async function otvoriVrata(d, hex) {
 }
 
 const katanac = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function datum(d) {
+  const dan = DAN_IME[new Date(Date.UTC(GOD, 11, d, 12)).getUTCDay()];
+  return `<span class="v-gore"><span class="v-br chrome">${d}</span><span class="v-m">Decembar</span><span class="v-dan">${dan[0].toUpperCase() + dan.slice(1)}${d === 31 ? " · Doček" : ""}</span></span>`;
+}
 function nacrtaj() {
-  const vidjeno = st.get("vidjeno") || [];
+  const vidjeno = st.get("vidjeno") || [], t = sad();
   $("#vrata").innerHTML = DANI.map(d => {
-    const o = OTV[d], cls = d === 31 ? ' class="v31"' : "";
-    const mes = `<span class="v-m">${d === 31 ? "Dec" : "Decembar"}</span>`;
-    if (o && vidjeno.includes(d)) return `<li${cls}><button type="button" class="v otv" data-d="${d}" aria-label="Vrata ${d}: ${o.n}. Pogledaj"><span class="v-br">${d}.</span><span class="v-naz">${o.n.replace(/[<>&]/g, "")}</span><span class="v-dno">Pogledaj</span></button></li>`;
-    if (o) return `<li${cls}><button type="button" class="v nova" data-d="${d}" aria-label="Vrata ${d} su otvorena. Otvori ih"><span class="v-br chrome">${d}</span>${mes}<span class="v-dno">Otvori</span></button></li>`;
-    const stize = sad() >= ponoc(d);
-    return `<li${cls}><div class="v zak"><span class="v-br chrome">${d}</span>${mes}<span class="v-dno">${katanac}${stize ? "Uskoro" : `${d}.12.`}</span></div></li>`;
+    const o = M && OTV[d], cls = d === 31 ? ' class="v31"' : "";
+    const dan = DAN_IME[new Date(Date.UTC(GOD, 11, d, 12)).getUTCDay()];
+    if (o && vidjeno.includes(d)) return `<li${cls}><button type="button" class="v otv" data-d="${d}" aria-label="Vrata ${d}. decembar: ${o.n.replace(/["<>&]/g, "")}. Pogledaj"><span class="v-br">${d}. dec</span><span class="v-naz">${o.n.replace(/[<>&]/g, "")}</span><span class="v-dno">Pogledaj</span></button></li>`;
+    if (o) return `<li${cls}><button type="button" class="v nova" data-d="${d}" aria-label="Vrata ${d}. decembar su otvorena. Otvori ih">${datum(d)}<span class="v-dno">Otvori</span></button></li>`;
+    if (!M) return `<li${cls}><button type="button" class="v zak q" data-q="${d}" aria-label="Vrata ${d}. decembar, ${dan}. Otvaraju se samo QR kodom sa Elite karte">${datum(d)}<span class="v-dno">${katanac}${t >= ponoc(d) ? "Samo Elite" : "Zaključano"}</span></button></li>`;
+    return `<li${cls}><div class="v zak">${datum(d)}<span class="v-dno">${katanac}${t >= ponoc(d) ? "Uskoro" : "Zaključano"}</span></div></li>`;
   }).join("");
 }
 function odbrojavanje() {
@@ -293,13 +304,14 @@ async function osvezi() {
   }
   nacrtaj();
 }
-let cekam = 0;
+let cekam = 0, zadnjiDue = -1;
 setInterval(() => {
-  if ($("#kal").hidden) return;
   const sled = odbrojavanje();
   const t = sad(), dug = DANI.some(d => !OTV[d] && t >= ponoc(d));
   // posle ponoći proveravaj nova vrata na svaki minut, dok se ne pojave
-  if (dug && Date.now() - cekam > 60000) { cekam = Date.now(); osvezi(); }
+  if (M && dug && Date.now() - cekam > 60000) { cekam = Date.now(); osvezi(); }
+  const due = DANI.filter(d => t >= ponoc(d)).length;
+  if (due !== zadnjiDue) { if (zadnjiDue >= 0 && !M) nacrtaj(); zadnjiDue = due; }
 }, 1000);
 
 const dlg = $("#dlg");
@@ -314,6 +326,13 @@ function pokazi(d) {
 $("#dlgX").onclick = () => dlg.close();
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 $("#vrata").addEventListener("click", e => {
+  const q = e.target.closest("button[data-q]");
+  if (q) {
+    $("#kodGr").textContent = `Vrata ${q.dataset.q}. decembra otvara QR kod sa Elite karte. Skeniraj ga ili upiši kod.`;
+    $("#kapija").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+    setTimeout(() => $("#kod").focus({ preventScroll: true }), RM ? 0 : 450);
+    return;
+  }
   const b = e.target.closest("button[data-d]"); if (!b) return;
   const d = +b.dataset.d, vid = st.get("vidjeno") || [];
   if (!vid.includes(d)) {
@@ -323,6 +342,13 @@ $("#vrata").addEventListener("click", e => {
   } else { pokazi(d); dlg.addEventListener("close", () => b.focus(), { once: true }); }
 });
 
+function bezKoda() {
+  M = null; BR = 0;
+  $("#kapija").hidden = false; $("#zaboravi").hidden = true; $("#napBez").hidden = false; $("#napSa").hidden = true;
+  $("#chip").classList.add("bez"); $("#chipDot").hidden = true; $("#chipKat").removeAttribute("hidden");
+  $("#chipT").textContent = "Samo uz QR kod sa Elite karte";
+  nacrtaj(); odbrojavanje();
+}
 async function udji(kod, izForme) {
   const btn = $("#kodBtn"); btn.disabled = true; btn.textContent = "Proveravam…";
   let r;
@@ -330,13 +356,14 @@ async function udji(kod, izForme) {
   btn.disabled = false; btn.textContent = "Otvori kalendar";
   if (r.greska) {
     if (!izForme) st.del("kod");
-    $("#kapija").hidden = false; $("#kal").hidden = true; $("#zaboravi").hidden = true;
-    if (izForme || kod) { $("#kodGr").textContent = r.greska; $("#kod").setAttribute("aria-invalid", "true"); }
-    if (izForme) $("#kod").focus();
+    bezKoda();
+    $("#kodGr").textContent = r.greska; $("#kod").setAttribute("aria-invalid", "true");
+    if (izForme) $("#kod").focus(); else $("#kapija").scrollIntoView({ block: "start" });
     return;
   }
   M = r.m; BR = r.n; st.set("kod", lep(kod));
-  $("#kapija").hidden = true; $("#kal").hidden = false; $("#zaboravi").hidden = false;
+  $("#kapija").hidden = true; $("#zaboravi").hidden = false; $("#napBez").hidden = true; $("#napSa").hidden = false;
+  $("#chip").classList.remove("bez"); $("#chipDot").hidden = false; $("#chipKat").setAttribute("hidden", "");
   $("#chipT").textContent = "ELITE " + String(BR).padStart(2, "0");
   nacrtaj(); odbrojavanje(); await osvezi(); odbrojavanje();
 }
@@ -350,8 +377,9 @@ let izQr = location.hash.slice(1);
 try { izQr = decodeURIComponent(izQr); } catch (e) {}
 if (izQr) history.replaceState(null, "", location.pathname + location.search);
 const kod = izQr || st.get("kod");
+bezKoda();
 if (kod) { if (izQr) $("#kod").value = lep(izQr); udji(kod, false); }
-else $("#kapija").hidden = false;
+else kljucevi().then(() => { nacrtaj(); odbrojavanje(); });
 })();
 </script>
 </body>

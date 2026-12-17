@@ -485,7 +485,7 @@ main>section{animation:straniUlaz .5s cubic-bezier(.2,.7,.2,1) both}
 .odeljci{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .odeljci>li{min-width:0}
 .odeljci .glavno{grid-column:1/-1}
-@media (min-width:900px){.odeljci{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.odeljci .glavno{grid-column:span 2}.odeljci.bez-glavnog{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){.odeljci{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.odeljci>li{grid-column:span 2}.odeljci .glavno{grid-column:span 4}.odeljci.dva-glavna>li{grid-column:span 3}.odeljci.dva-glavna .glavno{grid-column:span 6}.odeljci.bez-glavnog>li{grid-column:span 3}}
 .od{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;min-height:150px;padding:18px;container-type:inline-size;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#151518,#0a0a0c 70%);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
 .od:hover{border-color:#5a141b}
 .od-ic{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:#170507;border:1px solid #5a0c13;color:#ff5b66;margin-bottom:auto}
@@ -756,13 +756,14 @@ h2.chrome{animation-delay:1.6s}
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
   <symbol id="i-game" viewBox="0 0 24 24"><path d="M7.5 8h9a5 5 0 0 1 4.9 6l-.7 3.1a2.4 2.4 0 0 1-4.1 1.1L14.8 16H9.2l-1.8 2.2a2.4 2.4 0 0 1-4.1-1.1L2.6 14a5 5 0 0 1 4.9-6z"/><path d="M8 10.5v3.5M6.25 12.25h3.5M15.5 11.5h.01M17.5 13.5h.01"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zm0 0h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></symbol>
 </svg>
 
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#pocetak"><span class="mark" aria-hidden="true"></span><span class="brand-name" data-s="name">BUUMERANGS</span></a>
     <nav class="nav" id="nav" aria-label="Glavna navigacija">
-      <a href="#pocetak" data-strana="pocetak" class="n-pocetna">Početna</a><a href="#zurke" data-strana="zurke">Žurke</a><a href="#ulaznice" data-strana="ulaznice" id="navUl">Ulaznice</a><a href="#igrica" data-strana="igrica">Igrica</a><a href="#rezervacija" data-strana="rezervacija">Rezervacija</a><a href="#kontakt" data-strana="kontakt">Kontakt</a>
+      <a href="#pocetak" data-strana="pocetak" class="n-pocetna">Početna</a><a href="#zurke" data-strana="zurke">Žurke</a><a href="#ulaznice" data-strana="ulaznice" id="navUl">Ulaznice</a><a href="advent.html" id="navAdv">Advent</a><a href="#igrica" data-strana="igrica">Igrica</a><a href="#rezervacija" data-strana="rezervacija">Rezervacija</a><a href="#kontakt" data-strana="kontakt">Kontakt</a>
     </nav>
     <a class="btn red sm" href="#rezervacija">Rezerviši</a>
     <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Otvori meni"><svg class="ic"><use href="#i-menu"/></svg></button>
@@ -1171,18 +1172,23 @@ function renderTicket() {
   const x = dp(n);
   el.innerHTML = `<div class="tk-main"><span class="tk-kick">Sledeća žurka</span><h2 class="tk-title chrome">${esc(n.title)}</h2><p class="tk-meta">${esc(n.city)} · ${esc(fmtLong(n))} · <span class="nw">${esc(timeTxt(n))}</span></p><p class="tk-count" id="tkCount">${esc(countdown(n))}</p><div class="tk-act">${canBook(n) ? `<button type="button" class="btn red sm" data-book="${esc(n.id)}">Rezerviši</button>` : ""}<button type="button" class="btn sm" data-open="${esc(n.id)}">Detalji</button></div></div><div class="tk-stub" aria-hidden="true"><span class="d chrome">${x.d}</span><span class="m">${MON[x.m]}</span><span class="s">${esc(STATUS[n.status])}</span></div>`;
 }
+// adventski kalendar traje do kraja 31.12.2026. po beogradskom vremenu
+function adventTraje() { return Date.now() < Date.UTC(2027, 0, 1) - 3600e3; }
 function renderOdeljci() {
+  const na = $("#navAdv"); if (na) na.hidden = !adventTraje();
   const ups = upcoming(), kp = ups.find(imaKarte), od = kp ? karteOd(kp) : 0;
   const t = [
     kp ? ["ulaznice", "ticket", "Ulaznice", `${kp.title}${od ? ` · karte od ${price(od)}` : ""}`, "Izaberi kartu"] : null,
+    adventTraje() ? ["advent.html", "gift", "Adventski kalendar", "Samo za Elite goste: od 21. do 31.12. svake ponoći nova vrata", "Pogledaj vrata"] : null,
     ["zurke", "cal", "Žurke", ups.length ? ups.map(p => p.title).join(" · ") : "Novi datumi uskoro"],
     ["rezervacija", "check", "Rezervacija", "Sto, separe ili ulaz"],
     ["igrica", "game", "Igrica", "Deda Mraz baca bumerang: stigni do 100 i osvoji nagradu"],
     ["kontakt", "chat", "Kontakt", "Instagram, telefon i česta pitanja"]
   ].filter(Boolean);
   const el = $("#odeljciLista");
-  el.classList.toggle("bez-glavnog", !kp);
-  el.innerHTML = t.map(([h, i, n, d, cta]) => `<li${cta ? ' class="glavno"' : ""}><a class="od" href="#${h}"><span class="od-ic">${ico(i)}</span><span class="od-t">${n}</span><span class="od-d">${esc(d)}</span>${cta ? `<span class="od-cta">${cta}</span>` : ""}<span class="od-go" aria-hidden="true">${ico("right")}</span></a></li>`).join("");
+  const gl = t.filter(x => x[4]).length;
+  el.classList.toggle("bez-glavnog", !gl); el.classList.toggle("dva-glavna", gl > 1);
+  el.innerHTML = t.map(([h, i, n, d, cta]) => `<li${cta ? ' class="glavno"' : ""}><a class="od" href="${h.includes(".") ? h : "#" + h}"><span class="od-ic">${ico(i)}</span><span class="od-t">${n}</span><span class="od-d">${esc(d)}</span>${cta ? `<span class="od-cta">${cta}</span>` : ""}<span class="od-go" aria-hidden="true">${ico("right")}</span></a></li>`).join("");
 }
 function renderUskoro() {
   const ups = upcoming().slice(0, 4);
