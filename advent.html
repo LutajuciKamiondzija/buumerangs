@@ -169,7 +169,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
       </div>
 
       <p class="napomena" id="napBez">Kalendar vide svi, ali vrata otvaraju samo gosti sa Elite kartom, preko QR koda sa karte. Sve iza vrata važi na Dočeku uz tu Elite kartu. Pravila su u <a href="uslovi.html#advent">Uslovima</a>, a za pitanja piši na <a href="https://www.instagram.com/buumerangs/" rel="noopener">@buumerangs</a> ili zovi <a href="tel:+381605454066">060 54 54 066</a>.</p>
-      <p class="napomena" id="napSa" hidden>Sve iza vrata važi uz tvoju Elite kartu sa istim brojem. Kad otvoriš vrata, ostaju otvorena do Dočeka. Pravila su u <a href="uslovi.html#advent">Uslovima</a>, a za pitanja piši na <a href="https://www.instagram.com/buumerangs/" rel="noopener">@buumerangs</a> ili zovi <a href="tel:+381605454066">060 54 54 066</a>.</p>
+      <p class="napomena" id="napSa" hidden><span id="napOd"></span>Sve iza vrata važi uz tvoju Elite kartu sa istim brojem. Kad otvoriš vrata, ostaju otvorena do Dočeka. Pravila su u <a href="uslovi.html#advent">Uslovima</a>, a za pitanja piši na <a href="https://www.instagram.com/buumerangs/" rel="noopener">@buumerangs</a> ili zovi <a href="tel:+381605454066">060 54 54 066</a>.</p>
     </div>
   </div>
   <img class="tvrdjava" src="slike/advent-tvrdjava.webp" alt="" width="1170" height="292">
@@ -200,6 +200,8 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 "use strict";
 const $ = s => document.querySelector(s);
 const GOD = 2026, DANI = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
+// karte kupljene posle 21.12: broj Elite karte -> prva vrata koja ta karta otvara (ranija ostaju zaključana)
+const OD_VRATA = { 24: 28, 25: 28 };
 const DAN_IME = ["nedelja", "ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota"];
 const KLJUCEVI = ["advent/kljucevi.json", "https://raw.githubusercontent.com/LutajuciKamiondzija/buumerangs/main/advent/kljucevi.json"];
 const SVI = /^E(\d\d)([0-9A-HJKMNP-TV-Z]{12})$/;
@@ -224,6 +226,8 @@ function cisti(kod) {
 function lep(kod) { const k = cisti(kod); return `${k.slice(0, 3)}-${k.slice(3, 7)}-${k.slice(7, 11)}-${k.slice(11, 15)}`; }
 
 let PODACI = null, M = null, BR = 0, OTV = {};
+const prva = () => (M && OD_VRATA[BR]) || DANI[0];
+const moja = () => DANI.filter(d => d >= prva()); // vrata koja ova karta otvara
 async function podaci() {
   if (!PODACI) { const r = await fetch("advent/kalendar.json", { cache: "no-cache" }); if (!r.ok) throw new Error("podaci"); PODACI = await r.json(); }
   return PODACI;
@@ -273,23 +277,23 @@ function datum(d) {
 function nacrtaj() {
   const vidjeno = st.get("vidjeno") || [], t = sad();
   $("#vrata").innerHTML = DANI.map(d => {
-    const o = M && OTV[d], cls = d === 31 ? ' class="v31"' : "";
+    const o = M && d >= prva() && OTV[d], cls = d === 31 ? ' class="v31"' : "";
     const dan = DAN_IME[new Date(Date.UTC(GOD, 11, d, 12)).getUTCDay()];
     if (o && vidjeno.includes(d)) return `<li${cls}><button type="button" class="v otv" data-d="${d}" aria-label="Vrata ${d}. decembar: ${o.n.replace(/["<>&]/g, "")}. Pogledaj"><span class="v-br">${d}. dec</span><span class="v-naz">${o.n.replace(/[<>&]/g, "")}</span><span class="v-dno">Pogledaj</span></button></li>`;
     if (o) return `<li${cls}><button type="button" class="v nova" data-d="${d}" aria-label="Vrata ${d}. decembar su otvorena. Otvori ih">${datum(d)}<span class="v-dno">Otvori</span></button></li>`;
     if (!M) return `<li${cls}><button type="button" class="v zak q" data-q="${d}" aria-label="Vrata ${d}. decembar, ${dan}. Otvaraju se samo QR kodom sa Elite karte">${datum(d)}<span class="v-dno">${katanac}${t >= ponoc(d) ? "Samo Elite" : "Zaključano"}</span></button></li>`;
-    return `<li${cls}><div class="v zak">${datum(d)}<span class="v-dno">${katanac}${t >= ponoc(d) ? "Uskoro" : "Zaključano"}</span></div></li>`;
+    return `<li${cls}><div class="v zak">${datum(d)}<span class="v-dno">${katanac}${d >= prva() && t >= ponoc(d) ? "Uskoro" : "Zaključano"}</span></div></li>`;
   }).join("");
 }
 function odbrojavanje() {
-  const t = sad(), sled = DANI.find(d => !OTV[d] && t < ponoc(d));
+  const t = sad(), sled = moja().find(d => !OTV[d] && t < ponoc(d));
   const el = $("#odbr");
-  if (DANI.every(d => OTV[d])) { el.textContent = "Sva vrata su otvorena. Vidimo se na Dočeku!"; return null; }
+  if (moja().every(d => OTV[d])) { el.textContent = "Sva vrata su otvorena. Vidimo se na Dočeku!"; return null; }
   if (sled === undefined) { el.innerHTML = "Nova vrata se otvaraju za koji minut."; return null; }
   let s = Math.max(0, Math.floor((ponoc(sled) - t) / 1000));
   const dd = Math.floor(s / 86400); s %= 86400;
   const hh = String(Math.floor(s / 3600)).padStart(2, "0"), mm = String(Math.floor(s / 60) % 60).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
-  el.innerHTML = `${sled === 21 ? "Prva vrata" : "Sledeća vrata"} za <b>${dd ? dd + " d " : ""}${hh}:${mm}:${ss}</b>`;
+  el.innerHTML = `${sled === prva() ? "Prva vrata" : "Sledeća vrata"} za <b>${dd ? dd + " d " : ""}${hh}:${mm}:${ss}</b>`;
   return sled;
 }
 
@@ -298,7 +302,7 @@ async function osvezi() {
   const g = $("#greska");
   if (!k) { g.hidden = false; g.innerHTML = 'Ne mogu da proverim vrata. Proveri internet. <button type="button" id="ponovo">Pokušaj ponovo</button>'; $("#ponovo").onclick = () => { g.hidden = true; osvezi(); }; nacrtaj(); return; }
   g.hidden = true;
-  for (const d of DANI) {
+  for (const d of moja()) {
     if (OTV[d] || !k[iso(d)]) continue;
     try { OTV[d] = await otvoriVrata(d, k[iso(d)]); } catch (e) {}
   }
@@ -307,7 +311,7 @@ async function osvezi() {
 let cekam = 0, zadnjiDue = -1;
 setInterval(() => {
   const sled = odbrojavanje();
-  const t = sad(), dug = DANI.some(d => !OTV[d] && t >= ponoc(d));
+  const t = sad(), dug = moja().some(d => !OTV[d] && t >= ponoc(d));
   // posle ponoći proveravaj nova vrata na svaki minut, dok se ne pojave
   if (M && dug && Date.now() - cekam > 60000) { cekam = Date.now(); osvezi(); }
   const due = DANI.filter(d => t >= ponoc(d)).length;
@@ -316,7 +320,7 @@ setInterval(() => {
 
 const dlg = $("#dlg");
 function pokazi(d) {
-  const o = OTV[d]; if (!o) return;
+  const o = OTV[d]; if (!o || d < prva()) return;
   const dt = new Date(Date.UTC(GOD, 11, d, 12));
   $("#nKick").textContent = `Vrata ${d} · ${DAN_IME[dt.getUTCDay()]} ${d}. decembar`;
   $("#nNaslov").textContent = o.n; $("#nOpis").textContent = o.o;
@@ -365,6 +369,7 @@ async function udji(kod, izForme) {
   $("#kapija").hidden = true; $("#zaboravi").hidden = false; $("#napBez").hidden = true; $("#napSa").hidden = false;
   $("#chip").classList.remove("bez"); $("#chipDot").hidden = false; $("#chipKat").setAttribute("hidden", "");
   $("#chipT").textContent = "ELITE " + String(BR).padStart(2, "0");
+  $("#napOd").textContent = prva() > DANI[0] ? `Tvoja karta otvara vrata od ${prva()}. do 31. decembra. ` : "";
   nacrtaj(); odbrojavanje(); await osvezi(); odbrojavanje();
 }
 $("#kodForma").addEventListener("submit", e => { e.preventDefault(); udji($("#kod").value, true); });
